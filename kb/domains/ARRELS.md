@@ -73,6 +73,12 @@ revisarse por si aparecen personas antes de reutilizarlas (F-0038).
 Los voluntarios van en parejas con un "mapa de zona"; no consta si el mapa es digital ni cómo se
 recogen los datos (F-0039). Es una oportunidad (I-0003) a doce días del hackathon.
 
+### Q-0011 — ¿Arrels alimenta Soliguia?
+
+Soliguia ya cubre Cataluña con revisión periódica (F-0043). Si Arrels ya publica allí sus
+servicios, cualquier mapa del hackathon debería apoyarse en ese trabajo; si no, puede ser una
+recomendación tan útil como el prototipo.
+
 ## What each resource means here
 
 **R-0002 · Dossier: perfil organizativo** — la fuente de detalle de este dominio: historia,
@@ -113,4 +119,4 @@ que conviene alinear el relato de impacto de cualquier prototipo (F-0015, F-0016
 
 | Date | Change |
 |------|--------|
-| 2026-11-27 | Page created from the research dossiers R-0002 and R-0003. |
+| 2026-11-27 | Page created from the research dossiers R-0002 and R-0003; added Q-0011 (Soliguia). |

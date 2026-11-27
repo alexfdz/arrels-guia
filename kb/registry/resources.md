@@ -67,6 +67,25 @@ Web sources: `date` is the publication or last-update date when visible, `—` w
 | R-0050 | L'Ajuntament implanta avisos per SMS per a persones sense domicili fix | betevé | — | web | CALLE, DATOS | — | <https://beteve.cat/societat/ajuntament-implanta-avisos-sms-persones-sense-domicili-fix/> |
 | R-0051 | La síndica de greuges demana un gran acord de país contra el sensellarisme | betevé | — | web | CALLE | — | <https://beteve.cat/societat/sindica-greuges-demana-gran-acord-pais-sensellarisme/> |
 | R-0052 | Barcelona will add 78 more places to care for homeless people on days of intense cold | Ara (EN) | 2026-01-14 | web | CALLE | — | <https://en.ara.cat/society/barcelona-will-add-78-more-places-to-care-for-homeless-people-days-of-intense-cold_1_5618150.amp.html> |
+| R-0053 | Dossier: datos abiertos, herramientas existentes y lecciones de diseño | Claude (agente de investigación) | 2026-11-27 | doc | DATOS, hack-the-map-2026 | derived-from R-0054, R-0056 | [raw/research/2026-11-27-datos-y-herramientas.md](../raw/research/2026-11-27-datos-y-herramientas.md) |
+| R-0054 | Soliguia: guía digital de recursos sociales de Cataluña y Andorra | Fundació iSocial, Solinum | — | web | DATOS, hack-the-map-2026 | — | <https://landing.soliguia.cat/> · <https://soliguia.cat/> |
+| R-0055 | Soliguia, digital tool and collective effort for the common good | Punt TIC (Generalitat de Catalunya) | 2026-02-17 | web | DATOS | supports R-0054 | <https://punttic.gencat.cat/en/article/soliguia-digital-tool-collective-effort-common> |
+| R-0056 | Lavabos públics (Open Data BCN) | Ajuntament de Barcelona | 2026-09-29 | dataset | DATOS | — | <https://opendata-ajuntament.barcelona.cat/data/es/dataset/lavabos-publics> |
+| R-0057 | Fonts d'aigua de la ciutat de Barcelona (fichero 2026) | Ajuntament de Barcelona | 2026-03-25 | dataset | DATOS | — | <https://opendata-ajuntament.barcelona.cat/data/es/dataset/fonts> |
+| R-0058 | Dutxes (Open Data BCN) | Ajuntament de Barcelona | 2026-11-01 | dataset | DATOS | — | <https://opendata-ajuntament.barcelona.cat/data/es/dataset/dutxes-platges> |
+| R-0059 | Menjadors socials (Open Data BCN) | Ajuntament de Barcelona | 2026-07-01 | dataset | DATOS | — | <https://opendata-ajuntament.barcelona.cat/data/es/dataset/serveissocials-menjadorssocials> |
+| R-0060 | Xarxa de refugis climàtics (Open Data BCN) | Ajuntament de Barcelona | 2026-11-01 | dataset | DATOS, CALLE | — | <https://opendata-ajuntament.barcelona.cat/data/es/dataset/xarxa-refugis-climatics> |
+| R-0061 | Punts wifi — Barcelona WiFi (Open Data BCN) | Ajuntament de Barcelona | 2026-07-01 | dataset | DATOS | — | <https://opendata-ajuntament.barcelona.cat/data/es/dataset/punts-wifi> |
+| R-0062 | Refugis climàtics dels municipis de Catalunya (Socrata) | Generalitat de Catalunya | 2026-10-14 | dataset | DATOS | — | <https://analisi.transparenciacatalunya.cat/d/9gu7-iwci> |
+| R-0063 | Registre d'entitats, serveis i establiments socials — RESES (Socrata) | Generalitat de Catalunya | — | dataset | DATOS | — | <https://analisi.transparenciacatalunya.cat/d/ivft-vegh> |
+| R-0064 | Evaluation of the StreetLink project | Crisis | 2018-04-01 | doc | DATOS | — | <https://www.crisis.org.uk/media/238711/evaluation_of_the_streetlink_project_2018.pdf> |
+| R-0065 | About Ask Izzy | Infoxchange | 2024-04-01 | doc | DATOS | — | <https://about.askizzy.org.au/wp-content/uploads/2024/04/About-Ask-Izzy-updated-2024.pdf> |
+| R-0066 | Community Resource Referral Platforms: a guide for health care organizations | SIREN (UCSF) | 2019-01-01 | doc | DATOS | — | <https://sirenetwork.ucsf.edu/sites/default/files/2026-08/Community_Resource_Referral_Platforms_Guide_.pdf> |
+| R-0067 | Homelessness, mobile phone use and social networks (Los Ángeles, n=421) | Rhoades et al. | 2017-01-01 | doc | DATOS, CALLE | — | <https://pubmed.ncbi.nlm.nih.gov/31097900/> |
+| R-0068 | Trends and Friends: mobile phone and internet use by people experiencing homelessness | Lemos&Crane, Groundswell | 2015-01-01 | doc | DATOS, CALLE | — | <https://groundswell.org.uk/wp-content/uploads/2018/10/Lemos-Crane-TrendsandFriends-Brief-Reader-2015.pdf> |
+| R-0069 | Cartografía de los servicios para personas sin hogar en Barcelona (Ar@cne) | Viana, Fransualdo | 2024-01-01 | doc | DATOS, CALLE | — | <https://revistes.ub.edu/index.php/aracne/article/download/43742/41306> |
+| R-0070 | Un tiers de l'offre sociale ferme l'été : la solidarité en vacances | Carenews (Solinum) | 2026-09-08 | web | DATOS | — | <https://www.carenews.com/solinum/news/un-tiers-de-l-offre-sociale-ferme-l-ete-la-solidarite-en-vacances> |
+| R-0071 | Open Referral — Human Services Data Specification (HSDS) | Open Referral | — | web | DATOS | — | <https://docs.openreferral.org/en/latest/> |
 
 ## Relations
 

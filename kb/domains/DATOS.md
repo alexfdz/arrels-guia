@@ -11,10 +11,14 @@ viven en la calle: la guía de Arrels vista como dataset, los datos abiertos de 
 para una población con poco acceso al móvil. La organización está en [ARRELS](ARRELS.md); las
 necesidades, en [CALLE](CALLE.md).
 
-El centro de gravedad: no hay un directorio estructurado y abierto de servicios de acceso directo
-en Barcelona. La información existe, pero repartida entre la guía web de Arrels (con derechos
-reservados), fichas municipales, un dataset municipal genérico y una guía en papel de
-Sant'Egidio (F-0024). Lo que más rápido caduca son horarios, citas y requisitos (R-0003 §5).
+El centro de gravedad: **ya existe un directorio digital para Cataluña, Soliguia**, con un
+modelo de mantenimiento financiado (F-0043). Lo que no existe es un dato abierto y estructurado
+de los servicios de acceso directo: está repartido entre la guía web de Arrels (con derechos
+reservados), Soliguia (API restringida), datasets municipales que cubren bien la infraestructura
+urbana y mal los servicios de entidades, y una guía en papel de Sant'Egidio (F-0024, F-0044,
+F-0046). Lo que más rápido caduca son horarios, citas y requisitos (R-0003 §5). Construir "otro
+directorio" repetiría el error típico de los hackathons: un prototipo sin nadie que lo mantenga
+(F-0049, F-0051).
 
 ## How it works
 
@@ -39,6 +43,32 @@ Sant'Egidio (F-0024). Lo que más rápido caduca son horarios, citas y requisito
 | Fichas municipales (R-0035) | Servicios municipales | 7 centros diurnos + fichas | HTML | No | No verificada |
 | Sant'Egidio (R-0041) | Exhaustiva, directo y derivado | ~500 direcciones | Papel / PDF | No | Reproducción total prohibida |
 
+**Soliguia** (F-0043): las entidades editan sus fichas, hay dos campañas de revisión al año y
+las fichas sin revisar en seis meses se despublican; recoge horario, perfil, acceso libre o por
+derivación y riesgo de saturación. Es el estándar de mantenimiento con el que compararse y,
+probablemente, con el que integrarse en lugar de competir (Q-0011).
+
+**Datos abiertos útiles** (F-0044, F-0047; tabla completa en R-0053 §2.1):
+
+| Necesidad | Dataset | Ojo con |
+|---|---|---|
+| WC | Lavabos públicos (R-0056), 165 | Sin campo de gratuidad; horario en texto |
+| Agua | Fuentes 2026 (R-0057), 1.759; también en OSM | Sin estado operativo |
+| Ducha | Duchas (R-0058), 15 | Casi todas de playa; faltan las de entidades (F-0046) |
+| Comida | Comedores sociales (R-0059), 21 | Casi todos solo con derivación |
+| Descanso, calor y frío | Refugios climáticos BCN (R-0060) y Generalitat (R-0062, con agua y lavabo) | Coordenadas mal formateadas en la Generalitat |
+| Wifi | Barcelona WiFi (R-0061), 621 | Casi todo dentro de equipamientos con horario |
+| Servicios para personas sin hogar | Equipamientos de servicios sociales (R-0034), 34 "Sensellar" | Centre Obert Arrels ausente |
+| — | RESES (R-0063) | Contiene direcciones de pisos: **no mapear** (D-0002) |
+
+Trampas de formato y frescura en F-0045. Sin datos abiertos: consignas, lavanderías, roperos,
+carga de móvil y farmacias de guardia (F-0046). OpenStreetMap sirve como mapa base y para
+fuentes, no como directorio social, y su licencia obliga a compartir igual (F-0048).
+
+**Lecciones de herramientas análogas** (F-0049): verificar cada seis meses como mínimo, mostrar
+la fecha de verificación, prever cierres estacionales, no depender de alertas ciudadanas sin
+equipo que las procese y no pedir a las entidades los mismos datos que ya dan a otros.
+
 **Los mapas de Arrels** (F-0013, F-0038): el mapa colaborativo de arquitectura hostil (Google My
 Maps, KML público, ~1.678 marcas, edición manual y solo desde Android) y el Localizador
 (ubicaciones de personas, uso interno: fuera de cualquier mapa público, D-0002).
@@ -46,7 +76,11 @@ Maps, KML público, ~1.678 marcas, edición manual y solo desde Android) y el Lo
 **Restricciones de diseño que vienen de [CALLE](CALLE.md):** una parte de las personas no tiene
 móvil y a casi cuatro de cada diez les cuesta cargarlo o conectarse (F-0033); siete de cada diez
 son extranjeras, con lenguas no documentadas, y una parte lee con dificultad (F-0040). El papel
-sigue contando: Sant'Egidio imprime 3.000 guías (F-0024).
+sigue contando: Sant'Egidio imprime 3.000 guías (F-0024). Fuera de España, casi todos tienen
+móvil pero lo cambian, lo pierden o se lo roban a menudo (F-0050): nada de cuentas, contraseñas
+ni verificación por SMS; web ligera que funcione sin conexión; geolocalización calculada en el
+dispositivo; y una salida imprimible desde la misma base de datos (I-0009). El usuario realista
+es a menudo el educador o el voluntario que informa a la persona (Q-0012).
 
 ## What is decided here
 
@@ -70,6 +104,17 @@ guía, pero no copiarla (F-0021).
 
 El KML es público pero sin licencia declarada; las fotos enlazadas deben revisarse por si salen
 personas (F-0038).
+
+### Q-0011 — ¿Soliguia: integrarse o competir?
+
+Soliguia ya tiene entidades, revisión periódica y financiación (F-0043), pero su API está
+restringida. Si Arrels ya alimenta Soliguia, el prototipo debería consumirla o complementarla
+(hojas imprimibles, "abierto ahora", capa curada de Arrels), no duplicarla.
+
+### Q-0012 — ¿Para quién es el prototipo?
+
+Si es para educadores y voluntarios de Arrels, cuentan la velocidad de consulta y la impresión;
+si es para la persona en la calle, cuentan los dispositivos básicos, los idiomas y el papel.
 
 ## What each resource means here
 
@@ -106,6 +151,27 @@ sirven como cola de verificación (I-0006).
 **R-0050 · Avisos por SMS** — el Ajuntament usa SMS para llegar a personas sin domicilio fijo:
 canal a considerar (I-0007).
 
+**R-0053 · Dossier: datos abiertos y herramientas** — la fuente de detalle sobre datasets,
+OSM, herramientas análogas y lecciones de diseño, con propuestas de prototipo para un día.
+
+**R-0054 · Soliguia** y **R-0055 · Artículo de Punt TIC** — el directorio que ya cubre Cataluña;
+el listón de mantenimiento y el candidato a integración (F-0043).
+
+**R-0056…R-0061 · Datasets de Open Data BCN** (WC, fuentes, duchas, comedores, refugios
+climáticos, wifi) — la base abierta (CC BY 4.0) para la infraestructura urbana (F-0044).
+
+**R-0062 · Refugios climáticos de la Generalitat** — el único dataset con booleanos de agua y
+lavabo (F-0047). **R-0063 · RESES** — ejemplo de dato que contiene direcciones de viviendas y no
+debe mapearse.
+
+**R-0064 · Evaluación de StreetLink**, **R-0065 · Ask Izzy**, **R-0066 · Guía de SIREN**,
+**R-0070 · Cierres de verano de Soliguide** y **R-0071 · HSDS** — lecciones y estándar para el
+modelo de datos y el mantenimiento (F-0049).
+
+**R-0067 · Rhoades et al.** y **R-0068 · Lemos&Crane** — uso real del móvil (F-0050).
+
+**R-0069 · Cartografía de Ar@cne** — el antecedente cartográfico con datos de Arrels (F-0051).
+
 ## Tasks
 
 *Ninguna.*
@@ -115,3 +181,4 @@ canal a considerar (I-0007).
 | Date | Change |
 |------|--------|
 | 2026-11-27 | Page created from the research dossiers R-0003 and R-0004. |
+| 2026-11-27 | Added Soliguia, open data, OSM, analogous tools and design lessons from R-0053. |
