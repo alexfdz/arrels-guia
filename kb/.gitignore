@@ -19,3 +19,6 @@ __pycache__/
 
 # generated views (regenerate with make roadmap; never stored, kb-framework.md §9)
 roadmap.html
+
+# local snapshots of third-party web pages and PDFs (public repo: never commit copies)
+raw/web/

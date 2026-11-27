@@ -1,14 +1,19 @@
-# Second Brain KB — Template
+# Arrels · Hack the Map — Knowledge Base
 
-A reusable **Second Brain / Knowledge Base** scaffold. Copy this folder to start a new KB about
-any subject — an association, a company migration, a personal domain, a product, a research
-effort. It consolidates knowledge, decisions and pending tasks for both humans and AI agents.
+Knowledge base (Second Brain) for the **"Hack the Map" solidarity hackathon** organized by
+Capitole Consulting with **[Fundació Arrels](https://www.arrelsfundacio.org/es/)**, the Barcelona
+foundation that accompanies people who live on the street. It consolidates research on the
+hackathon, on Arrels and its practical guide, on the challenges faced by people living on the
+street in Barcelona and by the foundation, and on the open data and tools a team could build on.
+Content is in Spanish; structure follows the
+[knowledge-base-template](https://github.com/alexfdz/knowledge-base-template).
 
-> New here? Read [`TEMPLATE.md`](TEMPLATE.md) first — it walks through instantiating this
-> template. Then read [`kb-framework.md`](kb-framework.md) for the model.
+> Start at [`CLAUDE.md`](CLAUDE.md) (routing) and [`context.md`](context.md) (current state).
+> Read [`kb-framework.md`](kb-framework.md) for the model.
 
-> **Privacy** — decide per subject. If the KB will hold people's contact details or anything
-> sensitive, keep the repo private and never publish it.
+> **Privacy** — this repo is **public**. It never holds data about identifiable people living on
+> the street, personal contact details, full copies of third-party content or credentials. See
+> the privacy note in [`CLAUDE.md`](CLAUDE.md).
 
 ## Structure
 

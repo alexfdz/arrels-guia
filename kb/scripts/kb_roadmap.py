@@ -25,7 +25,7 @@ REGISTRIES = ["resources", "decisions", "findings", "questions", "people", "idea
 TEMPLATE = pathlib.Path(__file__).with_name("kb_roadmap.html")
 # Whose «te toca» (your turn) the page shows: the actors whose «now» names this person. Set it to
 # the KB owner's M-#### when instantiating; empty marks no actor as yours.
-OWNER = ""
+OWNER = "M-0001"
 
 
 def plain(text: str) -> str:

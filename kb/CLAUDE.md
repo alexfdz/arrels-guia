@@ -1,16 +1,23 @@
-# <Subject> — Knowledge Base
+# Arrels · Hack the Map — Knowledge Base
 
-A Second Brain for **<subject>**: the state of its ongoing areas, its people, and its large
-recurring or one-off projects. It consolidates knowledge, decisions and pending tasks so it can
-support decision-making and task management. Read by both humans and AI agents.
+A Second Brain for **the "Hack the Map" solidarity hackathon (Capitole Consulting) and its
+partner, Fundació Arrels** — the Barcelona foundation that accompanies people who live on the
+street. It consolidates what we know about the hackathon, about Arrels (mission, services,
+practical guide, data), about the reality and challenges of people living on the street in
+Barcelona, and about the open data and tools a team could build on — so it can support
+decision-making and task management during the hackathon. Read by both humans and AI agents.
 
-> Replace `<subject>` above and throughout this file with the thing this KB is about (an
-> association, a company migration, a personal domain, a product…). See [`TEMPLATE.md`](TEMPLATE.md)
-> to instantiate.
-
-> **Privacy.** Decide per subject whether this repo is private. If it holds people's contact
-> details or anything sensitive (see [`kb-framework.md`](kb-framework.md) §10, §13), keep it
-> private and never publish it or reference its contents on a public surface.
+> **Privacy — this repo is PUBLIC** ([github.com/alexfdz/arrels-kb](https://github.com/alexfdz/arrels-kb)).
+> It deals with a vulnerable population, so (see [`kb-framework.md`](kb-framework.md) §10, §13):
+> - **Never** record data about identifiable people living on the street: no names, photos,
+>   personal stories that identify someone, or the place where a specific person sleeps — even
+>   if it appeared in the press. Aggregates and service points (shelters, showers, food) only.
+> - Arrels, Capitole and other organizations' staff: public roles only, never personal phones or
+>   emails. Contacts in the people registry are generic, public channels.
+> - No full copies of web pages, PDFs or Arrels' guide in git (copyright, and the repo is not a
+>   mirror): a registry row with the URL and retrieval date plus our own summary. Local snapshots
+>   go in the gitignored `raw/web/`.
+> - No credentials anywhere tracked (`sources.local.md` and `.env` are gitignored).
 
 ## How to read this KB (routing)
 
@@ -144,6 +151,7 @@ regenerated, never edited.
 
 Structure, filenames, field names and templates are in **English** (the task tokens — `plazo`,
 `complejidad`, `espera`, `fuente`, the box state names, the `fuente` vocabulary and the actor kind
-`fuera` — are the exception: the tooling parses them literally). Choose one language for the
-subject content (domain pages, decisions, meeting notes, glossary definitions) and use it
-consistently; record the choice here.
+`fuera` — are the exception: the tooling parses them literally). The subject content
+(domain pages, registry rows, decisions, meeting notes, glossary definitions) is in **Spanish**.
+Sources are often in Catalan: keep Catalan proper names and official terms as they are (e.g.
+*Xarxa d'Atenció a Persones Sense Llar*) and add them to `glossary.md` with their Spanish meaning.

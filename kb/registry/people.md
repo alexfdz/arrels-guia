@@ -1,6 +1,6 @@
 # People registry
 
-> Last updated: 2026-08-27
+> Last updated: 2026-11-27
 
 Members, contacts, collaborators, stakeholders and partners. In most subjects people are central,
 so they are a first-class entity (`kb-framework.md` §10). Stable facts only; campaign state lives
@@ -16,3 +16,4 @@ Status: `active` · `prospect` · `lapsed` · `alumnus`
 
 | ID | Name | Roles | Status | Contact | Note |
 |----|------|-------|--------|---------|------|
+| M-0001 | Alex F. | lead | active | [github.com/alexfdz](https://github.com/alexfdz) | Propietario de la KB; participante en Hack the Map |
