@@ -38,13 +38,21 @@ Actors are roles and teams, never people: a task stays the same when the person 
 
 ## Areas and projects
 
-*Pendiente:* los dominios y el proyecto del hackathon se crean con la primera investigación.
+- [ARRELS](domains/ARRELS.md) — Fundació Arrels: servicios, cifras, herramientas e incidencia.
+- [CALLE](domains/CALLE.md) — la realidad y las barreras de las personas que viven en la calle.
+- [DATOS](domains/DATOS.md) — datos abiertos, la guía como dataset, herramientas análogas y
+  lecciones de diseño.
+- [hack-the-map-2026](projects/hack-the-map-2026.md) — el hackathon del 2026-11-28 (active).
 
 ## Current state
 
-KB recién instanciada a partir de
-[knowledge-base-template](https://github.com/alexfdz/knowledge-base-template). Siguiente paso:
-consolidar la investigación sobre el hackathon, Arrels y los retos del sinhogarismo en Barcelona.
+- **2026-11-27.** KB instanciada y publicada (D-0001). Consolidada la investigación en cuatro
+  dossiers (R-0001…R-0004, más el de datos y herramientas) con sus fuentes, hallazgos (F-),
+  preguntas (Q-) e ideas (I-).
+- **Mañana, 2026-11-28.** Arrels presenta el reto a las 10:00; el enunciado no es público
+  (F-0004). Las preguntas para ese momento son Q-0001…Q-0009 y los candidatos y criterios de
+  elección están en el [proyecto](projects/hack-the-map-2026.md).
+- **Pendiente de decidir:** la línea roja de privacidad D-0002 (propuesta).
 
 ## Links
 

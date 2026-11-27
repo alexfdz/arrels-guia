@@ -50,9 +50,12 @@ Ongoing areas (PARA "areas"). The domain page holds interpretation — what each
 *there*, and the detail behind open questions. Read the domain page before answering questions
 in its area.
 
-**None created yet.** Define your domains for this subject (cap 10 — `kb-framework.md` §3). For
-each, copy [`templates/domain.md`](templates/domain.md) to `domains/<CODE>.md` (uppercase
-mnemonic), then list it here as `- **`<CODE>`** [<Name>](domains/<CODE>.md) — <one line>`.
+- **`ARRELS`** [Fundació Arrels](domains/ARRELS.md) — la organización: modelo, servicios, cifras,
+  herramientas, datos propios e incidencia.
+- **`CALLE`** [Vivir en la calle en Barcelona](domains/CALLE.md) — magnitud, perfil, barreras,
+  riesgos y políticas que afectan a las personas que viven en la calle.
+- **`DATOS`** [Datos abiertos, mapas y herramientas](domains/DATOS.md) — la guía de Arrels como
+  dataset, datos abiertos de Barcelona, herramientas análogas y lecciones de diseño.
 
 ## Projects
 
@@ -60,9 +63,8 @@ Finite work with an outcome and an end. The page owns narrative, dependencies, a
 its own `## Tasks`. See the recurring-event pattern in `kb-framework.md` §11 (one domain + one
 project per edition).
 
-**None created yet.** For each project, copy [`templates/project.md`](templates/project.md) to
-`projects/<key>.md` (kebab slug), then list it here as
-`- **[<key>](projects/<key>.md)** — <one line> — <status>`.
+- **[hack-the-map-2026](projects/hack-the-map-2026.md)** — participación en el hackathon
+  solidario Hack the Map (2026-11-28) con el reto de Arrels — active
 
 ## Teams
 
