@@ -64,8 +64,13 @@ de género, 112) no están en la API y siguen saliendo de la copia local.
 
    ```bash
    uv run --env-file .env uvicorn guia_bot.app:app --port 8000
-   cloudflared tunnel --url http://localhost:8000
+   ~/projects/personal/arrels-edge/run-tunnel.sh whatsapp-bot 8000
    ```
+
+   El túnel rápido de Cloudflare cambia de URL cada vez que se reinicia. Con el script de
+   `arrels-edge`, la URL nueva se registra en un Worker con dirección fija
+   (`https://whatsapp-bot.arrels.workers.dev`), que es la que va en Meta. El backoffice del equipo
+   se publica igual en `https://backoffice.arrels.workers.dev` (valor de `GUIA_API_URL`).
 
 4. En Meta, ir a WhatsApp → Configuration → Webhook y poner como Callback URL
    `https://<túnel>/webhook`, con el mismo `WHATSAPP_VERIFY_TOKEN`. Después, suscribirse al
