@@ -67,3 +67,9 @@ def test_named_centre_survives_a_wrong_category_and_tag(catalog: Catalog) -> Non
 
 def test_category_is_never_dropped_without_a_tag_or_centre(catalog: Catalog) -> None:
     assert catalog.search(Query(categoria="salud"))["servicios"] == []
+
+
+def test_need_is_kept_before_open_now(catalog: Catalog) -> None:
+    result = catalog.search(Query(etiqueta="desayuno", categoria="comer", abierto_ahora=True))
+    assert ids(result) == ["3-comer-2"]
+    assert result["filtros_quitados"] == ["abierto_ahora"]

@@ -62,3 +62,19 @@ def test_same_service_twice_with_different_text_is_shown_once(catalog: Catalog) 
     items = [{"id": "1-higiene-0", "texto": "A 9h 12h"}, {"id": "1-higiene-0", "texto": "B 9h 12h"}]
     reply = render(Answer(tipo="respuesta", idioma="en", servicios=items), catalog, {"1-higiene-0"})
     assert reply.count("Centro 1-higiene-0") == 1
+
+
+def test_emergency_shows_every_returned_notice(catalog: Catalog) -> None:
+    reply = render(Answer(tipo="emergencia", idioma="es"), catalog, {"aviso-0"})
+    assert "Máximo 3 días al año." in reply
+
+
+def test_services_of_one_centre_share_a_single_card(catalog: Catalog) -> None:
+    shower = dict(catalog.services["1-higiene-0"])
+    breakfast = shower | {"id": "1-comer-9", "category": "comer", "text": "Desayuno de 8h a 9h."}
+    centre = Catalog(catalog.guide | {"services": [shower, breakfast]})
+    items = [{"id": "1-higiene-0"}, {"id": "1-comer-9"}]
+    answer = Answer(tipo="respuesta", servicios=items)
+    reply = render(answer, centre, {"1-higiene-0", "1-comer-9"})
+    assert reply.count("Centro 1-higiene-0") == 1
+    assert reply.count("🕒") == 2

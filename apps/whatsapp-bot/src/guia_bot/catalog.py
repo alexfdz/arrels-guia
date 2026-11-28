@@ -138,7 +138,7 @@ class Catalog:
         if query.nombre or query.numero is not None:
             plans.append(["distrito", "etiqueta", "categoria"])
         if query.abierto_ahora:
-            plans += [[*plan, "abierto_ahora"] for plan in plans]
+            plans = [variant for plan in plans for variant in (plan, [*plan, "abierto_ahora"])]
         steps: list[tuple[list[str], Query]] = []
         for plan in plans:
             dropped = [name for name in plan if getattr(query, name)]

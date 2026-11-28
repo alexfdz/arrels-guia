@@ -50,3 +50,7 @@ addopts = "-q"
 
 [tool.uv.build-backend]
 module-name = "guia_bot"
+
+[tool.ruff.lint.per-file-ignores]
+# Fixed replies in many languages use their own punctuation (e.g. the Urdu full stop).
+"src/guia_bot/render.py" = ["RUF001"]

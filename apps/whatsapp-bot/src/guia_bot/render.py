@@ -25,6 +25,9 @@ NOTHING_OPEN_NOW = {
     "en": "⏰ None is open right now. These open on other days or at other times:",
     "fr": "⏰ Aucun n'est ouvert maintenant. Ceux-ci ouvrent d'autres jours ou à d'autres heures :",
     "ar": "⏰ لا يوجد أي مكان مفتوح الآن. هذه تفتح في أيام أو ساعات أخرى:",
+    "ro": "⏰ Acum nu este niciunul deschis. Acestea se deschid în alte zile sau la alte ore:",
+    "ur": "⏰ اس وقت کوئی جگہ کھلی نہیں ہے۔ یہ دوسرے دنوں یا اوقات میں کھلتی ہیں:",
+    "pt": "⏰ Agora não há nenhum aberto. Estes abrem noutros dias ou a outras horas:",
 }
 UNVERIFIED = {
     "es": "⚠️ No he podido comprobar los horarios actuales: pueden haber cambiado.",
@@ -32,6 +35,9 @@ UNVERIFIED = {
     "en": "⚠️ I could not verify the current opening hours: they may have changed.",
     "fr": "⚠️ Je n'ai pas pu vérifier les horaires actuels : ils ont pu changer.",
     "ar": "⚠️ لم أتمكن من التحقق من المواعيد الحالية: ربما تغيّرت.",
+    "ro": "⚠️ Nu am putut verifica programul actual: este posibil să se fi schimbat.",
+    "ur": "⚠️ میں موجودہ اوقات کی تصدیق نہیں کر سکا: ہو سکتا ہے وہ بدل گئے ہوں۔",
+    "pt": "⚠️ Não consegui confirmar os horários atuais: podem ter mudado.",
 }
 KINDS = {"respuesta", "sin_resultados", "fuera_de_ambito", "saludo", "emergencia"}
 
@@ -67,17 +73,32 @@ def maps_link(service: dict) -> str:
     return f"https://www.google.com/maps/search/?api=1&query={quote_plus(target)}"
 
 
-def card(number: int, service: dict, text: str) -> str:
-    icons = ("👩 " if service["women"] else "") + ("🐕" if service["pets"] else "")
-    location = f"📍 {service['address']}"
-    if service["transit"]:
-        location += f" · 🚇 {service['transit']}"
-    open_mark = "✅ " if service.get("open_now") else ""
-    lines = [f"{open_mark}*{number}. {service['name']}*", location, f"🕒 {text}"]
+def card(number: int, services: list[dict], texts: list[str]) -> str:
+    """One centre, with one 🕒 line per chosen service, so a centre never appears twice."""
+    first = services[0]
+    women = any(s["women"] for s in services)
+    pets = any(s["pets"] for s in services)
+    icons = ("👩 " if women else "") + ("🐕" if pets else "")
+    location = f"📍 {first['address']}"
+    if first["transit"]:
+        location += f" · 🚇 {first['transit']}"
+    open_mark = "✅ " if any(s.get("open_now") for s in services) else ""
+    lines = [f"{open_mark}*{number}. {first['name']}*", location]
+    lines += [f"🕒 {text}" for text in dict.fromkeys(texts)]
     if icons.strip():
         lines.append(icons.strip())
-    lines.append(f"🗺️ {maps_link(service)}")
+    lines.append(f"🗺️ {maps_link(first)}")
     return "\n".join(lines)
+
+
+def by_centre(items: list[dict], catalog: Catalog) -> list[list[dict]]:
+    """Group chosen items by centre, keeping the order of first appearance."""
+    groups: dict[str, list[dict]] = {}
+    for item in items:
+        service = catalog.services[item["id"]]
+        key = f"{service['name']}|{service['address']}"
+        groups.setdefault(key, []).append(item)
+    return list(groups.values())
 
 
 def chosen(items: list[dict], allowed: set[str], limit: int) -> list[dict]:
@@ -103,12 +124,19 @@ def render(
     services = chosen(answer.servicios, allowed, MAX_SERVICES)
     if nothing_open and services:
         parts.append(NOTHING_OPEN_NOW.get(answer.idioma, NOTHING_OPEN_NOW["es"]))
-    for number, item in enumerate(services, start=1):
-        service = catalog.services[item["id"]]
-        parts.append(
-            card(number, service, safe_text(service["text"], item.get("texto"), answer.idioma))
-        )
-    for item in chosen(answer.avisos, allowed, 3):
+    for number, group in enumerate(by_centre(services, catalog), start=1):
+        records = [catalog.services[item["id"]] for item in group]
+        texts = [
+            safe_text(record["text"], item.get("texto"), answer.idioma)
+            for record, item in zip(records, group, strict=True)
+        ]
+        parts.append(card(number, records, texts))
+    notice_items = chosen(answer.avisos, allowed, 3)
+    if kind == "emergencia":
+        picked = {item["id"] for item in notice_items}
+        extra = [{"id": n} for n in catalog.notices if n in allowed and n not in picked]
+        notice_items = (notice_items + extra)[:5]
+    for item in notice_items:
         notice = catalog.notices[item["id"]]
         parts.append("📌 " + safe_text(notice["text"], item.get("texto"), answer.idioma))
     if not services and kind != "saludo":
