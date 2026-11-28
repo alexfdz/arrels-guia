@@ -87,6 +87,9 @@ estimates. The choice now is one of approach within the challenge:
     account, code in branch `python-worker` of R-0082.
   - Cloudflare's Project Galileo gives eligible public-interest nonprofits its services for
     free (R-0086). Arrels would have to apply.
+  - The PDF generator renders with Chromium (F-0076), which a plain Worker can't run. It
+    needs Cloudflare's Browser Rendering, Containers (Workers Paid) or a small server
+    (inference).
 - **Abandonment risk.** If nobody maintains the prototype afterwards, the value is lost (Q-0007).
 - **Start time:** 9:30 official (F-0057). The demo is at 17:10 and work must be saved at 16:45.
 
@@ -98,7 +101,8 @@ of 2026-11-13), R-0009 (street guide), R-0013 (hostile architecture map), R-0018
 dossier), R-0054 (Soliguia), R-0056…R-0061 (Open Data BCN datasets), R-0072 and R-0079 (challenge
 guide), R-0075 (team Drive folder), R-0076 (Jotform export), R-0077 (2026 print guide), R-0078 (its
 Word manuscript), R-0080…R-0082 (WhatsApp channel: pricing, proposal, prototype), R-0083 (team
-backoffice API), R-0085 (stable URLs).
+backoffice API), R-0085 (stable URLs), R-0087 and R-0088 (PDF
+generator).
 
 ## Allocation
 
@@ -117,6 +121,8 @@ backoffice API), R-0085 (stable URLs).
   - Contexto (2026-11-28): → hecha. 9 datasets downloaded and normalised to GeoJSON in `raw/web/datasets/2026-11-28/geojson/` (README with counts); data problems in F-0054 and F-0055 (session of 2026-11-28).
 - [ ] Reshape the Jotform export into resource → service records (latest submission per entity, direct-access flag per category, personal fields dropped) as the prototype's seed data | plazo: 2026-11-28 | complejidad: medium | owner: @team | tags: data, prototype | fuente: hallazgo F-0064
   - Contexto (2026-11-28): columns must be mapped by position because some names collide; only 16 rows have coordinates, so addresses need geocoding (F-0064, F-0065) (session of 2026-11-28).
+- [ ] Map backoffice records to the PDF generator's schema (categories, service types, districts, fields, mandatory Social Services) so the map's Generate PDF button works | plazo: 2026-11-28 | complejidad: medium | owner: @team | tags: prototype, pdf | fuente: hallazgo F-0077
+  - Contexto (2026-11-28): the PDF API has no CORS and no shared URL yet, so it also needs a host that can run Chromium and a same-origin route from the map (F-0076) (session of 2026-11-28).
 - [ ] Prepare a web map skeleton (Leaflet or MapLibre) that loads GeoJSON and works on mobile | plazo: 2026-11-28 | complejidad: medium | owner: @team | tags: prototype | fuente: idea I-0001
 - [x] Convert the hostile architecture KML to GeoJSON with a quality diagnosis (duplicates, out of range, unnamed) | plazo: 2026-11-28 | complejidad: medium | owner: @team | tags: prototype, data | fuente: idea I-0002
   - Contexto: public data (F-0038); review the photos before reusing them (Q-0008). Kept outside the repo until the licence is known.
@@ -143,4 +149,5 @@ backoffice API), R-0085 (stable URLs).
   R-0085).
 - 2026-11-28 — Bot tested as a Cloudflare Python Worker: too much CPU for the free plan
   (F-0073); usage log moved to D1 in that branch. Backoffice stack recorded (F-0074).
+- 2026-11-28 — PDF generator handoff consolidated (R-0087, R-0088, F-0075…F-0077, Q-0014).
 - 2026-11-28 — KB translated to English (D-0004).

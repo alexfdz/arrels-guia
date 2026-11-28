@@ -22,6 +22,8 @@ English meaning.
 | aporophobia (aporofobia) | Rejection of or hostility towards poor people; Arrels measures it in its monograph on victimisation (F-0030) |
 | Arrels Localizador | Arrels' app and form for members of the public to report people sleeping on the street; the data is for internal use (F-0013) |
 | belongings storage (consigna) | Service for storing bags and documents. There is no long-term public belongings storage in Barcelona (F-0012) |
+| CAE | Centro de Alojamiento de Emergencia (emergency accommodation centre): one of the three Social Services the team's backoffice always shows (F-0077) |
+| CUESB | Centre d'Urgències i Emergències Socials de Barcelona (Barcelona's social emergencies centre); part of the PDF generator's fictional demo set of mandatory Social Services (F-0077) |
 | customer service window (WhatsApp) | The 24 hours after a person's last message to a business on WhatsApp, during which the business can reply with free-form service messages; outside it, only paid templates (F-0068) |
 | direct access (acceso directo) | A service a person can go to on their own, without a referral. It is the inclusion criterion for Arrels' street guide (F-0017) |
 | ETHOS | FEANTSA's European typology of homelessness: roofless, houseless, insecure housing, inadequate housing (R-0040) |

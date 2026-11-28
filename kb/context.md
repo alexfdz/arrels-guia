@@ -61,6 +61,9 @@ Actors are roles and teams, never people: a task stays the same when the person 
   neighbourhood or district.
 - **KB in English** (D-0004): since 2026-11-28 all subject content is written in English; the
   existing content was translated the same day.
+- **The team's pieces** (2026-11-28): the backoffice API (R-0083, F-0070), the WhatsApp bot
+  (R-0082) and the PDF generator (R-0088, F-0075), all on stable URLs or local servers
+  (D-0006). Gap: the PDF generator and the backoffice use different vocabularies (F-0077).
 
 ## Links
 

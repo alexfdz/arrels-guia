@@ -117,14 +117,26 @@ with coordinates and a last-reviewed date (criterion 5 of the project). Updates 
 WhatsApp enter through an intake queue that Arrels validates (F-0062). The WhatsApp prototype
 already reads it on every message and says the hours are unverified when it is down (F-0072).
 
-**A WhatsApp channel** (I-0012; proposal R-0081, prototype R-0082): Arrels already gives
-service users a WhatsApp line to its lawyers (F-0069). For an NGO that only answers inbound questions, the
-cost is low: incoming messages are free, and so are the first 1,000 replies a month per number;
-after that each reply to a Spanish number costs EUR 0.0166 (F-0071), writing first or outside
-the 24-hour window needs paid templates,
-and the nonprofit exemption cannot be requested yet (F-0068). The channel inherits the phone
-limits above (F-0033, F-0050), and the user's number is personal data that passes through Meta;
-inference: store no conversations, only aggregate counts (F-0062, D-0002).
+**A WhatsApp channel** (I-0012; proposal R-0081, prototype R-0082):
+- Arrels already gives service users a WhatsApp line to its lawyers (F-0069).
+- For an NGO that only answers inbound questions, the cost is low (F-0068, F-0071):
+  - incoming messages are free, and so are the first 1,000 replies a month per number;
+  - after that, each reply to a Spanish number costs EUR 0.0166;
+  - writing first, or outside the 24-hour window, needs paid templates;
+  - the nonprofit exemption can't be requested yet.
+- The channel inherits the phone limits above (F-0033, F-0050).
+- The user's number is personal data that passes through Meta. Inference: store no
+  conversations, only aggregate counts (F-0062, D-0002).
+
+**The PDF generator** (R-0087, R-0088, F-0075, F-0076): one call turns a JSON snapshot of the
+guide into the printable PDF, with filters and the mandatory Social Services always included.
+It has no data of its own, so whoever calls it must send the published records.
+- Its vocabulary is not the backoffice's (F-0077): the categories follow the Jotform blocks,
+  not the print guide's sections, and the districts, field names and Social Services differ.
+  An adapter between the two is the missing piece for the map's Generate PDF button.
+- Which Social Services are mandatory is open (Q-0014).
+- It renders with Chromium and has no CORS, so it needs a server that can run a browser and a
+  same-origin route from the map.
 
 ## What is decided here
 
@@ -143,6 +155,12 @@ guide, but not copy it (F-0021).
 
 The KML is public but has no declared licence; the linked photos must be reviewed in case people
 appear in them (F-0038).
+
+### Q-0014 — Which Social Services are mandatory?
+
+The backoffice pins SOASS, SAIER and CAE, as in the 2026 print guide. The PDF generator's demo
+policy uses SIS (another name for SOASS), SAIER and CUESB, but only as fictional test data
+(F-0077). Arrels has to confirm the set.
 
 ### Q-0011 — Soliguia: integrate or compete?
 
@@ -168,6 +186,10 @@ channel (F-0068, F-0071).
 
 **R-0081 · WhatsApp channel proposal** and **R-0082 · its prototype** — consulting the guide over
 WhatsApp with an agent limited to its content (I-0012).
+
+**R-0087 · PDF generator handoff** and **R-0088 · its repository** — the contract of the
+printable-guide generator: request schema, filters, mandatory Social Services, errors and
+limits (F-0075…F-0077).
 
 **R-0083 · Team backoffice API** — the live single source of truth the other outputs read
 (F-0070); access in `sources.md`.
@@ -245,3 +267,4 @@ model and maintenance (F-0049).
 | 2026-11-28 | Added the WhatsApp channel proposal with its cost and precedent (I-0012, R-0080…R-0082, F-0068, F-0069). |
 | 2026-11-28 | Added the team's backoffice API (R-0083, F-0070). |
 | 2026-11-28 | Verified the WhatsApp rates for Spain and the prototype's live link to the backoffice (R-0084, F-0071, F-0072). |
+| 2026-11-28 | Added the PDF generator and its vocabulary gap with the backoffice (R-0087, R-0088, F-0075…F-0077, Q-0014); reformatted the WhatsApp paragraph. |

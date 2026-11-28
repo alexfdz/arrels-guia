@@ -102,6 +102,8 @@ Web sources: `date` is the publication or last-update date when visible, `—` w
 | R-0084 | WhatsApp Business Platform rate card in EUR, effective 2026-10-01 ("Tarifas en EUR": cost per message by market and category) | Meta | 2026-11-28 | sheet | DATA, hack-the-map-2026 | — | Linked from R-0080, section "Rate cards and volume tiers"; a signed fbcdn download with no stable URL, labelled CSV but an xlsx; local copy in `raw/web/meta/2026-11-28/` (gitignored) |
 | R-0085 | arrels-edge: stable workers.dev URLs for the quick-tunnel services (Cloudflare Workers and KV) | Claude (arrels-kb session) for M-0001 | 2026-11-28 | repo | hack-the-map-2026 | — | <https://github.com/alexfdz/arrels-edge> (private; same collaborators as this KB); local copy in `~/projects/personal/arrels-edge` |
 | R-0086 | Project Galileo: Cloudflare's free security and developer services for public-interest organisations | Cloudflare | 2026-11-28 | web | hack-the-map-2026 | — | <https://www.cloudflare.com/galileo/>; read 2026-11-28 through search results; eligibility for Arrels not checked |
+| R-0087 | Interactive map → PDF download integration: handoff for the map's Generate PDF button (PDF API schema 1.0) | Hackathon team member (PDF generator) | 2026-11-28 | doc | hack-the-map-2026, DATA | derived-from R-0088 | [raw/team/2026-11-28-pdf-generator-handoff.md](../raw/team/2026-11-28-pdf-generator-handoff.md) |
+| R-0088 | arrels-pdf-generator-api: canonical guide JSON → printable PDF (Python service, renders with Playwright's Chromium) | Hackathon team member (PDF generator) | 2026-11-28 | repo | hack-the-map-2026, DATA | — | <https://github.com/guykahalani/arrels-pdf-generator-api> (public; last commit 6417c3c on 2026-11-28) |
 
 ## Relations
 

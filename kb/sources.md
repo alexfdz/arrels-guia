@@ -188,3 +188,34 @@ doesn't apply.
     about a minute (verified 2026-11-28).
   - `wrangler deploy --var KEY:VALUE` adds to the vars in the config; it doesn't replace them
     (verified 2026-11-28).
+
+### PDF generator API
+
+- **What:** the team's printable-guide generator (R-0088, F-0075): it turns a JSON snapshot of
+  the guide into the PDF for the map's Generate PDF button. The contract is in R-0087.
+- **Owner:** the team member who wrote it (`@team`). The repository is public on GitHub.
+- **Access:**
+  - There is no shared deployment URL yet (F-0076).
+  - To run it locally: clone R-0088, install its Python dependencies and Playwright's Chromium,
+    set `ARRELS_MANDATORY_POLICY=demo-v1` and `ARRELS_GUIDE_BRANDING=demo-v1`, and start uvicorn
+    (commands in R-0087 §9).
+  - The running server serves `/docs` and `/openapi.json`.
+- **Use:**
+
+  ```bash
+  curl --fail-with-body -X POST http://127.0.0.1:8000/v1/guides/validate \
+    -H 'Content-Type: application/json' --data-binary @request.json
+  curl --fail-with-body -X POST http://127.0.0.1:8000/v1/guides/pdf \
+    -H 'Content-Type: application/json' --data-binary @request.json --output guide.pdf
+  ```
+
+- **Rules:**
+  - Send only published, public data.
+  - Never send the Jotform export's personal fields (F-0065).
+- **Gotchas:**
+  - Every request must carry the full mandatory Social Services set, or it fails with 422
+    (F-0075). The demo set doesn't match the backoffice's (F-0077, Q-0014).
+  - Backoffice records need mapping first, because the categories, districts and field names
+    differ (F-0077).
+  - It has no CORS: a browser on another origin needs a proxy (F-0076).
+  - The taxonomy is marked `provisional-demonstration-taxonomy` (verified 2026-11-28).
