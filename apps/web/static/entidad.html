@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Formulario para Entidades · Guía de Calle Arrels</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al formulario</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="/assets/logo-arrels.png" alt="Logo Arrels Fundació" />
+        <div>
+          <h1 class="brand-title">Actualización de datos para entidades</h1>
+          <p class="brand-slogan">#nadiedurmiendoenlacalle · URL compartible con entidades colaboradoras</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="/">Ver guía pública</a>
+        <a class="btn btn-sm btn-ghost" href="/arrels">Backoffice Arrels</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" style="max-width:860px;">
+    <div class="banner">
+      <strong>Cómo funciona este formulario:</strong>
+      Los cambios que envíes <strong>quedan pendientes de revisión por el equipo de Arrels</strong>. La guía pública (mapa y PDF) mantendrá el horario anterior hasta que Arrels contraste y apruebe tu propuesta. Si un dato no lo sabes, puedes dejarlo como <em>Desconocido</em>.
+    </div>
+
+    <div id="submit-receipt" class="banner banner-ok hidden" role="status" aria-live="polite"></div>
+    <div id="submit-error" class="banner banner-warn hidden" role="alert"></div>
+
+    <form id="entity-form" class="card">
+      <h2 style="margin-top:0; font-size:1.1rem;">1. ¿Qué quieres enviar a Arrels?</h2>
+      <div class="form-grid form-grid-2">
+        <div class="field">
+          <label for="f-mode">Tipo de envío</label>
+          <select id="f-mode">
+            <option value="update">Actualizar un recurso ya publicado (recomendado)</option>
+            <option value="create">Proponer un recurso nuevo de acceso directo</option>
+          </select>
+        </div>
+        <div class="field" id="existing-picker-wrap">
+          <label for="f-existing">Selecciona tu recurso (se pre-rellenan los datos actuales)</label>
+          <select id="f-existing"></select>
+        </div>
+      </div>
+
+      <h2 style="font-size:1.1rem; margin-top:18px;">2. Datos públicos del recurso</h2>
+      <div class="form-grid form-grid-2">
+        <div class="field"><label for="f-name">Nombre del recurso *</label><input id="f-name" required /></div>
+        <div class="field"><label for="f-district">Distrito de Barcelona *</label><select id="f-district"></select></div>
+        <div class="field"><label for="f-address">Dirección completa</label><input id="f-address" placeholder="Ej.: Av. Meridiana, 197, Barcelona" /></div>
+        <div class="field"><label for="f-transit">Cómo llegar (Metro / FGC / Bus)</label><input id="f-transit" placeholder="Ej.: Metro L1 Navas" /></div>
+        <div class="field"><label for="f-contact">Teléfono o contacto público (opcional)</label><input id="f-contact" placeholder="Dejar vacío si no hay teléfono público" /></div>
+        <div class="field"><label for="f-obs">Observaciones públicas relevantes</label><input id="f-obs" placeholder="Ej.: Acceso directo sin derivación previa" /></div>
+      </div>
+
+      <h2 style="font-size:1.1rem; margin-top:18px;">3. Servicios, horarios y condiciones de acceso</h2>
+      <div id="f-services"></div>
+      <button type="button" class="btn btn-sm" id="btn-add-svc">+ Añadir otro servicio</button>
+
+      <div class="banner-internal" style="margin-top:18px;">
+        <strong>4. Datos de contacto de coordinación (SOLO USO INTERNO DE ARRELS · nunca se publicarán):</strong>
+        <div class="form-grid form-grid-2" style="margin-top:8px;">
+          <div class="field">
+            <label for="f-by-name">Tu nombre y entidad *</label>
+            <input id="f-by-name" required placeholder="Ej.: Marta Soler · Centro de día Meridiana" />
+          </div>
+          <div class="field">
+            <label for="f-by-contact">Teléfono o correo interno para que Arrels confirme *</label>
+            <input id="f-by-contact" required placeholder="Ej.: coordinacion@entidad.org · 600 000 000" />
+          </div>
+        </div>
+        <div class="field" style="margin-top:8px;">
+          <label for="f-comment">Explica brevemente qué cambia (por ejemplo, cambio de horario)</label>
+          <textarea id="f-comment" placeholder="Ej.: A partir del lunes abrimos duchas de 8:30 h a 11:30 h."></textarea>
+        </div>
+      </div>
+
+      <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px;">
+        <button type="submit" class="btn btn-primary">Enviar propuesta a revisión de Arrels</button>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    const SERVICE_OPTIONS = [
+      ['duchas', 'Duchas e higiene'],
+      ['consigna', 'Consigna'],
+      ['alimentacion', 'Alimentación'],
+      ['descanso', 'Descanso / Centro abierto'],
+      ['ropero', 'Ropero y lavandería'],
+      ['salud', 'Salud / Reducción de daños'],
+      ['servicios_sociales', 'Servicios Sociales'],
+    ];
+
+    let resources = [];
+    let currentServices = [];
+    let barcelonaToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function svcLabel(code) {
+      const f = SERVICE_OPTIONS.find((x) => x[0] === code);
+      return f ? f[1] : code;
+    }
+
+    function formatDateEs(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '';
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function nextDayIso(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+      const dt = new Date(iso + 'T12:00:00Z');
+      dt.setUTCDate(dt.getUTCDate() + 1);
+      return dt.toISOString().slice(0, 10);
+    }
+
+    function updateSingleDayHint(box) {
+      const dateInp = box.querySelector('.fs-exc-date');
+      const hintEl = box.querySelector('.fs-exc-hint');
+      const regInp = box.querySelector('.fs-sched');
+      if (!dateInp || !hintEl) return;
+      const d = dateInp.value || barcelonaToday;
+      const ret = nextDayIso(d);
+      const reg = (regInp && regInp.value.trim()) || 'el horario habitual publicado';
+      hintEl.innerHTML = `<strong>Solo el ${esc(formatDateEs(d))}</strong> (fecha de Barcelona). El <strong>${esc(formatDateEs(ret))}</strong> volverá automáticamente el horario habitual: «${esc(reg)}».`;
+    }
+
+    function renderServices() {
+      const box = document.getElementById('f-services');
+      box.innerHTML = currentServices.map((s, idx) => {
+        const isSingle = s.schedule_scope === 'single_day';
+        const exDate = s.exception_date || barcelonaToday;
+        return `
+        <div class="svc-editor-box" data-idx="${idx}" data-svc-type="${esc(s.service_type)}">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong>Servicio #${idx + 1}: ${esc(svcLabel(s.service_type))}</strong>
+            ${currentServices.length > 1 ? `<button type="button" class="btn btn-sm btn-ghost" onclick="removeSvc(${idx})">Quitar</button>` : ''}
+          </div>
+          <div class="field" style="margin-bottom:8px;">
+            <label>¿Este cambio de horario es habitual o solo para un día concreto?</label>
+            <div class="scope-toggle-row">
+              <label class="scope-pill ${!isSingle ? 'active' : ''}">
+                <input type="radio" name="fs-scope-${idx}" class="fs-scope" value="regular" ${!isSingle ? 'checked' : ''} />
+                Horario habitual
+              </label>
+              <label class="scope-pill ${isSingle ? 'active' : ''}">
+                <input type="radio" name="fs-scope-${idx}" class="fs-scope" value="single_day" ${isSingle ? 'checked' : ''} />
+                Solo este día
+              </label>
+            </div>
+          </div>
+          <div class="exception-box ${isSingle ? '' : 'hidden'}">
+            <div class="form-grid form-grid-2">
+              <div class="field">
+                <label>Fecha del cambio puntual (hora de Barcelona) *</label>
+                <input type="date" class="fs-exc-date" value="${esc(exDate)}" />
+              </div>
+              <div class="field">
+                <label>Horario SOLO para ese día *</label>
+                <input class="fs-exc-sched" value="${esc(s.exception_schedule || '')}" placeholder="Ej.: De 14:37 h a 15:19 h" />
+              </div>
+            </div>
+            <div class="field" style="margin-top:6px;">
+              <label>Condiciones solo ese día (opcional; dejar vacío para mantener las habituales)</label>
+              <input class="fs-exc-cond" value="${esc(s.exception_conditions || '')}" placeholder="Ej.: Acceso directo sin cita previa" />
+            </div>
+            <p class="exc-return-note fs-exc-hint" style="margin-bottom:0;"></p>
+          </div>
+          <div class="form-grid form-grid-2" style="margin-top:8px;">
+            <div class="field"><label>Tipo de servicio</label>
+              <select class="fs-type">${SERVICE_OPTIONS.map(([k, l]) => `<option value="${k}" ${s.service_type === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
+            </div>
+            <div class="field"><label>${isSingle ? 'Horario habitual (se conserva para el día siguiente)' : 'Días y horario habitual de atención'}</label>
+              <input class="fs-sched" value="${esc(s.days_schedule)}" placeholder="Ej.: De lunes a sábado de 8:30 h a 11:30 h" />
+            </div>
+            <div class="field"><label>Condiciones habituales de acceso</label>
+              <input class="fs-cond" value="${esc(s.conditions)}" placeholder="Ej.: Pedir cita los lunes a las 8:30 h" />
+            </div>
+            <div class="form-grid form-grid-2">
+              <div class="field"><label>Adaptado a mujeres</label>
+                <select class="fs-women">
+                  <option value="unknown" ${s.women_adapted === 'unknown' ? 'selected' : ''}>Desconocido</option>
+                  <option value="yes" ${s.women_adapted === 'yes' ? 'selected' : ''}>Sí</option>
+                  <option value="no" ${s.women_adapted === 'no' ? 'selected' : ''}>No específico</option>
+                </select>
+              </div>
+              <div class="field"><label>Acceso con animal</label>
+                <select class="fs-pets">
+                  <option value="unknown" ${s.pets_allowed === 'unknown' ? 'selected' : ''}>Desconocido</option>
+                  <option value="yes" ${s.pets_allowed === 'yes' ? 'selected' : ''}>Sí</option>
+                  <option value="entrance" ${s.pets_allowed === 'entrance' ? 'selected' : ''}>En la entrada</option>
+                  <option value="no" ${s.pets_allowed === 'no' ? 'selected' : ''}>No</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      }).join('');
+
+      box.querySelectorAll('.svc-editor-box').forEach((card) => {
+        updateSingleDayHint(card);
+        card.querySelectorAll('.fs-scope').forEach((rad) => {
+          rad.addEventListener('change', () => {
+            currentServices = readServicesFromDom();
+            renderServices();
+          });
+        });
+        const dInp = card.querySelector('.fs-exc-date');
+        const rInp = card.querySelector('.fs-sched');
+        if (dInp) dInp.addEventListener('input', () => updateSingleDayHint(card));
+        if (rInp) rInp.addEventListener('input', () => updateSingleDayHint(card));
+      });
+    }
+
+    function readServicesFromDom() {
+      return Array.from(document.querySelectorAll('#f-services .svc-editor-box')).map((b, i) => {
+        const checkedScope = b.querySelector('.fs-scope:checked');
+        const scope = checkedScope ? checkedScope.value : 'regular';
+        const exDateEl = b.querySelector('.fs-exc-date');
+        const exSchedEl = b.querySelector('.fs-exc-sched');
+        const exCondEl = b.querySelector('.fs-exc-cond');
+        return {
+          service_key: (currentServices[i] && currentServices[i].service_key) || (b.querySelector('.fs-type').value + '-' + (i + 1)),
+          service_type: b.querySelector('.fs-type').value,
+          days_schedule: b.querySelector('.fs-sched').value,
+          conditions: b.querySelector('.fs-cond').value,
+          women_adapted: b.querySelector('.fs-women').value,
+          pets_allowed: b.querySelector('.fs-pets').value,
+          is_active: true,
+          schedule_scope: scope,
+          exception_date: scope === 'single_day' ? ((exDateEl && exDateEl.value) || barcelonaToday) : '',
+          exception_schedule: scope === 'single_day' ? ((exSchedEl && exSchedEl.value) || '') : '',
+          exception_conditions: scope === 'single_day' ? ((exCondEl && exCondEl.value) || '') : '',
+        };
+      });
+    }
+
+    function removeSvc(idx) {
+      currentServices = readServicesFromDom();
+      currentServices.splice(idx, 1);
+      renderServices();
+    }
+
+    function fillFromResource(rid) {
+      const r = resources.find((x) => x.id === Number(rid));
+      if (!r) return;
+      document.getElementById('f-name').value = r.name || '';
+      document.getElementById('f-district').value = r.district || 'Ciutat Vella';
+      document.getElementById('f-address').value = r.address || '';
+      document.getElementById('f-transit').value = r.transit || '';
+      document.getElementById('f-contact').value = r.public_contact || '';
+      document.getElementById('f-obs').value = r.public_observations || '';
+      currentServices = (r.services || []).map((s) => ({
+        ...s,
+        days_schedule: s.regular_schedule || s.days_schedule || '',
+        conditions: s.regular_conditions != null ? s.regular_conditions : (s.conditions || ''),
+        schedule_scope: 'regular',
+        exception_date: barcelonaToday,
+        exception_schedule: '',
+        exception_conditions: '',
+      }));
+      if (!currentServices.length) {
+        currentServices = [{ service_key: 'duchas', service_type: 'duchas', days_schedule: '', conditions: '', women_adapted: 'unknown', pets_allowed: 'unknown', is_active: true, schedule_scope: 'regular', exception_date: barcelonaToday, exception_schedule: '', exception_conditions: '' }];
+      }
+      renderServices();
+    }
+
+    async function init() {
+      const resp = await fetch('/api/public/resources-list', { cache: 'no-store' });
+      const data = await resp.json();
+      resources = data.resources || [];
+      if (data.barcelona_today) barcelonaToday = data.barcelona_today;
+
+      const dSel = document.getElementById('f-district');
+      dSel.innerHTML = (data.districts || []).map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
+
+      const rSel = document.getElementById('f-existing');
+      rSel.innerHTML = resources.map((r) => `<option value="${r.id}">${esc(r.name)} (${esc(r.district)})</option>`).join('');
+
+      const qRid = new URLSearchParams(window.location.search).get('recurso');
+      if (qRid && resources.some((r) => String(r.id) === qRid)) {
+        rSel.value = qRid;
+      }
+      if (resources.length) fillFromResource(rSel.value);
+
+      rSel.addEventListener('change', () => fillFromResource(rSel.value));
+      document.getElementById('f-mode').addEventListener('change', (e) => {
+        const isCreate = e.target.value === 'create';
+        document.getElementById('existing-picker-wrap').classList.toggle('hidden', isCreate);
+        if (isCreate) {
+          document.getElementById('f-name').value = '';
+          document.getElementById('f-address').value = '';
+          document.getElementById('f-transit').value = '';
+          document.getElementById('f-contact').value = '';
+          document.getElementById('f-obs').value = '';
+          currentServices = [{ service_key: 'duchas', service_type: 'duchas', days_schedule: '', conditions: '', women_adapted: 'unknown', pets_allowed: 'unknown', is_active: true, schedule_scope: 'regular', exception_date: barcelonaToday, exception_schedule: '', exception_conditions: '' }];
+          renderServices();
+        } else if (resources.length) {
+          fillFromResource(rSel.value);
+        }
+      });
+    }
+
+    document.getElementById('btn-add-svc').addEventListener('click', () => {
+      currentServices = readServicesFromDom();
+      currentServices.push({ service_key: 'svc-' + (currentServices.length + 1), service_type: 'consigna', days_schedule: '', conditions: '', women_adapted: 'unknown', pets_allowed: 'unknown', is_active: true, schedule_scope: 'regular', exception_date: barcelonaToday, exception_schedule: '', exception_conditions: '' });
+      renderServices();
+    });
+
+    document.getElementById('entity-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('submit-error');
+      const okBox = document.getElementById('submit-receipt');
+      errBox.classList.add('hidden');
+      okBox.classList.add('hidden');
+
+      const mode = document.getElementById('f-mode').value;
+      const targetId = mode === 'update' ? Number(document.getElementById('f-existing').value) : null;
+      const targetObj = targetId ? resources.find((r) => r.id === targetId) : null;
+
+      const body = {
+        target_resource_id: targetId,
+        base_version: targetObj ? targetObj.published_version : null,
+        submitted_by_name: document.getElementById('f-by-name').value,
+        submitted_by_contact: document.getElementById('f-by-contact').value,
+        entity_comment: document.getElementById('f-comment').value,
+        payload: {
+          name: document.getElementById('f-name').value,
+          district: document.getElementById('f-district').value,
+          address: document.getElementById('f-address').value,
+          transit: document.getElementById('f-transit').value,
+          lat: targetObj ? targetObj.lat : 41.385,
+          lon: targetObj ? targetObj.lon : 2.173,
+          public_contact: document.getElementById('f-contact').value,
+          public_observations: document.getElementById('f-obs').value,
+          is_social_services: targetObj ? targetObj.is_social_services : false,
+          services: readServicesFromDom(),
+        },
+      };
+
+      try {
+        const resp = await fetch('/api/proposals', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || 'No se pudo enviar la propuesta');
+        okBox.innerHTML = `
+          <strong>Propuesta #${data.id} enviada a revisión de Arrels (estado: PENDIENTE).</strong><br/>
+          La guía pública (mapa y PDF) conserva el horario anterior hasta que una trabajadora de Arrels apruebe este cambio.<br/>
+          <a href="/" target="_blank" rel="noopener">Comprobar ahora en la guía pública</a> ·
+          <a href="/arrels" target="_blank" rel="noopener">Ir a la bandeja de Arrels</a>
+        `;
+        okBox.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.remove('hidden');
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de calle · (Sobre)vivir en Barcelona — Demostración en vivo · Arrels Fundació</title>
+
+<style>
+/* ===========================================
+   FONTS — local files only (works 100 % offline)
+   Bricolage Grotesque (display) · Hanken Grotesk (body) · Archivo (labels)
+   All OFL-1.1, licences in assets/fonts/
+   =========================================== */
+@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-display: block; font-weight: 200 800;
+  src: url('assets/fonts/bricolage-grotesque-latin-standard-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-display: block; font-weight: 200 800;
+  src: url('assets/fonts/bricolage-grotesque-latin-ext-standard-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-display: block; font-weight: 100 900;
+  src: url('assets/fonts/hanken-grotesk-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-display: block; font-weight: 100 900;
+  src: url('assets/fonts/hanken-grotesk-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Archivo'; font-style: normal; font-display: block; font-weight: 100 900; font-stretch: 62% 125%;
+  src: url('assets/fonts/archivo-latin-standard-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Archivo'; font-style: normal; font-display: block; font-weight: 100 900; font-stretch: 62% 125%;
+  src: url('assets/fonts/archivo-latin-ext-standard-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+/* ===========================================
+   THEME — yellow & black street wayfinding
+   =========================================== */
+:root {
+    --stage-bg: #0b0d0f;
+    --slide-bg: #16191c;
+    --asphalt: #16191c;
+    --panel: #1f2327;
+    --rule: #343a40;
+    --white: #f3efe6;
+    --muted: #a3a9af;
+    --dim: #6b7178;
+    --sign: #f4c430;
+    --sign-ink: #15140f;
+    --l2: #93248f;
+    --l3: #2e9b48;
+    --terra: #e0623b;
+    --font-display: 'Bricolage Grotesque', sans-serif;
+    --font-body: 'Hanken Grotesk', sans-serif;
+    --font-label: 'Archivo', sans-serif;
+    --pad-x: 120px;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ===========================================
+   FIXED 16:9 STAGE — viewport-base.css (full)
+   =========================================== */
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--stage-bg, #000); }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: var(--stage-bg, #000); }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--slide-bg, #fff); }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; display: block; visibility: hidden; opacity: 0; pointer-events: none; background: var(--slide-bg, #fff); }
+.slide.active, .slide.visible { visibility: visible; opacity: 1; pointer-events: auto; z-index: 1; }
+img, video, canvas, svg { max-width: 100%; max-height: 100%; }
+.deck-controls { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 1000; }
+@media print {
+    html, body { width: 1920px; height: auto; overflow: visible; background: #fff; }
+    .deck-viewport { position: static; overflow: visible; background: #fff; }
+    .deck-stage { position: static; width: auto; height: auto; transform: none !important; background: none; }
+    .slide { position: relative; display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; width: 1920px; height: 1080px; break-after: page; page-break-after: always; }
+    .slide:last-child { break-after: auto; page-break-after: auto; }
+    .deck-controls { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+}
+
+/* ===========================================
+   PRINT / PDF — one 1920×1080 page per slide, final animation state,
+   real text (selectable), no on-screen controls
+   =========================================== */
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .reveal, .reveal-scale, .route .stop { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .route .track { width: calc(100% - 100px) !important; transition: none !important; }
+    .progress, .edit-hotzone, .edit-toggle, .edit-banner, .keys-hint { display: none !important; }
+    /* blurred shadows get rasterised into dark boxes in PDF: keep only the hairline */
+    .shot { box-shadow: 0 0 0 2px #3a4046 !important; }
+    .stations i.now { box-shadow: none !important; }
+}
+
+/* ===========================================
+   SURFACES
+   =========================================== */
+.slide {
+    font-family: var(--font-body); color: var(--white);
+    background: radial-gradient(1200px 700px at 88% -5%, #252a30 0%, transparent 60%), var(--asphalt);
+    transition: opacity .45s ease, visibility .45s;
+}
+.slide::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(#ffffff0c 1.2px, transparent 1.3px); background-size: 22px 22px; }
+.slide.sign { background: var(--sign); color: var(--sign-ink); }
+.slide.sign::before { background-image: radial-gradient(#0000000f 1.2px, transparent 1.3px); }
+
+/* ===========================================
+   CHROME — top bar + station line (generated by JS)
+   =========================================== */
+.chrome-top { position: absolute; left: var(--pad-x); right: var(--pad-x); top: 52px; display: flex; align-items: center; gap: 26px;
+    font: 600 20px var(--font-label); font-stretch: 90%; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.chrome-top .logo { height: 50px; filter: invert(1); mix-blend-mode: screen; }
+.sign .chrome-top .logo { filter: none; mix-blend-mode: multiply; }
+.chrome-top .deck { flex: 1; }
+.chrome-top .section { color: var(--sign); }
+.chrome-top .page { color: var(--white); }
+.chrome-top .tag-reserve { padding: 6px 14px; border: 2px solid var(--muted); border-radius: 8px; color: var(--white); }
+.sign .chrome-top { color: #000000a0; }
+.sign .chrome-top .section, .sign .chrome-top .page { color: var(--sign-ink); }
+
+.stations { position: absolute; left: var(--pad-x); bottom: 52px; display: flex; align-items: center; }
+.stations i { width: 16px; height: 16px; border-radius: 50%; border: 3px solid var(--dim); background: var(--asphalt); }
+.stations i.past { border-color: var(--muted); background: var(--muted); }
+.stations i.now { width: 24px; height: 24px; border-color: var(--sign); background: var(--sign); box-shadow: 0 0 0 6px #f4c43033; }
+.stations b { width: 60px; height: 3px; background: var(--dim); }
+.stations b.past { background: var(--muted); }
+.sign .stations i { border-color: #00000055; background: var(--sign); }
+.sign .stations i.past { background: #00000055; border-color: transparent; }
+.sign .stations i.now { border-color: var(--sign-ink); background: var(--sign-ink); box-shadow: 0 0 0 6px #00000018; }
+.sign .stations b { background: #00000040; }
+.source { position: absolute; right: var(--pad-x); bottom: 46px; max-width: 1200px; text-align: right;
+    font: 500 18px/1.35 var(--font-label); font-stretch: 92%; letter-spacing: .03em; color: var(--dim); }
+.sign .source { color: #00000090; }
+
+/* ===========================================
+   TYPOGRAPHY & SHARED PIECES
+   =========================================== */
+.kicker { font: 700 22px var(--font-label); font-stretch: 90%; letter-spacing: .06em; text-transform: uppercase; color: var(--sign); }
+.sign .kicker { color: var(--sign-ink); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -.025em; }
+h2 { font-size: 76px; line-height: 1.02; }
+mark { background: none; color: var(--sign); }
+p { font-size: 28px; line-height: 1.42; color: #d8d4cb; }
+strong { color: var(--white); font-weight: 700; }
+.md { margin: 0 .07em; } /* Catalan l·l: room around the middle dot */
+.badge { display: inline-grid; place-items: center; min-width: 58px; height: 58px; padding: 0 12px; border-radius: 14px; font: 800 28px var(--font-display); color: #fff; }
+.b-l2 { background: var(--l2); } .b-l3 { background: var(--l3); } .b-sign { background: var(--sign); color: var(--sign-ink); } .b-ink { background: var(--sign-ink); color: var(--sign); }
+.shot { display: block; border-radius: 14px; box-shadow: 0 0 0 2px #3a4046, 0 30px 60px #00000070; }
+.shot-label { font: 700 20px var(--font-label); font-stretch: 90%; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.shot-label b { color: var(--white); }
+
+/* ===========================================
+   ROUTE DIAGRAM (cover) — track grows when visible
+   =========================================== */
+.route { position: absolute; left: var(--pad-x); right: var(--pad-x); height: 170px; }
+.route .track { position: absolute; left: 50px; top: 44px; height: 12px; width: 0; border-radius: 6px; background: linear-gradient(90deg, var(--l3), var(--sign)); transition: width 1.6s .7s cubic-bezier(.6,0,.2,1); }
+.visible .route .track { width: calc(100% - 100px); }
+.route .stop { position: absolute; top: 0; opacity: 0; transform: scale(.6); transition: opacity .5s, transform .6s var(--ease); }
+.visible .route .stop { opacity: 1; transform: none; }
+.route .stop i { display: block; width: 100px; height: 100px; border-radius: 50%; background: var(--asphalt); border: 10px solid var(--white); }
+.route .stop b { display: block; margin-top: 16px; font: 700 30px var(--font-body); white-space: nowrap; }
+.route .stop small { display: block; margin-top: 6px; font: 600 19px var(--font-label); font-stretch: 90%; letter-spacing: .06em; color: var(--muted); }
+.route .s1 { left: 0; transition-delay: .7s; }
+.route .s2 { left: 50%; margin-left: -50px; text-align: center; transition-delay: 1.3s; }
+.route .s2 i { margin: 0 auto; }
+.route .s2 b { margin-left: -200px; margin-right: -200px; }
+.route .s3 { right: 0; text-align: right; transition-delay: 1.9s; }
+.route .s3 i { margin-left: auto; border-color: var(--sign); background: var(--sign); }
+.route .s3 b { color: var(--sign); }
+
+/* ===========================================
+   REVEAL ANIMATIONS (replay on each visit)
+   =========================================== */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, .1s); }
+.reveal-scale { opacity: 0; transform: scale(.95); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, .2s); }
+.visible .reveal, .visible .reveal-scale { opacity: 1; transform: none; }
+.no-motion *, .no-motion *::before, .no-motion *::after { transition: none !important; animation: none !important; }
+
+/* ===========================================
+   01 · LA NECESIDAD
+   =========================================== */
+.cover .line-tag { position: absolute; left: var(--pad-x); top: 220px; display: flex; gap: 14px; align-items: center; font: 600 28px var(--font-body); }
+.cover .line-tag .t { margin-left: 8px; color: var(--muted); }
+.cover h1 { position: absolute; left: var(--pad-x); top: 320px; width: 1600px; font-size: 132px; line-height: .97; }
+.cover .route { bottom: 150px; }
+
+/* ===========================================
+   02 · LA RESPUESTA EN EL MÓVIL
+   =========================================== */
+.phone-slide .left { position: absolute; left: var(--pad-x); top: 190px; width: 640px; }
+.phone-slide h2 { font-size: 68px; }
+.legend-list { margin-top: 46px; display: flex; flex-direction: column; gap: 26px; list-style: none; }
+.legend-list li { display: grid; grid-template-columns: 56px 1fr; gap: 22px; align-items: center; }
+.legend-list .n { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--sign); color: var(--sign-ink); font: 800 28px var(--font-display); }
+.legend-list b { display: block; font: 700 32px/1.15 var(--font-display); letter-spacing: -.01em; }
+.legend-list span { display: block; margin-top: 2px; font-size: 26px; color: var(--muted); }
+.card-wrap { position: absolute; left: 830px; top: 168px; width: 970px; }
+.card-wrap img { width: 970px; height: auto; border-radius: 22px; }
+.pin-n { position: absolute; left: -28px; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--sign); color: var(--sign-ink); font: 800 28px var(--font-display); box-shadow: 0 0 0 6px var(--asphalt); }
+
+/* ===========================================
+   03 · LA GUÍA QUE TE LLEVAS
+   =========================================== */
+.carry h2 { position: absolute; left: var(--pad-x); top: 168px; width: 1680px; font-size: 64px; }
+.carry .cols { position: absolute; left: var(--pad-x); right: var(--pad-x); top: 350px; display: grid; grid-template-columns: 1fr 120px 1fr; }
+.carry .col { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.carry .col .shot-label { align-self: stretch; text-align: center; }
+.carry .strip { width: 780px; height: auto; border-radius: 8px; }
+.carry .map { height: 455px; width: auto; }
+.carry .eq { align-self: center; justify-self: center; width: 88px; height: 88px; border-radius: 50%; background: var(--sign); color: var(--sign-ink); display: grid; place-items: center; font: 800 62px/1 var(--font-display); margin-top: 120px; }
+.carry .key { position: absolute; left: var(--pad-x); right: var(--pad-x); top: 934px; text-align: center; font-size: 21px; color: var(--muted); }
+.carry .key b { color: var(--white); }
+
+/* ===========================================
+   04 · EL MOMENTO EN VIVO
+   =========================================== */
+.live h2 { position: absolute; left: var(--pad-x); top: 168px; width: 1680px; font-size: 72px; }
+.live .picto { position: absolute; left: var(--pad-x); top: 430px; width: 470px; }
+.live .picto img { width: 470px; height: auto; clip-path: inset(0 round 155px); display: block; }
+.live .picto p { margin-top: 18px; font-size: 21px; line-height: 1.35; color: var(--muted); }
+.verbs { position: absolute; left: 660px; top: 420px; width: 600px; list-style: none; display: flex; flex-direction: column; gap: 22px; }
+.verbs li { display: grid; grid-template-columns: 64px 1fr; gap: 22px; align-items: start; }
+.verbs .n { width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; background: var(--sign); color: var(--sign-ink); font: 800 32px var(--font-display); }
+.verbs b { display: block; font: 800 44px/1.05 var(--font-display); letter-spacing: -.02em; }
+.verbs span { display: block; margin-top: 6px; font-size: 23px; line-height: 1.35; color: #cfcbc2; }
+.jury { position: absolute; left: 1330px; top: 420px; width: 470px; }
+.jury img { width: 470px; height: auto; border-radius: 12px; }
+.jury p { margin-top: 12px; font-size: 19px; line-height: 1.35; color: var(--muted); }
+.jury .shot-label { margin-bottom: 10px; display: block; }
+
+/* ===========================================
+   05 · CIERRE
+   =========================================== */
+.closing h2 { position: absolute; left: var(--pad-x); top: 230px; width: 1640px; font-size: 124px; line-height: .97; letter-spacing: -.035em; }
+.closing .receive { position: absolute; left: var(--pad-x); top: 560px; width: 1500px; font-size: 44px; line-height: 1.3; color: var(--sign-ink); }
+.closing .receive b { font-weight: 800; }
+.closing .hash { position: absolute; left: var(--pad-x); top: 740px; font: 800 52px var(--font-display); letter-spacing: -.02em; }
+
+/* ===========================================
+   RESERVE SLIDES
+   =========================================== */
+.reserve h2 { position: absolute; left: var(--pad-x); top: 170px; width: 1680px; font-size: 62px; }
+.reserve .grid3 { position: absolute; left: var(--pad-x); right: var(--pad-x); top: 310px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.box { padding: 40px 40px; border-radius: 24px; background: var(--panel); border: 2px solid var(--rule); }
+.box .kicker { margin-bottom: 16px; }
+.box ul { list-style: none; }
+.box li { position: relative; padding: 16px 0 16px 32px; font-size: 27px; line-height: 1.4; color: #d0ccc3; border-top: 1px solid #ffffff10; }
+.box li:first-child { border-top: none; }
+.box li::before { content: ""; position: absolute; left: 2px; top: 29px; width: 12px; height: 12px; border-radius: 50%; border: 3px solid var(--sign); }
+.box .money { font: 800 88px/1 var(--font-display); letter-spacing: -.04em; color: var(--white); }
+.box .money.y { color: var(--sign); }
+.box .money small { font-size: 34px; }
+.box .cap { margin-top: 10px; font-size: 24px; line-height: 1.35; color: var(--muted); }
+.box .sep { height: 2px; background: var(--rule); margin: 24px 0; }
+code.k { font: 600 .88em var(--font-label); font-stretch: 90%; background: #ffffff14; border: 1px solid #ffffff22; padding: 0 8px; border-radius: 6px; color: var(--white); white-space: nowrap; }
+
+/* ===========================================
+   SCREEN-ONLY CONTROLS
+   =========================================== */
+.progress { position: fixed; left: 0; bottom: 0; height: 4px; background: var(--sign); width: 0; z-index: 1000; transition: width .4s var(--ease); }
+.edit-hotzone { position: fixed; top: 0; left: 0; width: 80px; height: 80px; z-index: 10000; cursor: pointer; }
+.edit-toggle { position: fixed; top: 16px; left: 16px; z-index: 10001; width: 48px; height: 48px; border-radius: 12px; border: none; background: var(--sign); color: var(--sign-ink); font: 700 22px var(--font-body); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+.edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+.editing [contenteditable="true"] { outline: 2px dashed #f4c43099; outline-offset: 6px; cursor: text; }
+.edit-banner { position: fixed; top: 16px; left: 76px; z-index: 10001; padding: 12px 18px; border-radius: 10px; background: #000c; color: var(--white); font: 500 14px var(--font-body); display: none; }
+.editing .edit-banner { display: block; }
+</style>
+</head>
+<body>
+
+<div class="edit-hotzone" aria-hidden="true"></div>
+<button class="edit-toggle" id="editToggle" title="Modo edición (E)" aria-label="Modo edición">✎</button>
+<div class="edit-banner">Modo edición · clic en un texto para editar · Ctrl/⌘+S guarda una copia · E para salir</div>
+
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+<!-- ============ 01 · LA NECESIDAD ============ -->
+<!-- Notas: Una persona sale del metro en Paral·lel a las 9 h y necesita ducharse. Pregunta real: «¿Dónde puedo ducharme cerca, cuándo puedo ir y necesito cita?». La guía impresa de Arrels salva días enteros, pero los horarios cambian y en la calle no siempre hay datos ni soltura digital. -->
+<section class="slide cover" data-section="La necesidad" data-source="Guía de calle 2026 · 40 centros reales · 76 servicios">
+  <div class="chrome-top reveal" style="--d:.05s"></div>
+  <div class="line-tag reveal" style="--d:.15s"><span class="badge b-l2">L2</span><span class="badge b-l3">L3</span><span class="t">Paral<span class="md">·</span>lel · 9:00 h</span></div>
+  <h1 class="reveal" style="--d:.3s">Salir del metro y saber dónde ducharte <mark>sin perder la mañana.</mark></h1>
+  <div class="route">
+    <div class="track"></div>
+    <div class="stop s1"><i></i><b>Metro Paral<span class="md">·</span>lel</b><small>SALIDA</small></div>
+    <div class="stop s2"><i></i><b>Unos 320 m en línea recta</b><small>SIN DATOS MÓVILES</small></div>
+    <div class="stop s3"><i></i><b>Arrels Fundació [6]</b><small>DUCHA · SIN CITA PREVIA</small></div>
+  </div>
+</section>
+
+<!-- ============ 02 · LA RESPUESTA EN EL MÓVIL ============ -->
+<!-- Notas: Señalar los cuatro números sobre la ficha real. Todo está en la primera tarjeta, sin abrir otra página. La distancia es aproximada y en línea recta, calculada en el propio móvil. -->
+<section class="slide phone-slide" data-section="La respuesta en el móvil" data-source="Captura real de la guía pública · móvil 390 px · filtro Duchas · punto Paral·lel / Raval">
+  <div class="chrome-top reveal" style="--d:.05s"></div>
+  <div class="left">
+    <div class="kicker reveal" style="--d:.1s">Ficha Arrels Fundació [6]</div>
+    <h2 class="reveal" style="--d:.15s;margin-top:14px">La primera tarjeta ya <mark>responde a todo</mark></h2>
+    <ul class="legend-list">
+      <li class="reveal" style="--d:.35s"><span class="n">1</span><div><b>Dónde</b><span>c/ Riereta, 24 · unos 320 m en línea recta</span></div></li>
+      <li class="reveal" style="--d:.5s"><span class="n">2</span><div><b>Qué hay</b><span>Pictograma de ducha · Duchas e higiene</span></div></li>
+      <li class="reveal" style="--d:.65s"><span class="n">3</span><div><b>Si necesito cita</b><span>✓ Sin cita previa</span></div></li>
+      <li class="reveal" style="--d:.8s"><span class="n">4</span><div><b>Cuándo</b><span>Lunes a viernes, 9–12 h y 15:30–18:30 h</span></div></li>
+    </ul>
+  </div>
+  <div class="card-wrap reveal-scale" style="--d:.2s">
+    <img class="shot" src="assets/ficha-arrels-6-movil.png" alt="Captura real de la ficha de Arrels Fundació [6] en el móvil: ~320 m en línea recta, c/ Riereta 24, Duchas e higiene, Sin cita previa, horario de lunes a viernes de 9h a 12h y de 15:30h a 18:30h">
+    <span class="pin-n" style="top:162px">1</span>
+    <span class="pin-n" style="top:260px">2</span>
+    <span class="pin-n" style="top:336px">3</span>
+    <span class="pin-n" style="top:435px">4</span>
+  </div>
+</section>
+
+<!-- ============ 03 · LA GUÍA QUE TE LLEVAS ============ -->
+<!-- Notas: Misma búsqueda (Duchas + Ciutat Vella) en la web y en la Hoja PDF A4. El PDF numera por orden 1–6; la leyenda de abajo los relaciona con las referencias de la guía. -->
+<section class="slide carry" data-section="La guía que te llevas" data-source="Web: guía pública, Duchas + Ciutat Vella · PDF: guia-arrels-duchas-ciutat-vella.pdf, pág. 1/6">
+  <div class="chrome-top reveal" style="--d:.05s"></div>
+  <h2 class="reveal" style="--d:.1s">Los mismos seis centros con ducha y los tres Servicios Sociales, <mark>también en papel</mark></h2>
+  <div class="cols">
+    <div class="col reveal-scale" style="--d:.3s">
+      <div class="shot-label"><b>En la web</b> · Duchas + Ciutat Vella</div>
+      <img class="strip" src="assets/web-duchas-ciutat-vella-resumen.png" alt="Recorte real de la web: 6 centro(s) reales encontrados · 3 Serv. Sociales siempre disponibles">
+      <img class="shot map" src="assets/web-duchas-ciutat-vella-mapa.png" alt="Recorte real del mapa web con los pines de ducha 6, 8, 10, 11, 22 y 25 y Servicios Sociales S1">
+    </div>
+    <div class="eq reveal-scale" style="--d:.7s">=</div>
+    <div class="col reveal-scale" style="--d:.5s">
+      <div class="shot-label"><b>En la Hoja PDF A4</b> · sin red</div>
+      <img class="strip" src="assets/pdf-duchas-ciutat-vella-seleccion.png" alt="Recorte real del PDF: Selección impresa Duchas e higiene, Ciutat Vella. Centros reales en la selección: 6. Servicios Sociales incluidos siempre: 3">
+      <img class="shot map" src="assets/pdf-duchas-ciutat-vella-mapa.png" alt="Recorte real del plano del PDF con los centros 1 a 6 y los Servicios Sociales S1, S2 y S3">
+    </div>
+  </div>
+  <p class="key reveal" style="--d:.9s">Plano del PDF: <b>1</b> Arrels [6] · <b>2</b> Metzineres [8] · <b>3</b> CAS Sala Baluard [10] · <b>4</b> ARD-Lluís Companys [11] · <b>5</b> Santa Anna [22] · <b>6</b> Sant’Egidio [25] · <b>S1–S3</b> Servicios Sociales [1, 2, 3]</p>
+</section>
+
+<!-- ============ 04 · EL MOMENTO EN VIVO ============ -->
+<!-- Notas: Aquí se deja la presentación y se abre la vista del jurado (192.168.30.98:8421/?demo=1&services=duchas). No recargar: la web se actualiza sola cada 8 s. Si el pin cae fuera del encuadre, pulsar «Centrar en mapa». La sede reservada para el jurado todavía NO está publicada. -->
+<section class="slide live" data-section="El momento en vivo" data-source="Pictograma y vista del jurado: capturas reales de la guía pública, 28/11/2026 16:06">
+  <div class="chrome-top reveal" style="--d:.05s"></div>
+  <h2 class="reveal" style="--d:.1s">Arrels publica una sede<br>y <mark>aparece una ducha en el mapa</mark></h2>
+  <figure class="picto reveal-scale" style="--d:.3s">
+    <img src="assets/pictograma-ducha-pin-22.png" alt="Pictograma real de ducha en un pin del mapa (sede ya publicada, referencia 22)">
+    <p>Así se ve una ducha en el mapa. Ejemplo real: sede ya publicada [22].</p>
+  </figure>
+  <ol class="verbs">
+    <li class="reveal" style="--d:.45s"><span class="n">1</span><div><b>Revisar</b><span>El equipo de Arrels revisa la propuesta en su panel.</span></div></li>
+    <li class="reveal" style="--d:.6s"><span class="n">2</span><div><b>Publicar</b><span>La aprueba. Nada sale sin esa revisión.</span></div></li>
+    <li class="reveal" style="--d:.75s"><span class="n">3</span><div><b>Localizar</b><span>Actualización automática cada 8 s: aparece el pin y «Centrar en mapa» lleva hasta él.</span></div></li>
+  </ol>
+  <figure class="jury reveal-scale" style="--d:.5s">
+    <span class="shot-label"><b>Vista del jurado</b> · ahora</span>
+    <img class="shot" src="assets/vista-jurado-antes-de-publicar.jpg" alt="Captura real de la vista del jurado con filtro Duchas antes de publicar la sede reservada">
+    <p>Captura de las 16:06, antes de publicar. La sede reservada aún no aparece.</p>
+  </figure>
+</section>
+
+<!-- ============ 05 · EL CIERRE ============ -->
+<section class="slide sign closing" data-section="Arrels Fundació" data-source="#nadiedurmiendoenlacalle">
+  <div class="chrome-top reveal" style="--d:.05s"></div>
+  <h2 class="reveal" style="--d:.15s">Que nadie pierda la mañana buscando dónde ducharse.</h2>
+  <p class="receive reveal" style="--d:.4s"><b>Arrels recibe</b> una guía de calle en el móvil, el mapa y el PDF, que su propio equipo revisa y publica.</p>
+  <div class="hash reveal" style="--d:.6s">#nadiedurmiendoenlacalle</div>
+</section>
+
+<!-- ============ R1 · RESERVA: TÉCNICA Y COSTES ============ -->
+<section class="slide reserve" data-reserve="R1" data-section="Reserva" data-source="Datos de HOJA-ENTREGA.md y README.md · versión main@47437df + cierre H4">
+  <div class="chrome-top"></div>
+  <h2 class="reveal" style="--d:.1s">Detalles técnicos y <mark>costes</mark></h2>
+  <div class="grid3">
+    <div class="box reveal" style="--d:.25s">
+      <div class="kicker">Integración</div>
+      <ul>
+        <li>Enlace directo o incrustada en la web de Arrels con <code class="k">?embed=1</code>.</li>
+        <li>Base de la API en un único sitio: <code class="k">--public-api-base</code> o <code class="k">public_source.py</code>.</li>
+        <li>PDF A4 (completo 40/40 o filtrado) en Python estándar, sin motores externos.</li>
+      </ul>
+    </div>
+    <div class="box reveal" style="--d:.4s">
+      <div class="kicker">Continuidad</div>
+      <ul>
+        <li>Arrels aprueba cada cambio antes de publicarlo.</li>
+        <li>Si cae la API o el túnel, se sirve la última copia aprobada con aviso «Última copia disponible» y fecha.</li>
+        <li>Para todo el año: dominio con HTTPS y copias automáticas.</li>
+      </ul>
+    </div>
+    <div class="box reveal" style="--d:.55s">
+      <div class="kicker">Costes</div>
+      <div class="money">0 €</div>
+      <div class="cap">Observado en el hackatón: Python estándar, SQLite, PDF propio y teselas OpenStreetMap.</div>
+      <div class="sep"></div>
+      <div class="money y">~72–180 €<small>/año</small></div>
+      <div class="cap">Estimado permanente: servidor VPS básico + dominio con HTTPS (Let’s Encrypt).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ R2 · RESERVA: ALCANCE, ATRIBUCIÓN Y PLAN B ============ -->
+<section class="slide reserve" data-reserve="R2" data-section="Reserva" data-source="Plan B sin red: presentación PDF + guia-arrels-duchas-ciutat-vella.pdf + guia-arrels-completa-40.pdf">
+  <div class="chrome-top"></div>
+  <h2 class="reveal" style="--d:.1s">Alcance, autoría y <mark>límites declarados</mark></h2>
+  <div class="grid3">
+    <div class="box reveal" style="--d:.25s">
+      <div class="kicker">Esta entrega</div>
+      <ul>
+        <li>Web pública móvil y mapa híbrido con respaldo sin conexión.</li>
+        <li>Generador de PDF A4 e integración con la API pública.</li>
+        <li>Hoja de entrega sin credenciales ni datos privados.</li>
+      </ul>
+    </div>
+    <div class="box reveal" style="--d:.4s">
+      <div class="kicker">Compañeros del equipo</div>
+      <ul>
+        <li>Panel y API piloto de publicación (revisar y publicar).</li>
+        <li>Canal de WhatsApp.</li>
+      </ul>
+    </div>
+    <div class="box reveal" style="--d:.55s">
+      <div class="kicker">Límites</div>
+      <ul>
+        <li>Tiempos de ensayo aislado: sede nueva en ~2,6 s; 2.º servicio sin duplicar el pin en ~6,4 s.</li>
+        <li>WhatsApp no verificado desde esta entrega web.</li>
+        <li>Facilidad con personas usuarias reales: pendiente de validar en la calle.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<div class="progress" id="progress"></div>
+
+<script>
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER
+   Fixed 1920×1080 stage · keyboard / wheel / touch · generated chrome
+   Main slides 1–5 count as stations; R1–R2 are reserve slides after the close.
+   =========================================== */
+class SlidePresentation {
+    constructor() {
+        this.slides = [...document.querySelectorAll('.slide')];
+        this.main = this.slides.filter(s => !s.dataset.reserve);
+        this.stage = document.getElementById('deckStage');
+        this.progress = document.getElementById('progress');
+        this.current = 0;
+        this.buildChrome();
+        this.setupStageScale();
+        this.setupKeyboardNav();
+        this.setupWheelNav();
+        this.setupTouchNav();
+        const h = parseInt(location.hash.replace('#', ''), 10);
+        this.showSlide(Number.isFinite(h) ? h - 1 : 0);
+    }
+
+    buildChrome() {
+        const n = this.main.length, pad = v => String(v).padStart(2, '0');
+        this.slides.forEach(slide => {
+            const reserve = slide.dataset.reserve;
+            const i = this.main.indexOf(slide);
+            const top = slide.querySelector('.chrome-top');
+            if (top) top.innerHTML =
+                `<img class="logo" src="assets/logo-arrels.png" alt="Arrels Fundació">` +
+                `<span class="deck">Guía de calle · (Sobre)vivir en Barcelona</span>` +
+                (reserve ? `<span class="tag-reserve">Reserva ${reserve}</span>` : `<span class="section">${slide.dataset.section || ''}</span>`) +
+                (reserve ? '' : `<span class="page">${pad(i + 1)} / ${pad(n)}</span>`);
+            if (!slide.classList.contains('cover') && !reserve) {
+                const line = document.createElement('div');
+                line.className = 'stations';
+                line.setAttribute('aria-hidden', 'true');
+                line.innerHTML = Array.from({ length: n }, (_, k) =>
+                    (k ? `<b class="${k <= i ? 'past' : ''}"></b>` : '') +
+                    `<i class="${k < i ? 'past' : k === i ? 'now' : ''}"></i>`).join('');
+                slide.appendChild(line);
+            }
+            if (slide.dataset.source) {
+                const src = document.createElement('div');
+                src.className = 'source';
+                src.textContent = slide.dataset.source;
+                slide.appendChild(src);
+            }
+        });
+    }
+
+    setupStageScale() {
+        const scale = () => {
+            const f = Math.min(innerWidth / 1920, innerHeight / 1080);
+            this.stage.style.transform = `translate(${(innerWidth - 1920 * f) / 2}px, ${(innerHeight - 1080 * f) / 2}px) scale(${f})`;
+        };
+        scale();
+        addEventListener('resize', scale);
+    }
+    setupKeyboardNav() {
+        document.addEventListener('keydown', e => {
+            if (e.target.isContentEditable) return;
+            if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); this.next(); }
+            if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); this.prev(); }
+            if (e.key === 'Home') this.showSlide(0);
+            if (e.key === 'End') this.showSlide(this.slides.length - 1);
+            if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+        });
+    }
+    setupWheelNav() {
+        let lock = false;
+        addEventListener('wheel', e => {
+            if (lock || Math.abs(e.deltaY) < 30) return;
+            lock = true; setTimeout(() => lock = false, 700);
+            e.deltaY > 0 ? this.next() : this.prev();
+        }, { passive: true });
+    }
+    setupTouchNav() {
+        let sx = 0, sy = 0;
+        addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+        addEventListener('touchend', e => {
+            const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+            if (Math.max(Math.abs(dx), Math.abs(dy)) < 40) return;
+            (Math.abs(dx) > Math.abs(dy) ? dx < 0 : dy < 0) ? this.next() : this.prev();
+        }, { passive: true });
+    }
+    next() { this.showSlide(this.current + 1); }
+    prev() { this.showSlide(this.current - 1); }
+    showSlide(index) {
+        this.current = Math.max(0, Math.min(index, this.slides.length - 1));
+        this.slides.forEach((s, i) => { const on = i === this.current; s.classList.toggle('active', on); s.classList.toggle('visible', on); });
+        this.progress.style.width = `${((this.current + 1) / this.slides.length) * 100}%`;
+        history.replaceState(null, '', `#${this.current + 1}`);
+    }
+}
+
+/* ===========================================
+   INLINE EDITOR — E or top-left corner; Ctrl/⌘+S downloads an edited copy
+   =========================================== */
+class InlineEditor {
+    constructor() {
+        this.isActive = false;
+        this.key = 'arrels-demo-deck-edits-v1';
+        this.targets = [...document.querySelectorAll('.slide h1, .slide h2, .slide p, .slide li b, .slide li span:not(.n), .slide .kicker')];
+        this.restore();
+    }
+    toggleEditMode() {
+        this.isActive = !this.isActive;
+        document.documentElement.classList.toggle('editing', this.isActive);
+        document.getElementById('editToggle').classList.toggle('active', this.isActive);
+        this.targets.forEach(el => el.setAttribute('contenteditable', this.isActive ? 'true' : 'false'));
+        if (!this.isActive) this.persist();
+    }
+    persist() { try { localStorage.setItem(this.key, JSON.stringify(this.targets.map(el => el.innerHTML))); } catch (e) {} }
+    restore() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(this.key) || 'null');
+            if (saved && saved.length === this.targets.length) saved.forEach((h, i) => this.targets[i].innerHTML = h);
+        } catch (e) {}
+    }
+    download() {
+        this.persist();
+        const clone = document.documentElement.cloneNode(true);
+        clone.classList.remove('editing');
+        clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+        clone.querySelectorAll('.stations, .source').forEach(el => el.remove());
+        clone.querySelectorAll('.chrome-top').forEach(el => el.innerHTML = '');
+        const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html' });
+        Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'presentacion-demo-en-vivo.html' }).click();
+    }
+}
+
+const deck = new SlidePresentation();
+const editor = new InlineEditor();
+const hotzone = document.querySelector('.edit-hotzone'), editToggle = document.getElementById('editToggle');
+let hideTimeout = null;
+editToggle.addEventListener('click', () => editor.toggleEditMode());
+hotzone.addEventListener('click', () => editor.toggleEditMode());
+hotzone.addEventListener('mouseenter', () => { clearTimeout(hideTimeout); editToggle.classList.add('show'); });
+hotzone.addEventListener('mouseleave', () => { hideTimeout = setTimeout(() => { if (!editor.isActive) editToggle.classList.remove('show'); }, 400); });
+editToggle.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
+editToggle.addEventListener('mouseleave', () => { hideTimeout = setTimeout(() => { if (!editor.isActive) editToggle.classList.remove('show'); }, 400); });
+document.addEventListener('keydown', e => {
+    if ((e.key === 'e' || e.key === 'E') && !e.target.isContentEditable) editor.toggleEditMode();
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); editor.download(); }
+});
+document.addEventListener('input', () => editor.persist());
+</script>
+</body>
+</html>

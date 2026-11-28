@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/public_api_last_snapshot.json
+data/public_api_last_snapshot.json.tmp
+.tmp_eval/
+samples/probe_*.pdf

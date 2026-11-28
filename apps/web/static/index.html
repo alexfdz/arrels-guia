@@ -1,0 +1,3524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guía de calle · Arrels Fundació · Barcelona</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body class="has-mobile-bar">
+  <a href="#main-content" class="skip-link" data-i18n="skip">Saltar al contenido principal</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="/assets/logo-arrels.png" alt="Logo Arrels Fundació" />
+        <div>
+          <h1 class="brand-title" data-i18n="title">Guía de calle · Barcelona</h1>
+          <p class="brand-slogan">#nadiedurmiendoenlacalle · <span data-i18n="subtitle">Acceso directo sin cita social</span></p>
+        </div>
+      </div>
+
+      <div class="header-actions no-print">
+        <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+          <button type="button" id="lang-es" aria-pressed="true" lang="es">ES</button>
+          <button type="button" id="lang-ca" aria-pressed="false" lang="ca">CA</button>
+          <button type="button" id="lang-en" aria-pressed="false" lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- Compact Demo Indicator (?demo=1 only; stays <= 34px on mobile 390px) -->
+    <div id="demo-mode-banner" class="demo-mode-banner hidden no-print" role="status" aria-live="polite">
+      <span id="demo-mode-text"><strong>DEMO (?demo=1)</strong> · Incluye sedes ficticias</span>
+      <a class="demo-exit-link" id="demo-exit-link" href="/" data-i18n="demo_exit">Salir</a>
+    </div>
+    <div id="offline-active-banner" class="banner banner-warn hidden" role="status" aria-live="polite"></div>
+    <div id="date-view-banner" class="banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- Compact Live Publication Status (1 discrete line <= 36px when live; expands cleanly for details or warnings) -->
+    <div id="sync-status-strip" class="sync-strip no-print" role="status" aria-live="polite">
+      <div class="sync-summary-row">
+        <span class="sync-live-label">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="sync-status-text">Conectando...</span>
+        </span>
+        <button type="button" class="sync-details-btn" id="btn-sync-details" aria-expanded="false" aria-controls="sync-details-panel" data-i18n="btn_sync_details">Ver detalles</button>
+      </div>
+      <div id="sync-details-panel" class="sync-details-panel hidden">
+        <span id="sync-details-meta"></span>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-sync-now" style="min-height:26px; padding:2px 8px; font-size:0.74rem;" data-i18n="btn_refresh">Actualizar</button>
+      </div>
+    </div>
+
+    <!-- Dynamic Live Publication Change Notice (1-tap pan to newly appeared or updated center!) -->
+    <div id="live-change-banner" class="live-change-banner hidden no-print" role="status" aria-live="polite"></div>
+
+    <!-- State 3: Explicit No-Copy-Available Panel -->
+    <section id="no-copy-state-box" class="no-copy-panel hidden" role="alert" aria-live="polite">
+      <h2 style="margin:0 0 6px; font-size:1.1rem; color:#5c1907;" id="no-copy-title">Ninguna copia disponible en este momento</h2>
+      <p style="margin:0 0 8px;" id="no-copy-desc">
+        La fuente pública aprobada no responde ahora y todavía no hay ninguna copia guardada en este servidor ni en tu dispositivo.
+        No se muestran horarios antiguos ni datos de prueba para evitar desplazamientos en balde.
+      </p>
+      <p class="meta-row" style="margin:0 0 10px; color:#141414;">
+        <span data-i18n="no_copy_help">Si necesitas orientación presencial hoy en Barcelona:</span> <strong>Arrels Fundació</strong> · c/ Riereta, 24, baixos (08001) ·
+        <a href="tel:934412990"><strong>93 441 29 90</strong></a>.
+      </p>
+      <button type="button" class="btn btn-primary btn-sm" id="btn-retry-no-copy" data-i18n="btn_retry">Reintentar conexión</button>
+    </section>
+
+    <!-- Compact Need + Nearby + District Filter Bar (zero horizontal overflow at 390px) -->
+    <section class="compact-bar no-print" aria-labelledby="need-heading">
+      <h2 id="need-heading" class="need-heading" data-i18n="need_heading">¿Qué necesitas hoy?</h2>
+      <div class="service-strip" id="service-chips" role="group" aria-labelledby="need-heading"></div>
+
+      <div class="zone-row">
+        <button type="button" class="btn near-trigger" id="btn-toggle-near" aria-expanded="false" aria-controls="near-drawer">
+          <span id="near-trigger-label">Cerca de mí</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <button type="button" class="btn zone-trigger" id="btn-toggle-zones" aria-expanded="false" aria-controls="zones-drawer">
+          <span id="zone-trigger-label">Zona: Toda Barcelona</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-toggle-extra" aria-expanded="false" aria-controls="extra-drawer" data-i18n="btn_more">Más filtros</button>
+        <button type="button" class="btn btn-sm btn-ghost hidden" id="btn-quick-clear" data-i18n="btn_clear">Limpiar</button>
+      </div>
+
+      <!-- Voluntary Proximity Drawer (100% on-device GPS when allowed + 1-tap manual reference for HTTP Wi-Fi or denied permission) -->
+      <div id="near-drawer" class="drawer-panel hidden" role="region" aria-label="Ordenar por cercanía">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+          <strong style="font-size:0.88rem;" data-i18n="near_title">¿Desde dónde buscas? (ordenamos lo más cercano)</strong>
+          <button type="button" class="btn btn-sm btn-ghost hidden" id="btn-clear-near" data-i18n="btn_clear_near">Quitar cercanía</button>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:6px;">
+          <button type="button" class="btn btn-sm btn-primary" id="btn-use-gps" data-i18n="btn_use_gps">Usar mi ubicación (solo en tu móvil)</button>
+          <span class="meta-row" style="margin:0; font-size:0.76rem;" data-i18n="near_privacy_note">Tu ubicación no sale de tu dispositivo. Distancias aproximadas en línea recta.</span>
+        </div>
+
+        <div id="near-status-msg" class="banner hidden" role="status" aria-live="polite" style="margin:6px 0; padding:7px 9px; font-size:0.82rem;"></div>
+
+        <p class="meta-row" style="margin:6px 0 4px; font-weight:700; color:#141414;" data-i18n="near_manual_prompt">O elige un punto de referencia en 1 toque (funciona siempre sin GPS ni HTTPS):</p>
+        <div id="near-presets" class="near-grid" role="group" aria-label="Puntos de referencia cercanos en Barcelona"></div>
+      </div>
+
+      <!-- Collapsible Districts + Recognizable Barrios Drawer -->
+      <div id="zones-drawer" class="drawer-panel hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong style="font-size:0.88rem;" data-i18n="zone_drawer_title">Elige uno o varios distritos / barrios:</strong>
+          <button type="button" class="btn btn-sm btn-primary" id="btn-close-zones" data-i18n="btn_done">Ver resultados</button>
+        </div>
+        <div id="district-chips" class="district-grid"></div>
+      </div>
+
+      <!-- Collapsible Extra Filters (women, pets, street/metro search) -->
+      <div id="extra-drawer" class="drawer-panel hidden">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+            <label class="chip-label" id="lbl-women">
+              <input type="checkbox" id="chk-women" />
+              <span data-i18n="opt_women">Adaptado a mujeres</span>
+            </label>
+            <label class="chip-label" id="lbl-pets">
+              <input type="checkbox" id="chk-pets" />
+              <span data-i18n="opt_pets">Admite animales</span>
+            </label>
+            <label for="search-input" class="sr-only" data-i18n="search_label">Buscar calle, barrio o metro</label>
+            <input type="search" id="search-input" placeholder="Buscar calle, barrio o metro..." style="min-height:36px; padding:5px 9px; border:1.5px solid #222; border-radius:6px; min-width:190px; flex:1 1 190px;" />
+          </div>
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-clear-filters" data-i18n="btn_clear_all">Quitar todos los filtros</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Desktop Takeaway Bar -->
+    <section class="desktop-takeaway no-print" aria-label="Llevar esta guía en papel o sin conexión">
+      <div>
+        <strong id="desktop-results-summary">Cargando sitios validados...</strong>
+        <div id="offline-saved-meta-desktop" class="meta-row" style="margin:1px 0 0;"></div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <a class="btn btn-primary btn-sm" id="btn-pdf-filtered-desktop" href="/api/public/pdf?mode=filtered" download data-i18n="btn_pdf_primary">Hoja PDF (esta búsqueda)</a>
+        <a class="btn btn-sm" id="btn-pdf-full-desktop" href="/api/public/pdf?mode=full" download data-i18n="btn_pdf_full">PDF guía completa</a>
+        <button type="button" class="btn btn-sm" id="btn-save-offline-desktop" data-i18n="btn_save_offline">Guardar sin internet</button>
+      </div>
+    </section>
+
+    <!-- Concise Status + Mobile Mode Switcher -->
+    <div class="status-row no-print">
+      <div id="mobile-summary-bar" class="status-text" role="status" aria-live="polite"></div>
+      <div class="mode-pills" role="group" aria-label="Elegir vista">
+        <button type="button" id="btn-mode-both" aria-pressed="true" data-i18n="mode_both">Mapa + Lista</button>
+        <button type="button" id="btn-mode-map" aria-pressed="false" data-i18n="mode_map">Mapa</button>
+        <button type="button" id="btn-mode-list" aria-pressed="false" data-i18n="mode_list">Lista</button>
+      </div>
+    </div>
+
+    <!-- Unified Detail Sheet (supports stable deep-link ?resource=res_41 & live sync while open!) -->
+    <section id="detail-sheet" class="detail-sheet hidden" role="region" aria-labelledby="detail-title" tabindex="-1"></section>
+
+    <!-- Main Split: Hybrid Street Map + Accessible List -->
+    <section id="guide-layout" class="guide-layout mobile-mode-both" aria-label="Mapa de Barcelona y lista de lugares">
+      <!-- HYBRID STREET MAP PANE -->
+      <div class="card map-card map-pane" id="map-pane">
+        <div class="hybrid-map-stage" id="map-stage" aria-label="Mapa interactivo de calles y distritos de Barcelona">
+          <svg id="bcn-vector-svg" class="map-vector-layer" aria-hidden="true"></svg>
+          <div id="map-tile-layer" class="map-tile-layer" aria-hidden="true"></div>
+          <div id="map-pin-layer" class="map-pin-layer"></div>
+
+          <div class="map-controls-float no-print" role="group" aria-label="Controles del mapa">
+            <button type="button" class="map-ctrl-btn" id="zoom-in" aria-label="Acercar mapa">+</button>
+            <button type="button" class="map-ctrl-btn" id="zoom-out" aria-label="Alejar mapa">−</button>
+            <button type="button" class="map-ctrl-btn" id="zoom-fit" data-i18n="zoom_fit">Ajustar</button>
+            <button type="button" class="map-ctrl-btn" id="zoom-reset" data-i18n="zoom_reset">BCN</button>
+          </div>
+          <div id="map-attrib-pill" class="map-attrib-pill">Plano sin conexión (calles y Metro)</div>
+        </div>
+
+        <div class="map-legend" id="map-legend">
+          <span class="legend-swatch"><span class="swatch-picto duchas" id="legend-svg-duchas"></span> <span data-i18n="legend_duchas">Duchas</span></span>
+          <span class="legend-swatch"><span class="swatch-picto comer" id="legend-svg-comer"></span> <span data-i18n="legend_comer">Comer</span></span>
+          <span class="legend-swatch"><span class="swatch-dot">+N</span> <span data-i18n="legend_multi">Varios servicios (1 pin)</span></span>
+          <span class="legend-swatch"><span class="swatch-partial">8</span> <span data-i18n="legend_part">Solo parte</span></span>
+          <span class="legend-swatch"><span class="swatch-diamond">S1</span> <span data-i18n="legend_ss">Servicios Sociales</span></span>
+          <span class="legend-swatch hidden" id="legend-fictitious"><span class="swatch-fictitious">F</span> <span data-i18n="legend_fictitious">FICTICI · sin atención al público</span></span>
+        </div>
+
+        <div id="map-index-strip" class="map-index-strip" aria-label="Índice rápido numerado de puntos del mapa"></div>
+      </div>
+
+      <!-- LIST PANE -->
+      <div class="list-pane" id="list-pane">
+        <div id="zero-results-box" class="banner banner-warn hidden" role="status">
+          <strong data-i18n="zero_title">No hay ningún centro publicado con esa combinación exacta.</strong>
+          <p style="margin:5px 0 8px;" data-i18n="zero_desc">Puedes quitar algún filtro o acudir directamente a Servicios Sociales (siempre disponible abajo y en el PDF).</p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-sm btn-primary" id="btn-zero-clear" data-i18n="btn_clear_all">Quitar todos los filtros</button>
+            <a class="btn btn-sm" href="#social-section" data-i18n="jump_ss">Ir a Servicios Sociales</a>
+          </div>
+        </div>
+        <div id="resource-list" class="resource-list" aria-label="Lista de lugares encontrados"></div>
+      </div>
+    </section>
+
+    <!-- Permanent Always-Visible Social Services Block -->
+    <section id="social-section" class="social-section" aria-labelledby="social-heading">
+      <h2 id="social-heading" data-i18n="social_heading">Servicios Sociales de referencia (siempre disponible)</h2>
+      <p class="meta-row" style="margin-top:0; color:#141414;" data-i18n="social_desc">
+        Aunque tu búsqueda dé cero resultados, aquí tienes siempre dónde pedir ayuda municipal y orientación presencial. También aparecen siempre en el PDF.
+      </p>
+      <div id="social-list" class="resource-list"></div>
+    </section>
+  </main>
+
+  <footer class="container" style="font-size:0.82rem; color:#424242; border-top:1px solid #c9c6bc; margin-top:18px;">
+    <p id="offline-guidance-footer" style="margin:0 0 6px;"></p>
+    <p style="margin:0 0 8px;">
+      <strong>Arrels Fundació</strong> · #nadiedurmiendoenlacalle · c/ Riereta 24, baixos (08001 Barcelona) ·
+      <a href="tel:934412990">93 441 29 90</a> ·
+      <span data-i18n="footer_privacy">Sin cuenta ni GPS obligatorio. Mapa de calles online: © OpenStreetMap contributors (0 €, sin clave; respaldo vectorial propio sin conexión).</span>
+    </p>
+    <div id="role-nav" class="no-print" style="display:flex; flex-wrap:wrap; align-items:center; gap:7px; padding-top:8px; border-top:1px dashed #c9c6bc;">
+      <span data-i18n="staff_prompt">¿Eres una entidad o trabajas en Arrels?</span>
+      <a class="btn btn-ghost btn-sm" href="/entidad" data-i18n="nav_entity">Enviar cambio de horario (entidades)</a>
+      <a class="btn btn-ghost btn-sm" href="/arrels" data-i18n="nav_arrels">Entrar a Arrels (revisión)</a>
+      <a class="btn btn-ghost btn-sm" id="btn-pdf-full-footer" href="/api/public/pdf?mode=full" download data-i18n="btn_pdf_full">PDF guía completa</a>
+    </div>
+  </footer>
+
+  <!-- Always-in-viewport Mobile/Desktop Offline & PDF Status Toast -->
+  <div id="offline-toast" class="offline-toast hidden no-print" role="status" aria-live="polite">
+    <div id="offline-toast-text"></div>
+    <div class="offline-toast-actions" id="offline-toast-actions">
+      <button type="button" class="btn btn-sm hidden" id="btn-toast-open-cached" style="background:#fff3cd; color:#4f2c00; border-color:#8a4b00;"></button>
+      <button type="button" class="btn btn-sm hidden" id="btn-toast-retry-pdf" style="background:#ffffff; color:#141414;"></button>
+      <a class="btn btn-sm" id="btn-toast-pdf" href="/api/public/pdf?mode=filtered" download style="background:#ffffff; color:#141414;" data-i18n="btn_toast_pdf">Descargar Hoja PDF (sin red)</a>
+      <button type="button" class="btn btn-sm" id="btn-toast-close" style="background:transparent; color:#ffffff; border-color:#ffffff;" data-i18n="btn_close">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Circular WhatsApp button (linked to Alex's confirmed bot URL) -->
+  <a
+    id="btn-whatsapp-float"
+    class="whatsapp-fab no-print"
+    href="https://wa.me/15551653752"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Preguntar por WhatsApp"
+    title="Preguntar por WhatsApp"
+  >
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z"/>
+      <path d="M9.3 8.8c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.1.1-.2.3-.1.5.5 1 1.3 1.8 2.3 2.3.2.1.4 0 .5-.1l.6-.5c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .5-.4.7-.6.4-1.5.5-2.6.2-1.8-.5-3.9-2.2-4.7-4.4-.4-1.1-.3-2 .1-2.6Z" fill="currentColor" stroke="none"/>
+    </svg>
+  </a>
+
+  <!-- Mobile Fixed Bottom Primary Action Bar -->
+  <nav class="mobile-takeaway-bar no-print" aria-label="Llevar esta guía en papel o sin internet">
+    <a class="btn btn-primary" id="btn-pdf-filtered-mobile" href="/api/public/pdf?mode=filtered" download data-i18n="btn_pdf_short">Hoja PDF (sin red)</a>
+    <button type="button" class="btn btn-secondary-mini" id="btn-save-offline-mobile" data-i18n="btn_save_offline_short">Guardar pestaña</button>
+    <a class="btn btn-secondary-mini" href="#social-section" data-i18n="btn_ss_short">Serv. Soc.</a>
+  </nav>
+
+  <script>
+    const PUBLIC_API_BASE = '';
+    const WHATSAPP_BOT_URL = 'https://wa.me/15551653752';
+    const _rawPollMs = parseInt(new URLSearchParams(window.location.search).get('poll_ms') || '', 10);
+    const POLL_INTERVAL_MS = (Number.isFinite(_rawPollMs) && _rawPollMs >= 1500) ? _rawPollMs : 8000;
+    const OFFLINE_KEY = 'arrels_guia_public_offline_v2';
+    const LEGACY_OFFLINE_KEY = 'arrels_guia_public_offline_v1';
+    const LANG_STORAGE_KEY = 'arrels_guia_lang_v1';
+
+    function loadInitialLang() {
+      const qsLang = (new URLSearchParams(window.location.search).get('lang') || '').trim().toLowerCase();
+      if (['es', 'ca', 'en'].includes(qsLang)) return qsLang;
+      try {
+        const saved = (localStorage.getItem(LANG_STORAGE_KEY) || '').trim().toLowerCase();
+        if (['es', 'ca', 'en'].includes(saved)) return saved;
+      } catch (_e) {}
+      return 'es';
+    }
+
+    function pickLang(es, ca, en) {
+      if (state.lang === 'ca') return ca;
+      if (state.lang === 'en') return en;
+      return es;
+    }
+
+    // Local 100% offline SVG pictograms (crisp at 16px chips, 20px map pins, and auditorium projection)
+    const SERVICE_ICONS_SVG = {
+      // Showerhead with unmistakable water droplets (ONLY for confirmed duchas!)
+      duchas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11V7a4 4 0 0 1 4-4h3a3 3 0 0 1 3 3v1"/><path d="M9 7h10l-1.5 3.6h-7L9 7z" fill="currentColor" fill-opacity="0.22"/><path d="M11 14v2.6"/><path d="M14 14v3.1"/><path d="M17 14v2.6"/><circle cx="12.5" cy="20.2" r="1.05" fill="currentColor" stroke="none"/><circle cx="15.5" cy="20.2" r="1.05" fill="currentColor" stroke="none"/></svg>',
+      // Plate flanked by fork and knife
+      alimentacion: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4v4.4c0 1.2.8 1.9 1.7 1.9V20"/><path d="M4.7 4v6.3"/><path d="M6.4 4v4.4c0 1.2-.8 1.9-1.7 1.9"/><circle cx="12.6" cy="12.4" r="4.3"/><circle cx="12.6" cy="12.4" r="2.0" stroke-width="1.4"/><path d="M19.5 20V4c1.6 1.2 1.9 4.7 0 7.1"/></svg>',
+      // T-shirt / clothing (distinct from showerhead so ropero-only centers NEVER show a shower!)
+      ropero: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 4.5l1.6 1.6a2.7 2.7 0 0 0 3.8 0l1.6-1.6 4.2 2.4-1.8 3.6-2.4-1V20h-7V9.5l-2.4 1-1.8-3.6 4.2-2.4z"/></svg>',
+      // Luggage / locker
+      consigna: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7v13"/><path d="M15 7v13"/></svg>',
+      // Daytime rest seat / lounge
+      descanso: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 11V7.5A2.5 2.5 0 0 1 7.5 5h9A2.5 2.5 0 0 1 19 7.5V11"/><path d="M3 11h18v5H3z"/><path d="M6 16v3"/><path d="M18 16v3"/></svg>',
+      // Healthcare cross
+      salud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>',
+      // Support / protection shield
+      apoyo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.6-2.9 8.1-7 9.8-4.1-1.7-7-5.2-7-9.8V6l7-3z"/><path d="M9.2 12l2 2 3.8-4"/></svg>',
+      // Municipal social services building
+      servicios_sociales: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9.5L12 4l9 5.5H3z"/><path d="M5.5 10v8"/><path d="M10 10v8"/><path d="M14 10v8"/><path d="M18.5 10v8"/><path d="M3 19h18"/></svg>',
+    };
+
+    function serviceIconSvg(serviceKey) {
+      const k = String(serviceKey || '').toLowerCase();
+      return SERVICE_ICONS_SVG[k] || SERVICE_ICONS_SVG.apoyo;
+    }
+
+    function serviceIconSpan(serviceKey) {
+      return `<span class="svc-icon" aria-hidden="true">${serviceIconSvg(serviceKey)}</span>`;
+    }
+
+    function resolveServiceIconKey(s) {
+      if (!s) return 'apoyo';
+      const st = s.service_type || classifyServiceType(s.category, s.subcategory);
+      if (SERVICE_ICONS_SVG[st]) return st;
+      return CATEGORY_TO_SERVICE_TYPE[String(s.category || '').toLowerCase()] || 'apoyo';
+    }
+
+    function parseValidCoord(val, minV, maxV) {
+      if (val === null || val === undefined || typeof val === 'boolean') return null;
+      const str = String(val).trim();
+      if (!str) return null;
+      const num = Number(str);
+      if (!Number.isFinite(num) || num < minV || num > maxV) return null;
+      return num;
+    }
+
+    function hasValidCoords(r) {
+      if (!r) return false;
+      return (
+        Number.isFinite(r.lat) &&
+        Number.isFinite(r.lon) &&
+        !(r.lat === 0 && r.lon === 0) &&
+        r.lat >= -90 && r.lat <= 90 &&
+        r.lon >= -180 && r.lon <= 180
+      );
+    }
+
+    // Recognizable Barcelona reference points for 1-tap proximity sorting (works 100% without GPS or HTTPS)
+    const MANUAL_NEAR_PRESETS = [
+      { key: 'parallel', label: 'Paral·lel / Raval', hint: 'L2 · L3 · Ciutat Vella', lat: 41.3750, lon: 2.1689 },
+      { key: 'catalunya', label: 'Pl. Catalunya / Gòtic', hint: 'L1 · L3 · Centro', lat: 41.3870, lon: 2.1701 },
+      { key: 'arctriomf', label: 'Arc de Triomf / Born', hint: 'L1 · Pg. Pujades', lat: 41.3911, lon: 2.1806 },
+      { key: 'poblesec', label: 'Poble-sec / Espanya', hint: 'L1 · L3 · Montjuïc', lat: 41.3746, lon: 2.1558 },
+      { key: 'navas', label: 'Navas / Meridiana', hint: 'L1 · Sant Andreu / Clot', lat: 41.4158, lon: 2.1871 },
+      { key: 'sants', label: 'Sants / Tarragona', hint: 'L3 · L5 · Estación', lat: 41.3782, lon: 2.1460 },
+      { key: 'gracia', label: 'Gràcia / Lesseps', hint: 'L3 · Vila de Gràcia', lat: 41.4061, lon: 2.1502 },
+      { key: 'llucmajor', label: 'Llucmajor / Nou Barris', hint: 'L4 · Roquetes / Porta', lat: 41.4375, lon: 2.1771 },
+      { key: 'forum', label: 'Maresme–Fòrum / Poblenou', hint: 'L4 · Sant Martí', lat: 41.4119, lon: 2.2175 },
+      { key: 'sarria', label: 'Sarrià / Via Augusta', hint: 'FGC · Sant Gervasi', lat: 41.3997, lon: 2.1211 },
+    ];
+
+    const SERVICE_TYPES = [
+      { key: 'duchas', es: 'Duchas', ca: 'Dutxes', en: 'Showers' },
+      { key: 'consigna', es: 'Consigna', ca: 'Consigna', en: 'Storage' },
+      { key: 'alimentacion', es: 'Comer', ca: 'Menjar', en: 'Food' },
+      { key: 'descanso', es: 'Descansar', ca: 'Descansar', en: 'Rest' },
+      { key: 'ropero', es: 'Ropa', ca: 'Roba', en: 'Clothes' },
+      { key: 'salud', es: 'Salud', ca: 'Salut', en: 'Health' },
+      { key: 'apoyo', es: 'Apoyo / Urgencias', ca: 'Suport / Urgències', en: 'Support / Urgent' },
+    ];
+
+    const CATEGORY_TO_SERVICE_TYPE = {
+      hygiene: 'duchas',
+      luggage: 'consigna',
+      food: 'alimentacion',
+      rest: 'descanso',
+      healthcare: 'salud',
+      gender_violence: 'apoyo',
+      aggression: 'apoyo',
+      post_prison: 'apoyo',
+      social_services: 'servicios_sociales',
+    };
+
+    const SERVICE_FULL_LABELS = {
+      es: {
+        duchas: 'Duchas e higiene',
+        consigna: 'Consigna (guardar tus cosas)',
+        alimentacion: 'Alimentación / Comedor',
+        descanso: 'Descanso / Centro abierto',
+        ropero: 'Ropero y lavandería',
+        salud: 'Salud / Atención sanitaria',
+        apoyo: 'Apoyo, violencia y orientación',
+        servicios_sociales: 'Servicios Sociales',
+        food: 'Alimentación',
+        hygiene: 'Duchas e higiene',
+        luggage: 'Consigna y pertenencias',
+        rest: 'Descanso diurno',
+        healthcare: 'Atención sanitaria',
+        gender_violence: 'Violencia de género',
+        aggression: 'Orientación legal y agresiones',
+        post_prison: 'Orientación post-prisión',
+        social_services: 'Servicios Sociales',
+      },
+      ca: {
+        duchas: 'Dutxes i higiene',
+        consigna: 'Consigna (guardar les teves coses)',
+        alimentacion: 'Alimentació / Menjador',
+        descanso: 'Descans / Centre obert',
+        ropero: 'Rober i bugaderia',
+        salud: 'Salut / Atenció sanitària',
+        apoyo: 'Suport, violència i orientació',
+        servicios_sociales: 'Serveis Socials',
+        food: 'Alimentació',
+        hygiene: 'Dutxes i higiene',
+        luggage: 'Consigna i pertinences',
+        rest: 'Descans diürn',
+        healthcare: 'Atenció sanitària',
+        gender_violence: 'Violència de gènere',
+        aggression: 'Orientació legal i agressions',
+        post_prison: 'Orientació postpresó',
+        social_services: 'Serveis Socials',
+      },
+      en: {
+        duchas: 'Showers & hygiene',
+        consigna: 'Storage (keep your belongings)',
+        alimentacion: 'Food / Meals',
+        descanso: 'Rest / Day centre',
+        ropero: 'Clothing & laundry',
+        salud: 'Health / Medical care',
+        apoyo: 'Support, safety & guidance',
+        servicios_sociales: 'Social Services',
+        food: 'Food / Meals',
+        hygiene: 'Showers & hygiene',
+        luggage: 'Storage & belongings',
+        rest: 'Daytime rest',
+        healthcare: 'Healthcare',
+        gender_violence: 'Gender violence support',
+        aggression: 'Legal & safety guidance',
+        post_prison: 'Post-prison support',
+        social_services: 'Social Services',
+      },
+    };
+
+    const I18N = {
+      es: {
+        skip: 'Saltar al contenido principal',
+        title: 'Guía de calle · Barcelona',
+        subtitle: 'Acceso directo sin cita social',
+        need_heading: '¿Qué necesitas hoy?',
+        btn_sync_details: 'Ver detalles',
+        btn_sync_details_hide: 'Ocultar',
+        demo_exit: 'Salir',
+        no_copy_help: 'Si necesitas orientación presencial hoy en Barcelona:',
+        btn_retry: 'Reintentar conexión',
+        btn_toast_pdf: 'Descargar Hoja PDF (sin red)',
+        btn_close: 'Cerrar',
+        legend_fictitious: 'FICTICI · sin atención al público',
+        orig_info_tag: 'Información original de Arrels',
+        btn_refresh: 'Actualizar',
+        btn_more: 'Más filtros',
+        btn_clear: 'Limpiar',
+        btn_clear_all: 'Quitar todos los filtros',
+        near_title: '¿Desde dónde buscas? (ordenamos lo más cercano)',
+        btn_clear_near: 'Quitar cercanía',
+        btn_use_gps: 'Usar mi ubicación (solo en tu móvil)',
+        near_privacy_note: 'Tu ubicación no sale de tu dispositivo. Distancias aproximadas en línea recta.',
+        near_manual_prompt: 'O elige un punto de referencia en 1 toque (funciona siempre sin GPS ni HTTPS):',
+        zone_drawer_title: 'Elige uno o varios distritos / barrios:',
+        btn_done: 'Ver resultados',
+        opt_women: 'Adaptado a mujeres',
+        opt_pets: 'Admite animales',
+        search_label: 'Buscar calle, barrio o metro',
+        search_ph: 'Buscar calle, barrio o metro...',
+        btn_pdf_primary: 'Hoja PDF (esta búsqueda)',
+        btn_pdf_short: 'Hoja PDF (sin red)',
+        btn_pdf_full: 'PDF guía completa',
+        btn_save_offline: 'Guardar sin internet',
+        btn_save_offline_short: 'Guardar pestaña',
+        btn_ss_short: 'Serv. Soc.',
+        mode_both: 'Mapa + Lista',
+        mode_map: 'Mapa',
+        mode_list: 'Lista',
+        zoom_fit: 'Ajustar',
+        zoom_reset: 'BCN',
+        legend_full: 'Centro real [N]',
+        legend_duchas: 'Duchas',
+        legend_comer: 'Comer',
+        legend_multi: 'Varios servicios (1 pin)',
+        legend_part: 'Solo parte',
+        legend_ss: 'Servicios Sociales',
+        pending_location: 'Ubicación pendiente en el mapa',
+        zero_title: 'No hay ningún centro publicado con esa combinación exacta.',
+        zero_desc: 'Puedes quitar algún filtro o acudir directamente a Servicios Sociales (siempre disponible abajo y en el PDF).',
+        jump_ss: 'Ir a Servicios Sociales',
+        social_heading: 'Servicios Sociales de referencia (siempre disponible)',
+        social_desc: 'Aunque tu búsqueda dé cero resultados, aquí tienes siempre dónde pedir ayuda municipal y orientación presencial. También aparecen siempre en el PDF.',
+        footer_privacy: 'Sin cuenta ni GPS obligatorio. Mapa de calles online: © OpenStreetMap contributors (0 €, sin clave; respaldo vectorial propio sin conexión).',
+        staff_prompt: '¿Eres una entidad o trabajas en Arrels?',
+        nav_entity: 'Enviar cambio de horario (entidades)',
+        nav_arrels: 'Entrar a Arrels (revisión)',
+        back_to_results: '← Volver a los resultados',
+        q_where: '¿Dónde puedo ir?',
+        q_when: '¿Cuándo puedo ir?',
+        q_need: '¿Qué necesito para que me atiendan?',
+        q_appointment: '¿Necesito cita?',
+        q_closure: 'Cierre temporal',
+        other_svc_here: 'También en este centro',
+        matches_search: 'Servicio elegido',
+        no_conditions: 'No consta en la guía ningún requisito adicional (consulta al llegar).',
+        no_appointment: 'No hace falta cita previa.',
+        no_phone: 'No consta teléfono público (acudir en persona)',
+        call_now: 'Llamar',
+        open_gmaps: 'Cómo llegar (a pie)',
+        open_detail: 'Ver ficha',
+        see_on_map: 'Ver en mapa',
+        direct_link: 'Enlace directo',
+        animals_title: 'Acceso con animal',
+        women_title: 'Servicios para mujeres',
+        women_yes: 'Sí, espacio u horario específico para mujeres',
+        women_no: 'Acceso general (sin franja específica indicada)',
+        women_unknown: 'No consta en la guía (consulta al llegar)',
+        pets_yes: 'Sí, puedes entrar con tu animal (lleva bozal si tienes)',
+        pets_entrance: 'Tu animal puede quedarse en la entrada',
+        pets_no: 'No admite animales',
+        pets_unknown: 'No consta en la guía (consulta al llegar)',
+        verified: 'Revisado',
+        source: 'Fuente',
+        observations: 'Más información útil',
+      },
+      ca: {
+        skip: 'Saltar al contingut principal',
+        title: 'Guia de carrer · Barcelona',
+        subtitle: 'Accés directe sense cita social',
+        need_heading: 'Què necessites avui?',
+        btn_sync_details: 'Veure detalls',
+        btn_sync_details_hide: 'Amagar',
+        demo_exit: 'Sortir',
+        no_copy_help: 'Si necessites orientació presencial avui a Barcelona:',
+        btn_retry: 'Reintentar connexió',
+        btn_toast_pdf: 'Descarregar Full PDF (en castellà)',
+        btn_close: 'Tancar',
+        legend_fictitious: 'FICTICI · sense atenció al públic',
+        orig_info_tag: 'Informació original d’Arrels',
+        btn_refresh: 'Actualitzar',
+        btn_more: 'Més filtres',
+        btn_clear: 'Netejar',
+        btn_clear_all: 'Treure tots els filtres',
+        near_title: 'Des d’on cerques? (ordenem el més proper)',
+        btn_clear_near: 'Treure proximitat',
+        btn_use_gps: 'Usar la meva ubicació (només al teu mòbil)',
+        near_privacy_note: 'La teva ubicació no surt del dispositiu. Distàncies aproximades en línia recta.',
+        near_manual_prompt: 'O tria un punt de referència en 1 toc (funciona sempre sense GPS ni HTTPS):',
+        zone_drawer_title: 'Tria un o diversos districtes / barris:',
+        btn_done: 'Veure resultats',
+        opt_women: 'Adaptat a dones',
+        opt_pets: 'Admet animals',
+        search_label: 'Cercar carrer, barri o metro',
+        search_ph: 'Cercar carrer, barri o metro...',
+        btn_pdf_primary: 'Full PDF (en castellà)',
+        btn_pdf_short: 'PDF (castellà)',
+        btn_pdf_full: 'PDF guia completa (en castellà)',
+        btn_save_offline: 'Desar sense internet',
+        btn_save_offline_short: 'Desar pestanya',
+        btn_ss_short: 'Serv. Soc.',
+        mode_both: 'Mapa + Llista',
+        mode_map: 'Mapa',
+        mode_list: 'Llista',
+        zoom_fit: 'Ajustar',
+        zoom_reset: 'BCN',
+        legend_full: 'Centre real [N]',
+        legend_duchas: 'Dutxes',
+        legend_comer: 'Menjar',
+        legend_multi: 'Diversos serveis (1 pin)',
+        legend_part: 'Només part',
+        legend_ss: 'Serveis Socials',
+        pending_location: 'Ubicació pendent al mapa',
+        zero_title: 'No hi ha cap centre publicat amb aquesta combinació exacta.',
+        zero_desc: 'Pots treure algun filtre o anar directament a Serveis Socials (sempre disponible a sota i al PDF).',
+        jump_ss: 'Anar a Serveis Socials',
+        social_heading: 'Serveis Socials de referència (sempre disponible)',
+        social_desc: 'Encara que la cerca doni zero resultats, aquí tens sempre on demanar ajuda municipal i orientació presencial. També surten sempre al PDF.',
+        footer_privacy: 'Sense compte ni GPS obligatori. Mapa de carrers online: © OpenStreetMap contributors (0 €, sense clau; suport vectorial propi sense connexió).',
+        staff_prompt: 'Ets una entitat o treballes a Arrels?',
+        nav_entity: 'Enviar canvi d’horari (entitats)',
+        nav_arrels: 'Entrar a Arrels (revisió)',
+        back_to_results: '← Tornar als resultats',
+        q_where: 'On puc anar?',
+        q_when: 'Quan puc anar?',
+        q_need: 'Què necessito perquè m’atenguin?',
+        q_appointment: 'Necessito cita?',
+        q_closure: 'Tancament temporal',
+        other_svc_here: 'També en aquest centre',
+        matches_search: 'Servei triat',
+        no_conditions: 'No consta a la guia cap requisit addicional (consulta en arribar).',
+        no_appointment: 'No cal cita prèvia.',
+        no_phone: 'No consta telèfon públic (anar en persona)',
+        call_now: 'Trucar',
+        open_gmaps: 'Com arribar (a peu)',
+        open_detail: 'Veure fitxa',
+        see_on_map: 'Veure al mapa',
+        direct_link: 'Enllaç directe',
+        animals_title: 'Accés amb animal',
+        women_title: 'Serveis per a dones',
+        women_yes: 'Sí, espai o horari específic per a dones',
+        women_no: 'Accés general (sense franja específica indicada)',
+        women_unknown: 'No consta a la guia (consulta en arribar)',
+        pets_yes: 'Sí, pots entrar amb el teu animal (porta morrió si en tens)',
+        pets_entrance: 'El teu animal es pot quedar a l’entrada',
+        pets_no: 'No admet animals',
+        pets_unknown: 'No consta a la guia (consulta en arribar)',
+        verified: 'Revisat',
+        source: 'Font',
+        observations: 'Més informació útil',
+      },
+      en: {
+        skip: 'Skip to main content',
+        title: 'Barcelona Street Guide',
+        subtitle: 'Direct access · no Social Services referral',
+        need_heading: 'What do you need today?',
+        btn_sync_details: 'Details',
+        btn_sync_details_hide: 'Hide',
+        demo_exit: 'Exit demo',
+        no_copy_help: 'If you need in-person help in Barcelona today:',
+        btn_retry: 'Retry connection',
+        btn_toast_pdf: 'Download guide (PDF in Spanish)',
+        btn_close: 'Close',
+        legend_fictitious: 'FICTICI · demo only (not open)',
+        orig_info_tag: 'Original information from Arrels',
+        btn_refresh: 'Refresh',
+        btn_more: 'More filters',
+        btn_clear: 'Clear',
+        btn_clear_all: 'Clear all filters',
+        near_title: 'Where are you searching from? (sorted by distance)',
+        btn_clear_near: 'Clear location',
+        btn_use_gps: 'Use my location (stays on your device)',
+        near_privacy_note: 'Your location never leaves your device. Approximate straight-line distances.',
+        near_manual_prompt: 'Or choose a nearby landmark in 1 tap (works without GPS or HTTPS):',
+        zone_drawer_title: 'Choose one or more districts / neighbourhoods:',
+        btn_done: 'Show results',
+        opt_women: 'Women-adapted',
+        opt_pets: 'Dogs / pets allowed',
+        search_label: 'Search street, neighbourhood or Metro',
+        search_ph: 'Search street, area or Metro...',
+        btn_pdf_primary: 'Download guide (PDF in Spanish)',
+        btn_pdf_short: 'PDF (in Spanish)',
+        btn_pdf_full: 'Full guide (PDF in Spanish)',
+        btn_save_offline: 'Save for offline',
+        btn_save_offline_short: 'Save tab',
+        btn_ss_short: 'Social Serv.',
+        mode_both: 'Map + List',
+        mode_map: 'Map',
+        mode_list: 'List',
+        zoom_fit: 'Fit',
+        zoom_reset: 'BCN',
+        legend_full: 'Real venue [N]',
+        legend_duchas: 'Showers',
+        legend_comer: 'Food',
+        legend_multi: 'Multi-service (1 pin)',
+        legend_part: 'Partial match',
+        legend_ss: 'Social Services',
+        pending_location: 'Location pending on map',
+        zero_title: 'No published venue matches that exact combination.',
+        zero_desc: 'You can remove a filter or go directly to municipal Social Services (always shown below and in the PDF).',
+        jump_ss: 'Go to Social Services',
+        social_heading: 'Municipal Social Services (always available)',
+        social_desc: 'Even if your search has zero results, these public centres are always available for in-person orientation and also appear in the PDF.',
+        footer_privacy: 'No account or mandatory GPS. Online street map: © OpenStreetMap contributors (€0, no API key; built-in offline vector backup).',
+        staff_prompt: 'Are you an organisation or Arrels staff?',
+        nav_entity: 'Submit schedule update (organisations)',
+        nav_arrels: 'Arrels review panel',
+        back_to_results: '← Back to results',
+        q_where: 'Where can I go?',
+        q_when: 'When can I go?',
+        q_need: 'What do I need to attend?',
+        q_appointment: 'Do I need an appointment?',
+        q_closure: 'Temporary closure',
+        other_svc_here: 'Also at this venue',
+        matches_search: 'Selected service',
+        no_conditions: 'Unknown — no additional requirements listed (check on arrival).',
+        no_appointment: 'No appointment needed.',
+        no_phone: 'No public phone listed (go in person)',
+        call_now: 'Call',
+        open_gmaps: 'Directions (walking)',
+        open_detail: 'View details',
+        see_on_map: 'Show on map',
+        direct_link: 'Direct link',
+        animals_title: 'Dogs & pets',
+        women_title: 'Women-specific services',
+        women_yes: 'Yes, women-only space or dedicated hours',
+        women_no: 'General access (no women-only slot listed)',
+        women_unknown: 'Unknown (check on arrival)',
+        pets_yes: 'Dogs/pets allowed inside (bring a muzzle if you have one)',
+        pets_entrance: 'Pets can wait at the entrance',
+        pets_no: 'No pets allowed',
+        pets_unknown: 'Unknown (check on arrival)',
+        verified: 'Reviewed',
+        source: 'Source',
+        observations: 'Additional notes',
+      },
+    };
+
+    function parseInitialResourceParam() {
+      const qs = new URLSearchParams(window.location.search);
+      const fromQuery = (qs.get('resource') || qs.get('id') || '').trim();
+      if (fromQuery) return fromQuery;
+      const mPath = window.location.pathname.match(/^\/recurso\/([^/]+)$/);
+      if (mPath) return decodeURIComponent(mPath[1]);
+      const h = (window.location.hash || '').replace(/^#/, '').trim();
+      if (h.startsWith('resource=')) return decodeURIComponent(h.slice('resource='.length));
+      if (h.startsWith('res_')) return h;
+      return '';
+    }
+
+    const _initQs = new URLSearchParams(window.location.search);
+    const _rawDateParam = (_initQs.get('date') || '').trim();
+    const _initDemoMode = _initQs.get('demo') === '1' || _initQs.get('demo') === 'true';
+    const _validServiceKeys = new Set(SERVICE_TYPES.map((s) => s.key));
+    const _initServices = new Set(
+      String(_initQs.get('services') || '')
+        .split(',')
+        .map((x) => x.trim().toLowerCase())
+        .map((x) => (x === 'comer' || x === 'food' ? 'alimentacion' : (x === 'hygiene' ? 'duchas' : x)))
+        .filter((x) => _validServiceKeys.has(x))
+    );
+    const state = {
+      lang: loadInitialLang(),
+      sourceMode: 'remote',
+      demoMode: _initDemoMode,
+      syncDetailsOpen: false,
+      apiBaseDisplay: '',
+      dateOverride: /^\d{4}-\d{2}-\d{2}$/.test(_rawDateParam) ? _rawDateParam : '',
+      pendingDeepLinkId: parseInitialResourceParam(),
+      services: _initServices,
+      districts: new Set(),
+      women: false,
+      pets: false,
+      q: '',
+      // Voluntary on-device proximity reference (NEVER transmitted to server!)
+      nearRef: null, // { lat, lon, label, mode: 'gps' | 'manual', presetKey }
+      rawRemotePayload: null,
+      sourceStatus: null,
+      mapGeometry: null,
+      districtsList: [],
+      data: null,
+      selectedId: null,
+      detailOpen: false,
+      mobileMode: 'both',
+      mapCenter: { lat: 41.394, lon: 2.172 },
+      mapZoom: 12,
+      tilesLoadedCount: 0,
+      lastTileUrls: [],
+      savedScrollY: 0,
+      lastTriggerEl: null,
+      lastSyncAtMs: 0,
+      syncInFlight: false,
+      hasInitializedIds: false,
+      knownResourceIds: new Set(),
+      knownServiceSignatures: new Map(),
+      recentAddedIds: new Set(),
+      recentUpdatedIds: new Set(),
+      liveChangeNotice: null,
+    };
+
+    function haversineMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = (d) => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    }
+
+    function formatApproxDistance(meters) {
+      if (meters == null || !Number.isFinite(meters)) return '';
+      if (meters < 1000) {
+        const rounded = Math.max(50, Math.round(meters / 10) * 10);
+        return pickLang(
+          `~${rounded} m (en línea recta, aprox.)`,
+          `~${rounded} m (en línia recta, aprox.)`,
+          `~${rounded} m (straight-line, approx.)`
+        );
+      }
+      const km = (meters / 1000).toFixed(1).replace('.', state.lang === 'en' ? '.' : ',');
+      return pickLang(
+        `~${km} km (en línea recta, aprox.)`,
+        `~${km} km (en línia recta, aprox.)`,
+        `~${km} km (straight-line, approx.)`
+      );
+    }
+
+    function buildWalkingMapsUrl(r) {
+      let dest = '';
+      if (Number.isFinite(r.lat) && Number.isFinite(r.lon) && !(r.lat === 0 && r.lon === 0)) {
+        dest = `${r.lat},${r.lon}`;
+      } else {
+        dest = `${r.address || r.name || ''}, Barcelona`;
+      }
+      let url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}&travelmode=walking`;
+      // Privacy guarantee: only attach public manual landmark as origin; NEVER send device GPS coordinates externally!
+      if (state.nearRef && state.nearRef.mode === 'manual' && state.nearRef.lat != null && state.nearRef.lon != null) {
+        url += `&origin=${encodeURIComponent(`${state.nearRef.lat},${state.nearRef.lon}`)}`;
+      }
+      return url;
+    }
+
+    function formatDateEs(iso) {
+      if (!iso) return '';
+      const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return String(iso);
+      return `${m[3]}/${m[2]}/${m[1]}`;
+    }
+
+    function formatIsoLocal(iso) {
+      if (!iso) return '';
+      const dt = new Date(iso);
+      if (Number.isNaN(dt.getTime())) return String(iso);
+      return dt.toLocaleString('es-ES', {
+        timeZone: 'Europe/Madrid',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+      });
+    }
+
+    function nextDayIso(iso) {
+      const dt = new Date(iso + 'T12:00:00Z');
+      dt.setUTCDate(dt.getUTCDate() + 1);
+      return dt.toISOString().slice(0, 10);
+    }
+
+    function barcelonaTodayClient() {
+      if (state.dateOverride) return state.dateOverride;
+      try {
+        return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
+      } catch (_e) {
+        return new Date().toISOString().slice(0, 10);
+      }
+    }
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.es[key] || key;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function foldText(str) {
+      return String(str || '').normalize('NFD').replace(/[\u0300-\u036f·]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+    }
+
+    function isFictitiousResource(r) {
+      if (!r) return false;
+      if (r.is_fictitious === true || r.isFictitious === true || r.isDemo === true || r.demo === true) return true;
+      const nm = String(r.name || '');
+      const notes = String(r.publicNotes || r.public_observations || '');
+      const addr = String(r.address || '');
+      return (
+        /\bfictic/i.test(nm) ||
+        /\b(centro|sede|ficha|fitxa|ubicaci[oó]n)\s+fictic/i.test(`${notes} ${addr}`) ||
+        /sin\s+atenci[oó]n\s+al\s+p[uú]blico|sense\s+atenci[oó]\s+al\s+p[uú]blic/i.test(`${nm} ${notes}`)
+      );
+    }
+
+    function svcFullLabel(code, subcat = '') {
+      const base = (SERVICE_FULL_LABELS[state.lang] && SERVICE_FULL_LABELS[state.lang][code]) || code || 'Servicio';
+      const sub = String(subcat || '').trim();
+      if (sub && !foldText(base).includes(foldText(sub))) {
+        return `${base} · ${sub}`;
+      }
+      return base;
+    }
+
+    function svcShortLabel(code) {
+      const f = SERVICE_TYPES.find((s) => s.key === code);
+      return f ? f[state.lang] : svcFullLabel(code);
+    }
+
+    function sanitizeTel(phone) {
+      const cleaned = String(phone || '').replace(/[^\d+]/g, '');
+      return cleaned.replace(/\D/g, '').length >= 7 ? cleaned : '';
+    }
+
+    function normalizePets(val) {
+      const v = String(val || '').trim().toLowerCase();
+      if (v === 'yes' || v === 'si' || v === 'sí') return 'yes';
+      if (v === 'entrance' || v === 'entrada' || v === 'porta') return 'entrance';
+      if (v === 'no') return 'no';
+      return 'unknown';
+    }
+
+    function classifyServiceType(cat, subcategory) {
+      const c = String(cat || '').trim().toLowerCase();
+      const sub = foldText(subcategory || '');
+      if (c === 'hygiene') {
+        const hasDucha = sub.includes('ducha') || sub.includes('dutxa');
+        const hasRoperoOrLaundry = sub.includes('ropero') || sub.includes('roba') || sub.includes('lavanderia') || sub.includes('bugaderia');
+        if (hasRoperoOrLaundry && !hasDucha) return 'ropero';
+        return 'duchas';
+      }
+      return CATEGORY_TO_SERVICE_TYPE[c] || c || 'servicios_sociales';
+    }
+
+    function serviceMatchesFilterCode(svc, filterCode) {
+      const cat = String(svc.category || '').toLowerCase();
+      const sub = foldText(svc.subcategory || '');
+      const st = svc.service_type || classifyServiceType(cat, sub);
+      if (filterCode === 'duchas') {
+        return st === 'duchas';
+      }
+      if (filterCode === 'ropero') {
+        return st === 'ropero' || sub.includes('ropero') || sub.includes('roba') || sub.includes('lavanderia') || sub.includes('bugaderia') || cat === 'ropero';
+      }
+      if (filterCode === 'salud') {
+        return cat === 'healthcare' || st === 'salud';
+      }
+      if (filterCode === 'apoyo') {
+        return ['gender_violence', 'aggression', 'post_prison', 'apoyo'].includes(cat) || st === 'apoyo';
+      }
+      return st === filterCode || cat === filterCode;
+    }
+
+    function normalizeRemoteResource(raw) {
+      const fictitious = isFictitiousResource(raw);
+      const centerClosed = Boolean(raw.temporarilyClosed);
+      const centerClosureNotice = String(raw.closureNotice || '').trim();
+      const rawSvcs = Array.isArray(raw.services) ? raw.services : [];
+
+      const normSvcs = rawSvcs
+        .filter((s) => s && s.active !== false)
+        .map((s, idx) => {
+          const cat = String(s.category || '').trim().toLowerCase();
+          const sub = String(s.subcategory || '').trim();
+          const stype = classifyServiceType(cat, sub);
+          const svcClosed = Boolean(s.temporarilyClosed) || centerClosed;
+          const svcClosureNotice = String(s.closureNotice || '').trim() || centerClosureNotice || (svcClosed ? 'Cierre temporal comunicado para este servicio.' : '');
+          const reqAppt = Boolean(s.requiresAppointment);
+          const apptNotes = String(s.appointmentNotes || '').trim();
+          const womenSpecific = Boolean(s.womenSpecific);
+          const womenSchedule = String(s.womenSchedule || '').trim();
+          let pets = normalizePets(s.petsPolicy || raw.petsAllowed);
+          if (pets === 'no' && ['yes', 'entrance'].includes(normalizePets(raw.petsAllowed))) {
+            pets = normalizePets(raw.petsAllowed);
+          }
+
+          // Clear non-contradictory access conditions!
+          const condParts = [];
+          if (reqAppt) {
+            if (s.directAccess === false) {
+              condParts.push('Requiere cita previa y puede pedir derivación o valoración.');
+            } else {
+              condParts.push('Sin derivación de Servicios Sociales, pero pide cita previa antes de ir.');
+            }
+          } else if (s.directAccess === false) {
+            condParts.push('Puede requerir derivación o valoración previa.');
+          } else {
+            condParts.push('Acceso directo sin derivación de Servicios Sociales.');
+          }
+          if (womenSchedule) condParts.push(womenSchedule);
+          if (s.notes) condParts.push(String(s.notes).trim());
+          if (raw.drugUseSpecific) condParts.push('Dirigido a personas con consumo activo de drogas.');
+          if (raw.summerExceptions) condParts.push(`Excepciones verano: ${raw.summerExceptions}.`);
+
+          return {
+            id: String(s.id || `${raw.id}_${idx}`),
+            service_key: String(s.id || `${cat}_${idx}`),
+            service_type: stype,
+            category: cat,
+            subcategory: sub,
+            days_schedule: String(s.schedule || '').trim(),
+            conditions: condParts.map((p) => p.replace(/\.+$/, '') + '.').join(' ').trim(),
+            raw_notes: String(s.notes || '').trim(),
+            requires_appointment: reqAppt,
+            appointment_notes: apptNotes,
+            temporarily_closed: svcClosed,
+            closure_notice: svcClosureNotice,
+            women_adapted: (womenSpecific || raw.womenAdapted) ? 'yes' : 'no',
+            women_schedule: womenSchedule,
+            pets_allowed: pets,
+            direct_access: s.directAccess !== false,
+            drug_use_specific: Boolean(raw.drugUseSpecific),
+            summer_exceptions: String(raw.summerExceptions || '').trim(),
+            is_open_now: Boolean(s.isOpenNow),
+            open_status_label: String(s.openStatusLabel || ''),
+            active_exception: null,
+            is_active: true,
+          };
+        });
+
+      const alerts = [];
+      if (fictitious) {
+        alerts.push({ code: 'fictitious', label: 'FICTICI · sin atención al público', severity: 'warn' });
+      }
+      if (centerClosed || normSvcs.some((s) => s.temporarily_closed)) {
+        const msg = centerClosureNotice || (normSvcs.find((s) => s.closure_notice) || {}).closure_notice || 'Cierre temporal activo';
+        alerts.push({ code: 'closure', label: `Cierre temporal: ${msg}`, severity: 'warn' });
+      }
+      if (raw.drugUseSpecific) {
+        alerts.push({ code: 'consumo', label: 'Personas con consumo activo', severity: 'warn' });
+      }
+      if (raw.summerExceptions) {
+        alerts.push({ code: 'summer', label: `Verano: ${raw.summerExceptions}`, severity: 'info' });
+      }
+
+      let lat = parseValidCoord(raw.lat, -90, 90);
+      let lon = parseValidCoord(raw.lng != null ? raw.lng : raw.lon, -180, 180);
+      if (lat === 0 && lon === 0) {
+        lat = null;
+        lon = null;
+      }
+      const phone = String(raw.phone || '').trim();
+      const mapNum = raw.mapNumber != null && String(raw.mapNumber).trim() !== '' && Number.isFinite(Number(raw.mapNumber))
+        ? Number(raw.mapNumber)
+        : null;
+
+      return {
+        id: String(raw.id),
+        slug: String(raw.id),
+        editorial_ref: mapNum != null ? String(mapNum) : '',
+        map_number: mapNum,
+        is_fictitious: fictitious,
+        name: String(raw.name || 'Sin nombre'),
+        district: String(raw.district || 'Barcelona'),
+        address: String(raw.address || ''),
+        transit: String(raw.metro || ''),
+        lat,
+        lon,
+        google_maps_url: String(raw.googleMapsUrl || ''),
+        public_contact: phone,
+        public_phone_tel: sanitizeTel(phone),
+        website: String(raw.website || '').trim(),
+        public_observations: String(raw.publicNotes || '').trim(),
+        summer_exceptions: String(raw.summerExceptions || '').trim(),
+        drug_use_specific: Boolean(raw.drugUseSpecific),
+        temporarily_closed: centerClosed,
+        closure_notice: centerClosureNotice,
+        is_social_services: Boolean(raw.isSocialService),
+        last_verified_at: formatDateEs(raw.lastReviewedAt || raw.updatedAt || ''),
+        updated_at_iso: String(raw.updatedAt || raw.lastReviewedAt || ''),
+        source_label: 'Publicación aprobada Arrels (API)',
+        services: normSvcs,
+        all_services: normSvcs,
+        access_alerts: alerts,
+      };
+    }
+
+    function attachDistance(item) {
+      if (state.nearRef && hasValidCoords(item)) {
+        return { ...item, distance_m: haversineMeters(state.nearRef.lat, state.nearRef.lon, item.lat, item.lon) };
+      }
+      return { ...item, distance_m: null };
+    }
+
+    function buildViewFromRemotePayload(payload) {
+      const allRaw = Array.isArray(payload.allForDisplay) ? payload.allForDisplay : [];
+      // Strictly deduplicate by resource ID so live updates never create duplicate cards or markers
+      const dedupById = new Map();
+      for (const raw of allRaw) {
+        if (!raw || raw.id == null) continue;
+        dedupById.set(String(raw.id), raw);
+      }
+      const allNorm = Array.from(dedupById.values()).map(normalizeRemoteResource).map(attachDistance);
+
+      const totalRealCenters = allNorm.filter((r) => !r.is_fictitious).length;
+      const totalRealServices = allNorm.filter((r) => !r.is_fictitious).reduce((acc, r) => acc + (r.all_services || []).length, 0);
+      const totalFictitious = allNorm.filter((r) => r.is_fictitious).length;
+
+      const social = allNorm
+        .filter((r) => r.is_social_services)
+        .sort((a, b) => {
+          if (state.nearRef && a.distance_m != null && b.distance_m != null) return a.distance_m - b.distance_m;
+          return (a.map_number || 999) - (b.map_number || 999);
+        })
+        .map((r) => ({
+          ...r,
+          all_services: (r.services || []).map((s) => ({ ...s, matches_filter: true })),
+          coverage: { requested_count: 0, matched_types: ['servicios_sociales'], missing_types: [], covers_all: true },
+        }));
+
+      const requested = Array.from(state.services).sort();
+      const q = foldText(state.q.trim());
+      const filtered = [];
+
+      for (const r of allNorm) {
+        if (r.is_social_services) continue;
+        // Hide fictitious demo records (res_41 / FICTICI) from ordinary public list & ordinary map;
+        // only include them in the clearly identified ?demo=1 view.
+        if (r.is_fictitious && !state.demoMode) continue;
+        if (state.districts.size && !state.districts.has(r.district)) continue;
+
+        const matchingSvcs = (r.services || []).filter((s) => {
+          if (requested.length && !requested.some((code) => serviceMatchesFilterCode(s, code))) return false;
+          if (state.women && s.women_adapted !== 'yes') return false;
+          if (state.pets && !['yes', 'entrance'].includes(s.pets_allowed)) return false;
+          return true;
+        });
+        if ((requested.length || state.women || state.pets) && !matchingSvcs.length) continue;
+
+        if (q) {
+          const hay = foldText([
+            r.name,
+            r.id,
+            r.editorial_ref,
+            r.district,
+            r.address,
+            r.transit,
+            r.public_observations,
+            r.closure_notice,
+            ...(r.services || []).map((s) => `${s.category} ${s.subcategory} ${s.days_schedule} ${s.conditions} ${s.appointment_notes} ${s.closure_notice}`),
+          ].join(' '));
+          if (!hay.includes(q)) continue;
+        }
+
+        const matchIds = new Set(matchingSvcs.map((s) => s.id));
+        const matchedTypes = requested.filter((code) => matchingSvcs.some((s) => serviceMatchesFilterCode(s, code)));
+        const missingTypes = requested.filter((code) => !matchedTypes.includes(code));
+
+        filtered.push({
+          ...r,
+          services: (requested.length || state.women || state.pets) ? matchingSvcs : r.services,
+          all_services: (r.services || []).map((s) => ({ ...s, matches_filter: matchIds.has(s.id) })),
+          coverage: {
+            requested_count: requested.length,
+            matched_types: matchedTypes,
+            missing_types: missingTypes,
+            covers_all: requested.length ? missingTypes.length === 0 : true,
+          },
+        });
+      }
+
+      // Sort: full multi-service match first, then nearest straight-line distance when proximity active, else mapNumber
+      filtered.sort((a, b) => {
+        if (requested.length >= 2 && a.coverage.covers_all !== b.coverage.covers_all) {
+          return a.coverage.covers_all ? -1 : 1;
+        }
+        if (state.nearRef) {
+          const da = a.distance_m != null ? a.distance_m : 9999999;
+          const db = b.distance_m != null ? b.distance_m : 9999999;
+          if (da !== db) return da - db;
+        }
+        return (a.map_number || 999) - (b.map_number || 999);
+      });
+
+      const realFiltered = filtered.filter((r) => !r.is_fictitious);
+      const fictVisible = filtered.length - realFiltered.length;
+      const fullMatches = realFiltered.filter((r) => r.coverage.covers_all).length;
+
+      return {
+        generated_at: (payload.meta && payload.meta.lastPublishedAt) || new Date().toISOString(),
+        resources: filtered,
+        social_services: social,
+        counts: {
+          filtered: realFiltered.length,
+          filtered_total_including_fictitious: filtered.length,
+          fictitious_visible: fictVisible,
+          full_matches: fullMatches,
+          partial_matches: realFiltered.length - fullMatches,
+          social_services: social.length,
+          total_real_centers: totalRealCenters,
+          total_real_services: totalRealServices,
+          total_fictitious: totalFictitious,
+        },
+        map_geometry: payload.map_geometry || state.mapGeometry,
+        districts: payload.districts || state.districtsList,
+      };
+    }
+
+    function summarizeWomen(svcs) {
+      const vals = (svcs || []).map((s) => s.women_adapted);
+      if (vals.includes('yes')) return t('women_yes');
+      if (vals.includes('no')) return t('women_no');
+      return t('women_unknown');
+    }
+
+    function summarizePets(svcs) {
+      const vals = (svcs || []).map((s) => s.pets_allowed);
+      if (vals.includes('yes')) return t('pets_yes');
+      if (vals.includes('entrance')) return t('pets_entrance');
+      if (vals.includes('no')) return t('pets_no');
+      return t('pets_unknown');
+    }
+
+    function womenShort(v) {
+      if (v === 'yes') return pickLang('Mujeres: Sí', 'Dones: Sí', 'Women: Specific');
+      if (v === 'no') return pickLang('Mujeres: General', 'Dones: General', 'Women: General');
+      return pickLang('Mujeres: No consta', 'Dones: No consta', 'Women: Unknown');
+    }
+
+    function petsShort(v) {
+      if (v === 'yes') return pickLang('Animales: Sí', 'Animals: Sí', 'Dogs/pets allowed');
+      if (v === 'entrance') return pickLang('Animales: Entrada', 'Animals: Entrada', 'Pets: at entrance');
+      if (v === 'no') return pickLang('Animales: No', 'Animals: No', 'No pets');
+      return pickLang('Animales: No consta', 'Animals: No consta', 'Pets: Unknown');
+    }
+
+    function origInfoTagHtml() {
+      if (state.lang !== 'en') return '';
+      return `<span class="orig-info-block">${escapeHtml(t('orig_info_tag'))}</span>`;
+    }
+
+    function buildStructuredAccessText(s, r) {
+      const parts = [];
+      if (s.requires_appointment) {
+        if (s.direct_access === false) {
+          parts.push(pickLang(
+            'Requiere cita previa y puede pedir derivación o valoración.',
+            'Requereix cita prèvia i pot demanar derivació o valoració.',
+            'Appointment required; a referral or assessment may also be needed.'
+          ));
+        } else {
+          parts.push(pickLang(
+            'Sin derivación de Servicios Sociales, pero pide cita previa antes de ir.',
+            'Sense derivació de Serveis Socials, però cal cita prèvia abans d’anar-hi.',
+            'No Social Services referral required, but you must book an appointment before going.'
+          ));
+        }
+      } else if (s.direct_access === false) {
+        parts.push(pickLang(
+          'Puede requerir derivación o valoración previa.',
+          'Pot requerir derivació o valoració prèvia.',
+          'A referral or prior assessment may be required.'
+        ));
+      } else {
+        parts.push(pickLang(
+          'Acceso directo sin derivación de Servicios Sociales.',
+          'Accés directe sense derivació de Serveis Socials.',
+          'Direct access — no Social Services referral needed.'
+        ));
+      }
+      if (s.drug_use_specific || (r && r.drug_use_specific)) {
+        parts.push(pickLang(
+          'Dirigido a personas con consumo activo de drogas.',
+          'Adreçat a persones amb consum actiu de drogues.',
+          'Intended for people with active drug use.'
+        ));
+      }
+      return parts.join(' ');
+    }
+
+    function setLanguage(lang) {
+      if (!['es', 'ca', 'en'].includes(lang)) return;
+      state.lang = lang;
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, lang);
+      } catch (_e) {}
+      if (state.nearRef && state.nearRef.mode === 'gps') {
+        state.nearRef.label = pickLang('Tu ubicación', 'La teva ubicació', 'Your location');
+      }
+      applyTranslations();
+    }
+
+    function applyTranslations() {
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      document.getElementById('search-input').placeholder = t('search_ph');
+      document.getElementById('lang-es').setAttribute('aria-pressed', String(state.lang === 'es'));
+      document.getElementById('lang-ca').setAttribute('aria-pressed', String(state.lang === 'ca'));
+      const langEn = document.getElementById('lang-en');
+      if (langEn) langEn.setAttribute('aria-pressed', String(state.lang === 'en'));
+
+      // Accessible aria-labels for interactive regions & map controls
+      const zIn = document.getElementById('zoom-in');
+      const zOut = document.getElementById('zoom-out');
+      if (zIn) zIn.setAttribute('aria-label', pickLang('Acercar mapa', 'Apropar mapa', 'Zoom in'));
+      if (zOut) zOut.setAttribute('aria-label', pickLang('Alejar mapa', 'Allunyar mapa', 'Zoom out'));
+      const mapStage = document.getElementById('map-stage');
+      if (mapStage) mapStage.setAttribute('aria-label', pickLang('Mapa interactivo de calles y distritos de Barcelona', 'Mapa interactiu de carrers i districtes de Barcelona', 'Interactive Barcelona street and district map'));
+      const demoTxt = document.getElementById('demo-mode-text');
+      if (demoTxt) {
+        demoTxt.innerHTML = pickLang(
+          '<strong>DEMO (?demo=1)</strong> · Incluye sedes ficticias',
+          '<strong>DEMO (?demo=1)</strong> · Inclou seus fictícies',
+          '<strong>DEMO (?demo=1)</strong> · Includes demo venues'
+        );
+      }
+      const detBtn = document.getElementById('btn-sync-details');
+      if (detBtn) {
+        detBtn.textContent = state.syncDetailsOpen ? t('btn_sync_details_hide') : t('btn_sync_details');
+      }
+      renderServiceChips();
+      renderNearPresets();
+      updateNearTriggerLabel();
+      updateZoneTriggerLabel();
+      updateOfflineMetaLabel();
+      updateSyncStatusUi();
+      if (state.data) renderAll(true);
+    }
+
+    function renderServiceChips() {
+      const box = document.getElementById('service-chips');
+      box.innerHTML = '';
+      SERVICE_TYPES.forEach((s) => {
+        const active = state.services.has(s.key);
+        const lbl = document.createElement('label');
+        lbl.className = 'chip-label' + (active ? ' active' : '');
+        lbl.dataset.serviceFilter = s.key;
+        const inp = document.createElement('input');
+        inp.type = 'checkbox';
+        inp.value = s.key;
+        inp.checked = active;
+        inp.addEventListener('change', () => {
+          if (inp.checked) state.services.add(s.key);
+          else state.services.delete(s.key);
+          lbl.classList.toggle('active', inp.checked);
+          applyFiltersAndRender(true);
+        });
+        lbl.appendChild(inp);
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'svc-icon';
+        iconSpan.setAttribute('aria-hidden', 'true');
+        iconSpan.innerHTML = serviceIconSvg(s.key);
+        lbl.appendChild(iconSpan);
+        const txtSpan = document.createElement('span');
+        txtSpan.textContent = s[state.lang] || s.es;
+        lbl.appendChild(txtSpan);
+        box.appendChild(lbl);
+      });
+      const legD = document.getElementById('legend-svg-duchas');
+      if (legD) legD.innerHTML = serviceIconSvg('duchas');
+      const legC = document.getElementById('legend-svg-comer');
+      if (legC) legC.innerHTML = serviceIconSvg('alimentacion');
+    }
+
+    function renderNearPresets() {
+      const box = document.getElementById('near-presets');
+      if (!box) return;
+      box.innerHTML = '';
+      MANUAL_NEAR_PRESETS.forEach((p) => {
+        const active = state.nearRef && state.nearRef.presetKey === p.key;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'near-opt' + (active ? ' active' : '');
+        btn.dataset.nearPreset = p.key;
+        btn.innerHTML = `<span>${escapeHtml(p.label)}</span><small>${escapeHtml(p.hint)}</small>`;
+        btn.addEventListener('click', () => {
+          state.nearRef = { lat: p.lat, lon: p.lon, label: p.label, mode: 'manual', presetKey: p.key };
+          setNearStatusMsg(
+            pickLang(
+              `Ordenado por distancia aproximada en línea recta desde ${p.label}.`,
+              `Ordenat per distància aproximada en línia recta des de ${p.label}.`,
+              `Sorted by approx. straight-line distance from ${p.label}.`
+            ),
+            'ok'
+          );
+          document.getElementById('near-drawer').classList.add('hidden');
+          document.getElementById('btn-toggle-near').setAttribute('aria-expanded', 'false');
+          renderNearPresets();
+          updateNearTriggerLabel();
+          state.mapCenter = { lat: p.lat, lon: p.lon };
+          state.mapZoom = 14;
+          applyFiltersAndRender(false);
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function setNearStatusMsg(text, kind = 'info') {
+      const el = document.getElementById('near-status-msg');
+      if (!el) return;
+      if (!text) {
+        el.classList.add('hidden');
+        el.textContent = '';
+        return;
+      }
+      el.className = 'banner' + (kind === 'warn' ? ' banner-warn' : (kind === 'ok' ? ' banner-ok' : ''));
+      el.textContent = text;
+      el.classList.remove('hidden');
+    }
+
+    function updateNearTriggerLabel() {
+      const lbl = document.getElementById('near-trigger-label');
+      const btn = document.getElementById('btn-toggle-near');
+      const clearBtn = document.getElementById('btn-clear-near');
+      if (!lbl || !btn) return;
+      if (state.nearRef) {
+        lbl.textContent = pickLang('Cerca: ', 'A prop: ', 'Near: ') + state.nearRef.label;
+        btn.classList.add('has-filter');
+        if (clearBtn) clearBtn.classList.remove('hidden');
+      } else {
+        lbl.textContent = pickLang('Cerca de mí', 'A prop meu', 'Near me');
+        btn.classList.remove('has-filter');
+        if (clearBtn) clearBtn.classList.add('hidden');
+      }
+      updateZoneTriggerLabel();
+    }
+
+    function requestVoluntaryLocation() {
+      if (!('geolocation' in navigator) || !window.isSecureContext) {
+        setNearStatusMsg(
+          pickLang(
+            'En esta conexión Wi-Fi sin HTTPS el navegador no activa el GPS. Elige un punto de referencia abajo en 1 toque: ordena igual de rápido y sin compartir datos.',
+            'En aquesta connexió Wi-Fi sense HTTPS el navegador no activa el GPS. Tria un punt de referència a sota en 1 toc: ordena igual de ràpid i sense compartir dades.',
+            'On this HTTP Wi-Fi network without HTTPS, browsers block GPS. Pick a landmark below in 1 tap — just as fast and 100% private.'
+          ),
+          'warn'
+        );
+        return;
+      }
+      setNearStatusMsg(
+        pickLang(
+          'Pidiendo permiso de ubicación al navegador (solo en tu dispositivo)...',
+          'Demanant permís d’ubicació al navegador (només al teu dispositiu)...',
+          'Requesting location permission from your browser (stays on your device)...'
+        ),
+        'info'
+      );
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude;
+          const lon = pos.coords.longitude;
+          state.nearRef = {
+            lat,
+            lon,
+            label: pickLang('Tu ubicación', 'La teva ubicació', 'Your location'),
+            mode: 'gps',
+            presetKey: '',
+          };
+          setNearStatusMsg(
+            pickLang(
+              'Ubicación aplicada solo en tu dispositivo. Distancias aproximadas en línea recta.',
+              'Ubicació aplicada només al teu dispositiu. Distàncies aproximades en línia recta.',
+              'Location applied on your device only. Approximate straight-line distances.'
+            ),
+            'ok'
+          );
+          document.getElementById('near-drawer').classList.add('hidden');
+          document.getElementById('btn-toggle-near').setAttribute('aria-expanded', 'false');
+          renderNearPresets();
+          updateNearTriggerLabel();
+          state.mapCenter = { lat, lon };
+          state.mapZoom = 14;
+          applyFiltersAndRender(false);
+        },
+        (err) => {
+          const denied = err && err.code === 1;
+          setNearStatusMsg(
+            denied
+              ? pickLang(
+                  'Sin problema: has rechazado el permiso de ubicación. Elige un punto cercano abajo en 1 toque para continuar.',
+                  'Cap problema: has rebutjat el permís d’ubicació. Tria un punt proper a sota en 1 toc per continuar.',
+                  'No problem: location permission was declined. Choose a nearby landmark below in 1 tap to continue.'
+                )
+              : pickLang(
+                  'No se pudo obtener el GPS ahora. Elige un punto cercano abajo en 1 toque para ordenar por cercanía.',
+                  'No s’ha pogut obtenir el GPS ara. Tria un punt proper a sota en 1 toc per ordenar per proximitat.',
+                  'Could not get GPS right now. Choose a nearby landmark below in 1 tap to sort by distance.'
+                ),
+            'warn'
+          );
+        },
+        { enableHighAccuracy: false, timeout: 7000, maximumAge: 60000 }
+      );
+    }
+
+    function updateZoneTriggerLabel() {
+      const lbl = document.getElementById('zone-trigger-label');
+      const btn = document.getElementById('btn-toggle-zones');
+      const arr = Array.from(state.districts);
+      const zonePrefix = pickLang('Zona: ', 'Zona: ', 'Area: ');
+      if (!arr.length) {
+        lbl.textContent = pickLang('Zona: Toda Barcelona', 'Zona: Tota Barcelona', 'Area: All Barcelona');
+        btn.classList.remove('has-filter');
+      } else if (arr.length <= 2) {
+        lbl.textContent = `${zonePrefix}${arr.join(', ')}`;
+        btn.classList.add('has-filter');
+      } else {
+        lbl.textContent = `${zonePrefix}${arr.slice(0, 2).join(', ')} (+${arr.length - 2})`;
+        btn.classList.add('has-filter');
+      }
+      const hasAny = state.services.size > 0 || state.districts.size > 0 || state.women || state.pets || Boolean(state.q.trim()) || Boolean(state.nearRef);
+      document.getElementById('btn-quick-clear').classList.toggle('hidden', !hasAny);
+    }
+
+    function renderDistrictChips(districts, hints) {
+      const box = document.getElementById('district-chips');
+      if (box.childElementCount > 0 || !districts || !districts.length) return;
+      const priority = ['Ciutat Vella', 'Sant Martí', 'Eixample', 'Sants-Montjuïc'];
+      const ordered = [...priority.filter((d) => districts.includes(d)), ...districts.filter((d) => !priority.includes(d))];
+      ordered.forEach((d) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'district-opt' + (state.districts.has(d) ? ' active' : '');
+        const inp = document.createElement('input');
+        inp.type = 'checkbox';
+        inp.value = d;
+        inp.checked = state.districts.has(d);
+        inp.addEventListener('change', () => {
+          if (inp.checked) state.districts.add(d);
+          else state.districts.delete(d);
+          lbl.classList.toggle('active', inp.checked);
+          updateZoneTriggerLabel();
+          applyFiltersAndRender(true);
+        });
+        const span = document.createElement('span');
+        const h = (hints && hints[d]) ? `<span class="d-hint">${escapeHtml(hints[d])}</span>` : '';
+        span.innerHTML = `<strong>${escapeHtml(d)}</strong>${h}`;
+        lbl.appendChild(inp);
+        lbl.appendChild(span);
+        box.appendChild(lbl);
+      });
+    }
+
+    function buildFilterQueryString() {
+      const p = new URLSearchParams();
+      if (state.services.size) p.set('services', Array.from(state.services).join(','));
+      if (state.districts.size) p.set('districts', Array.from(state.districts).join(','));
+      if (state.women) p.set('women', '1');
+      if (state.pets) p.set('pets', '1');
+      if (state.q.trim()) p.set('q', state.q.trim());
+      if (state.dateOverride) p.set('date', state.dateOverride);
+      return p.toString();
+    }
+
+    function updatePdfLinks() {
+      const qs = buildFilterQueryString();
+      const filteredUrl = PUBLIC_API_BASE + '/api/public/pdf?mode=filtered' + (qs ? '&' + qs : '');
+      const fullUrl = PUBLIC_API_BASE + '/api/public/pdf?mode=full' + (state.dateOverride ? '&date=' + encodeURIComponent(state.dateOverride) : '');
+      ['btn-pdf-filtered-desktop', 'btn-pdf-filtered-mobile', 'btn-toast-pdf'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = filteredUrl;
+      });
+      ['btn-pdf-full-desktop', 'btn-pdf-full-footer'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = fullUrl;
+      });
+    }
+
+    function updateUrlResourceParam(rid) {
+      try {
+        const u = new URL(window.location.href);
+        if (u.pathname.startsWith('/recurso/')) {
+          u.pathname = '/';
+        }
+        if (rid) u.searchParams.set('resource', String(rid));
+        else {
+          u.searchParams.delete('resource');
+          u.searchParams.delete('id');
+        }
+        window.history.replaceState(null, '', u.pathname + (u.searchParams.toString() ? '?' + u.searchParams.toString() : ''));
+      } catch (_e) {}
+    }
+
+    function directResourceUrl(rid) {
+      const u = new URL(window.location.origin + '/');
+      u.searchParams.set('resource', String(rid));
+      return u.toString();
+    }
+
+    function computeOfflineAlerts(svcs, obs) {
+      const blob = ((obs || '') + ' ' + (svcs || []).map((s) => (s.days_schedule || '') + ' ' + (s.conditions || '')).join(' ')).toLowerCase();
+      const alerts = [];
+      if (blob.includes('consumo activo')) alerts.push({ code: 'consumo_activo', label: 'Personas con consumo activo', severity: 'warn' });
+      if (blob.includes('3 días al año') || blob.includes('tres días')) alerts.push({ code: 'limite_3dias', label: 'Máx. 3 días/año sin derivación social', severity: 'warn' });
+      return alerts;
+    }
+
+    function resolveOfflineExceptions(r, effDate) {
+      const excMap = {};
+      (r.public_exceptions || []).forEach((ex) => {
+        if (ex.exception_date === effDate) excMap[ex.service_key] = ex;
+      });
+      const resolvedSvcs = (r.services || []).map((s) => {
+        const regSched = s.regular_schedule || s.days_schedule || '';
+        const regCond = s.regular_conditions != null ? s.regular_conditions : (s.conditions || '');
+        const ex = excMap[s.service_key];
+        if (ex) {
+          const ret = ex.returns_on || nextDayIso(effDate);
+          return {
+            ...s,
+            days_schedule: ex.override_schedule || regSched,
+            regular_schedule: regSched,
+            conditions: ex.override_conditions || regCond,
+            regular_conditions: regCond,
+            active_exception: {
+              date: effDate,
+              date_es: ex.exception_date_es || formatDateEs(effDate),
+              returns_on: ret,
+              returns_on_es: ex.returns_on_es || formatDateEs(ret),
+              schedule: ex.override_schedule || regSched,
+              conditions: ex.override_conditions || '',
+              regular_schedule: regSched,
+            },
+          };
+        }
+        return {
+          ...s,
+          days_schedule: regSched,
+          regular_schedule: regSched,
+          conditions: regCond,
+          regular_conditions: regCond,
+          active_exception: null,
+        };
+      });
+      return { ...r, id: String(r.id), services: resolvedSvcs };
+    }
+
+    function filterLocalOfflineSnapshot(snap) {
+      if (Array.isArray(snap.allForDisplay)) {
+        return buildViewFromRemotePayload(snap);
+      }
+      const effDate = barcelonaTodayClient();
+      const all = (snap.resources || []).map((r) => attachDistance(resolveOfflineExceptions(r, effDate)));
+      const social = all.filter((r) => r.is_social_services).map((r) => ({
+        ...r,
+        all_services: (r.services || []).map((s) => ({ ...s, matches_filter: true })),
+        coverage: { requested_count: 0, matched_types: ['servicios_sociales'], missing_types: [], covers_all: true },
+      }));
+      const q = foldText(state.q.trim());
+      const requested = Array.from(state.services).sort();
+      const filtered = [];
+      for (const r of all) {
+        if (r.is_social_services) continue;
+        if (state.districts.size && !state.districts.has(r.district)) continue;
+        const matchingSvcs = (r.services || []).filter((s) => {
+          if (state.services.size && !state.services.has(s.service_type)) return false;
+          if (state.women && s.women_adapted !== 'yes') return false;
+          if (state.pets && !['yes', 'entrance'].includes(s.pets_allowed)) return false;
+          return true;
+        });
+        if (!matchingSvcs.length) continue;
+        if (q) {
+          const hay = foldText(r.name + ' ' + r.district + ' ' + r.address + ' ' + r.transit + ' ' + r.public_observations + ' ' + matchingSvcs.map((s) => s.days_schedule + ' ' + s.conditions).join(' '));
+          if (!hay.includes(q)) continue;
+        }
+        const matchKeys = new Set(matchingSvcs.map((s) => s.service_key));
+        const matchedTypes = Array.from(new Set(matchingSvcs.map((s) => s.service_type))).sort();
+        const missingTypes = requested.filter((st) => !matchedTypes.includes(st));
+        filtered.push({
+          ...r,
+          services: (state.services.size || state.women || state.pets) ? matchingSvcs : r.services,
+          all_services: (r.services || []).map((s) => ({ ...s, matches_filter: matchKeys.has(s.service_key) })),
+          access_alerts: computeOfflineAlerts(matchingSvcs, r.public_observations),
+          coverage: {
+            requested_count: requested.length,
+            matched_types: matchedTypes,
+            missing_types: missingTypes,
+            covers_all: requested.length ? missingTypes.length === 0 : true,
+          },
+        });
+      }
+      filtered.sort((a, b) => {
+        if (requested.length >= 2 && a.coverage.covers_all !== b.coverage.covers_all) return a.coverage.covers_all ? -1 : 1;
+        if (state.nearRef) {
+          const da = a.distance_m != null ? a.distance_m : 9999999;
+          const db = b.distance_m != null ? b.distance_m : 9999999;
+          if (da !== db) return da - db;
+        }
+        return 0;
+      });
+      const fullMatches = filtered.filter((r) => r.coverage.covers_all).length;
+      return {
+        generated_at: snap.exported_at,
+        resources: filtered,
+        social_services: social,
+        counts: { filtered: filtered.length, full_matches: fullMatches, partial_matches: filtered.length - fullMatches, social_services: social.length },
+        map_geometry: snap.map_geometry || state.mapGeometry,
+        districts: snap.districts || state.districtsList,
+      };
+    }
+
+    function readSavedOfflineSnap() {
+      const raw = localStorage.getItem(OFFLINE_KEY) || (state.sourceMode === 'local' ? localStorage.getItem(LEGACY_OFFLINE_KEY) : null);
+      if (!raw) return null;
+      try {
+        const snap = JSON.parse(raw);
+        if (state.sourceMode === 'remote' && state.apiBaseDisplay) {
+          const curBase = String(state.apiBaseDisplay || '').trim().replace(/\/+$/, '');
+          const snapBase = String(
+            (snap && (snap.api_base || (snap._sourceStatus && snap._sourceStatus.api_base))) || ''
+          ).trim().replace(/\/+$/, '');
+          if (!snapBase || snapBase !== curBase) {
+            return null;
+          }
+        }
+        return snap;
+      } catch (_e) {
+        return null;
+      }
+    }
+
+    function persistLastGoodOfflineSnapshot(payload, sourceStatus) {
+      try {
+        const apiBase = String((sourceStatus && sourceStatus.api_base) || state.apiBaseDisplay || '').trim().replace(/\/+$/, '');
+        const snap = {
+          schema_version: 'arrels-remote-snapshot-v1',
+          mode: state.sourceMode,
+          api_base: apiBase,
+          saved_at_local: new Date().toLocaleString('es-ES', { timeZone: 'Europe/Madrid' }),
+          last_published_at: (sourceStatus && sourceStatus.last_published_at) || (payload.meta && payload.meta.lastPublishedAt) || '',
+          exported_at: (sourceStatus && sourceStatus.fetched_at) || new Date().toISOString(),
+          meta: payload.meta || {},
+          socialServices: payload.socialServices || [],
+          resources: payload.resources || [],
+          allForDisplay: payload.allForDisplay || [],
+          map_geometry: payload.map_geometry || state.mapGeometry,
+          districts: payload.districts || state.districtsList,
+          _sourceStatus: sourceStatus || null,
+        };
+        localStorage.setItem(OFFLINE_KEY, JSON.stringify(snap));
+        updateOfflineMetaLabel();
+      } catch (_e) {}
+    }
+
+    function getSavedScheduleDateLabel() {
+      const st = state.sourceStatus;
+      if (!st || st.mode === 'local') return '';
+      const sState = st.state || (st.live ? 'live' : 'cached_backup');
+      if (sState !== 'cached_backup') return '';
+      const pubFmt = st.last_published_at ? formatIsoLocal(st.last_published_at) : '';
+      const savedFmt = st.saved_at_local || st.fetched_at_bcn || '';
+      if (pubFmt && savedFmt && pubFmt !== savedFmt) {
+        return pickLang(
+          `Horario de la última copia guardada (publicada el ${pubFmt} · guardada el ${savedFmt})`,
+          `Horari de l'última còpia guardada (publicada el ${pubFmt} · desada el ${savedFmt})`,
+          `Schedule from last saved copy (published ${pubFmt} · saved ${savedFmt})`
+        );
+      }
+      const best = pubFmt || savedFmt || pickLang('fecha no disponible', 'data no disponible', 'date unavailable');
+      return pickLang(
+        `Horario de la última copia guardada (${best})`,
+        `Horari de l'última còpia guardada (${best})`,
+        `Schedule from last saved copy (${best})`
+      );
+    }
+
+    function updateSyncStatusUi() {
+      const strip = document.getElementById('sync-status-strip');
+      const txt = document.getElementById('sync-status-text');
+      const detailsBtn = document.getElementById('btn-sync-details');
+      const detailsPanel = document.getElementById('sync-details-panel');
+      const detailsMeta = document.getElementById('sync-details-meta');
+      const banner = document.getElementById('offline-active-banner');
+      const noCopyBox = document.getElementById('no-copy-state-box');
+      const guideLayout = document.getElementById('guide-layout');
+      const socialSec = document.getElementById('social-section');
+      if (!strip || !txt) return;
+
+      const st = state.sourceStatus;
+      strip.classList.remove('is-live', 'is-stale', 'is-unavailable');
+
+      if (!st) {
+        txt.textContent = pickLang('Conectando...', 'Connectant...', 'Connecting...');
+        if (detailsBtn) detailsBtn.classList.add('hidden');
+        if (detailsPanel) detailsPanel.classList.add('hidden');
+        return;
+      }
+
+      if (detailsBtn) {
+        detailsBtn.classList.remove('hidden');
+        detailsBtn.textContent = state.syncDetailsOpen ? t('btn_sync_details_hide') : t('btn_sync_details');
+        detailsBtn.setAttribute('aria-expanded', String(Boolean(state.syncDetailsOpen)));
+      }
+      if (detailsPanel) {
+        detailsPanel.classList.toggle('hidden', !state.syncDetailsOpen);
+      }
+
+      if (st.mode === 'local') {
+        strip.classList.add('is-live');
+        if (noCopyBox) noCopyBox.classList.add('hidden');
+        if (guideLayout) guideLayout.classList.remove('hidden');
+        if (socialSec) socialSec.classList.remove('hidden');
+        txt.textContent = pickLang('Datos actualizados', 'Dades actualitzades', 'Up to date');
+        if (detailsMeta) {
+          detailsMeta.textContent = pickLang(
+            `Modo local SQLite · Comprobado ${st.checked_at_local || ''}`,
+            `Mode local SQLite · Comprovat ${st.checked_at_local || ''}`,
+            `Local SQLite mode · Checked ${st.checked_at_local || ''}`
+          );
+        }
+        return;
+      }
+
+      const sState = st.state || (st.live ? 'live' : 'cached_backup');
+      const pubFmt = st.last_published_at ? formatIsoLocal(st.last_published_at) : '—';
+      const checkedFmt = st.checked_at_local || new Date().toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid' });
+      const demoExtra = state.demoMode
+        ? pickLang(
+            ' · Vista demo: incluye fichas ficticias (fuera de / y PDF).',
+            ' · Vista demo: inclou fitxes fictícies (fora de / i PDF).',
+            ' · Demo view: includes demo venues (excluded from / and PDF).'
+          )
+        : '';
+
+      if (sState === 'live') {
+        strip.classList.add('is-live');
+        if (noCopyBox) noCopyBox.classList.add('hidden');
+        if (guideLayout) guideLayout.classList.remove('hidden');
+        if (socialSec) socialSec.classList.remove('hidden');
+        txt.textContent = pickLang('Datos actualizados', 'Dades actualitzades', 'Up to date');
+        if (detailsMeta) {
+          detailsMeta.textContent = pickLang(
+            `Información en directo · Pub. ${pubFmt} · Comprobado ${checkedFmt}${demoExtra}`,
+            `Informació en directe · Pub. ${pubFmt} · Comprovat ${checkedFmt}${demoExtra}`,
+            `Live data · Published ${pubFmt} · Checked ${checkedFmt}${demoExtra}`
+          );
+        }
+        return;
+      }
+
+      if (sState === 'unavailable_no_copy') {
+        strip.classList.add('is-unavailable');
+        const msg = pickLang(
+          `Ninguna copia disponible · La fuente pública no responde (comprobado ${checkedFmt}).`,
+          `Cap còpia disponible · La font pública no respon (comprovat ${checkedFmt}).`,
+          `No copy available · The live guide is currently unreachable (checked ${checkedFmt}).`
+        );
+        txt.textContent = msg;
+        if (detailsMeta) detailsMeta.textContent = msg;
+        if (banner) banner.classList.add('hidden');
+        if (noCopyBox) {
+          const titleEl = document.getElementById('no-copy-title');
+          const descEl = document.getElementById('no-copy-desc');
+          if (titleEl) {
+            titleEl.textContent = pickLang(
+              'Ninguna copia disponible en este momento',
+              'Cap còpia disponible en aquest moment',
+              'No copy available right now'
+            );
+          }
+          if (descEl) {
+            const targetHint = state.pendingDeepLinkId
+              ? pickLang(
+                  ` Tampoco se puede abrir el enlace directo (${state.pendingDeepLinkId}) hasta que vuelva la fuente o exista una copia aprobada.`,
+                  ` Tampoc es pot obrir l'enllaç directe (${state.pendingDeepLinkId}) fins que torni la font o hi hagi una còpia aprovada.`,
+                  ` Direct link (${state.pendingDeepLinkId}) cannot be opened until the live feed returns or an approved copy is available.`
+                )
+              : '';
+            descEl.textContent = pickLang(
+              'La fuente pública aprobada no responde ahora y todavía no hay ninguna copia pública guardada en este servidor ni en tu dispositivo. No se muestran horarios antiguos ni datos de prueba para evitar desplazamientos en balde.',
+              'La font pública aprovada no respon ara i encara no hi ha cap còpia pública guardada en aquest servidor ni al teu dispositiu. No es mostren horaris antics ni dades de prova.',
+              'The approved Arrels public feed is not responding right now and there is no saved copy on this server or on your device yet. Outdated or test schedules are never shown.'
+            ) + targetHint;
+          }
+          noCopyBox.classList.remove('hidden');
+        }
+        if (guideLayout) guideLayout.classList.add('hidden');
+        if (socialSec) socialSec.classList.add('hidden');
+        const noneLbl = pickLang('Ninguna copia disponible', 'Cap còpia disponible', 'No copy available');
+        document.getElementById('desktop-results-summary').textContent = noneLbl;
+        document.getElementById('mobile-summary-bar').textContent = noneLbl;
+        return;
+      }
+
+      // Action-needed state: cached_backup MUST remain prominently visible with its date!
+      strip.classList.add('is-stale');
+      if (noCopyBox) noCopyBox.classList.add('hidden');
+      if (guideLayout) guideLayout.classList.remove('hidden');
+      if (socialSec) socialSec.classList.remove('hidden');
+      const savedLabel = st.saved_at_local || st.fetched_at_bcn || pubFmt;
+      const msg = st.offline_browser
+        ? pickLang(
+            `Última copia disponible (sin conexión) · Publicada el ${pubFmt} · Guardada el ${savedLabel}.`,
+            `Última còpia disponible (sense connexió) · Publicada el ${pubFmt} · Desada el ${savedLabel}.`,
+            `Last saved copy (offline) · Published ${pubFmt} · Saved ${savedLabel}.`
+          )
+        : pickLang(
+            `Última copia disponible · Publicada el ${pubFmt} · Guardada el ${savedLabel}. La fuente en directo no responde ahora.`,
+            `Última còpia disponible · Publicada el ${pubFmt} · Desada el ${savedLabel}. La font en directe no respon ara.`,
+            `Last saved copy · Published ${pubFmt} · Saved ${savedLabel}. Live source is currently unreachable.`
+          );
+      txt.textContent = msg;
+      if (detailsMeta) detailsMeta.textContent = msg;
+      if (banner) {
+        banner.className = 'banner banner-warn';
+        banner.textContent = msg;
+        banner.classList.remove('hidden');
+      }
+    }
+
+    function applyFiltersAndRender(autoFrame = false) {
+      updateZoneTriggerLabel();
+      updatePdfLinks();
+      if (state.sourceMode === 'remote') {
+        if (state.rawRemotePayload) {
+          state.data = buildViewFromRemotePayload(state.rawRemotePayload);
+        } else {
+          const snap = readSavedOfflineSnap();
+          if (!snap) return;
+          state.data = filterLocalOfflineSnapshot(snap);
+        }
+        renderDistrictChips(state.data.districts || state.districtsList, state.data.map_geometry && state.data.map_geometry.district_hints);
+        if (autoFrame && !state.nearRef) computeAutoMapFrame();
+        renderAll();
+      } else {
+        loadLocalGuide(autoFrame);
+      }
+    }
+
+    async function loadLocalGuide(autoFrame = false) {
+      updateZoneTriggerLabel();
+      updatePdfLinks();
+      const qs = buildFilterQueryString();
+      try {
+        const resp = await fetch(PUBLIC_API_BASE + '/api/public/guide' + (qs ? '?' + qs : ''), { cache: 'no-store' });
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const d = await resp.json();
+        d.resources = (d.resources || []).map((r) => attachDistance({ ...r, id: String(r.id) }));
+        d.social_services = (d.social_services || []).map((r) => attachDistance({ ...r, id: String(r.id) }));
+        if (state.nearRef) {
+          d.resources.sort((a, b) => (a.distance_m ?? 9999999) - (b.distance_m ?? 9999999));
+        }
+        state.data = d;
+        state.mapGeometry = d.map_geometry || state.mapGeometry;
+        state.districtsList = d.districts || state.districtsList;
+        state.sourceStatus = { mode: 'local', live: true, stale: false, checked_at_local: new Date().toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid' }) };
+        document.getElementById('offline-active-banner').classList.add('hidden');
+      } catch (_err) {
+        const snap = readSavedOfflineSnap();
+        if (snap) {
+          state.data = filterLocalOfflineSnapshot(snap);
+          state.sourceStatus = { mode: 'remote', state: 'cached_backup', live: false, stale: true, offline_browser: true, saved_at_local: snap.saved_at_local, last_published_at: snap.last_published_at };
+        } else {
+          document.getElementById('mobile-summary-bar').textContent = 'Sin conexión y sin copia guardada. Pulsa "Guardar pestaña" cuando tengas Wi-Fi.';
+          return;
+        }
+      }
+      updateSyncStatusUi();
+      renderDistrictChips(state.data.districts || state.districtsList, state.data.map_geometry && state.data.map_geometry.district_hints);
+      if (autoFrame && !state.nearRef) computeAutoMapFrame();
+      renderAll();
+      maybeOpenPendingDeepLink();
+    }
+
+    async function refreshLiveData(reason = 'load', autoFrame = false) {
+      if (state.syncInFlight) return;
+      state.syncInFlight = true;
+      state.lastSyncAtMs = Date.now();
+      updateZoneTriggerLabel();
+      updatePdfLinks();
+
+      if (state.sourceMode === 'local') {
+        state.syncInFlight = false;
+        await loadLocalGuide(autoFrame);
+        return;
+      }
+
+      const checkedLocal = new Date().toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid' });
+      try {
+        const resp = await fetch(PUBLIC_API_BASE + '/api/public/resources', { cache: 'no-store' });
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const payload = await resp.json();
+        if (!Array.isArray(payload.allForDisplay)) throw new Error('Respuesta sin allForDisplay');
+
+        const st = payload._sourceStatus || { mode: 'remote', state: 'live', live: true, stale: false, last_published_at: payload.meta && payload.meta.lastPublishedAt };
+        st.checked_at_local = checkedLocal;
+        state.sourceStatus = st;
+        state.mapGeometry = payload.map_geometry || state.mapGeometry;
+        state.districtsList = payload.districts || state.districtsList;
+
+        const activeTargetId = state.detailOpen && state.selectedId ? String(state.selectedId) : (state.pendingDeepLinkId || '');
+        if (activeTargetId) {
+          try {
+            const rOne = await fetch(PUBLIC_API_BASE + '/api/public/resources/' + encodeURIComponent(activeTargetId), { cache: 'no-store' });
+            if (rOne.ok) {
+              const oneData = await rOne.json();
+              if (oneData && oneData.resource && oneData.resource.id) {
+                const idx = payload.allForDisplay.findIndex((x) => String(x.id) === String(oneData.resource.id));
+                if (idx >= 0) payload.allForDisplay[idx] = oneData.resource;
+                else payload.allForDisplay.push(oneData.resource);
+                if (oneData.lastPublishedAt) st.last_published_at = oneData.lastPublishedAt;
+              }
+            }
+          } catch (_oneErr) {}
+        }
+
+        state.rawRemotePayload = payload;
+        if (st.live) {
+          persistLastGoodOfflineSnapshot(payload, st);
+          document.getElementById('offline-active-banner').classList.add('hidden');
+        }
+        state.data = buildViewFromRemotePayload(payload);
+        detectLiveChanges(state.data, reason);
+        renderDistrictChips(state.data.districts || state.districtsList, state.data.map_geometry && state.data.map_geometry.district_hints);
+        if (autoFrame && !state.nearRef) computeAutoMapFrame();
+        updateSyncStatusUi();
+        renderAll(reason !== 'load');
+        maybeOpenPendingDeepLink();
+      } catch (err) {
+        const snap = readSavedOfflineSnap();
+        if (snap) {
+          state.rawRemotePayload = Array.isArray(snap.allForDisplay) ? snap : null;
+          state.data = filterLocalOfflineSnapshot(snap);
+          state.sourceStatus = {
+            mode: 'remote',
+            state: 'cached_backup',
+            live: false,
+            stale: true,
+            offline_browser: navigator.onLine === false,
+            saved_at_local: snap.saved_at_local || '',
+            last_published_at: snap.last_published_at || (snap.meta && snap.meta.lastPublishedAt) || '',
+            checked_at_local: checkedLocal,
+            error: String(err && err.message ? err.message : err),
+          };
+          renderDistrictChips(state.data.districts || state.districtsList, state.data.map_geometry && state.data.map_geometry.district_hints);
+          if (autoFrame && !state.nearRef) computeAutoMapFrame();
+          updateSyncStatusUi();
+          renderAll(reason !== 'load');
+          maybeOpenPendingDeepLink();
+        } else {
+          state.data = null;
+          state.rawRemotePayload = null;
+          state.sourceStatus = {
+            mode: 'remote',
+            state: 'unavailable_no_copy',
+            live: false,
+            stale: true,
+            offline_browser: navigator.onLine === false,
+            checked_at_local: checkedLocal,
+            error: String(err && err.message ? err.message : err),
+          };
+          updateSyncStatusUi();
+        }
+      } finally {
+        state.syncInFlight = false;
+      }
+    }
+
+    function maybeOpenPendingDeepLink() {
+      if (!state.pendingDeepLinkId || !state.data) return;
+      const target = String(state.pendingDeepLinkId);
+      const found = getMarkerCodeForResource(target);
+      if (found) {
+        state.pendingDeepLinkId = '';
+        openDetailSheet(found.item.id, null, { skipScroll: false });
+      }
+    }
+
+    // --- WEB MERCATOR HYBRID MAP ENGINE ---
+    function lonLatToWorldPx(lon, lat, zoom) {
+      const scale = 256 * Math.pow(2, zoom);
+      const x = ((lon + 180) / 360) * scale;
+      const rad = (lat * Math.PI) / 180;
+      const y = ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * scale;
+      return [x, y];
+    }
+
+    function worldPxToLonLat(wx, wy, zoom) {
+      const scale = 256 * Math.pow(2, zoom);
+      const lon = (wx / scale) * 360 - 180;
+      const n = Math.PI - (2 * Math.PI * wy) / scale;
+      const lat = (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
+      return { lon, lat };
+    }
+
+    function detectLiveChanges(viewData, reason) {
+      if (!viewData) return;
+      const visibleAll = [...(viewData.resources || []), ...(viewData.social_services || [])];
+      if (!state.hasInitializedIds || reason === 'load') {
+        state.knownResourceIds = new Set(visibleAll.map((r) => String(r.id)));
+        state.knownServiceSignatures = new Map(
+          visibleAll.map((r) => [
+            String(r.id),
+            (r.all_services || r.services || []).map((s) => `${s.id}:${s.service_type}:${s.days_schedule}`).sort().join('|'),
+          ])
+        );
+        state.hasInitializedIds = true;
+        return;
+      }
+
+      let newestAdded = null;
+      let newestUpdated = null;
+      for (const r of visibleAll) {
+        const rid = String(r.id);
+        const sig = (r.all_services || r.services || []).map((s) => `${s.id}:${s.service_type}:${s.days_schedule}`).sort().join('|');
+        if (!state.knownResourceIds.has(rid)) {
+          state.knownResourceIds.add(rid);
+          state.knownServiceSignatures.set(rid, sig);
+          state.recentAddedIds.add(rid);
+          newestAdded = r;
+        } else {
+          const prevSig = state.knownServiceSignatures.get(rid);
+          if (prevSig !== undefined && prevSig !== sig) {
+            state.knownServiceSignatures.set(rid, sig);
+            state.recentUpdatedIds.add(rid);
+            newestUpdated = r;
+          }
+        }
+      }
+
+      if (newestAdded) {
+        state.liveChangeNotice = { kind: 'added', item: newestAdded, at: new Date().toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid' }) };
+      } else if (newestUpdated) {
+        state.liveChangeNotice = { kind: 'updated', item: newestUpdated, at: new Date().toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid' }) };
+      }
+    }
+
+    function renderLiveChangeBanner() {
+      const box = document.getElementById('live-change-banner');
+      if (!box) return;
+      const notice = state.liveChangeNotice;
+      if (!notice || !notice.item) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+      const r = notice.item;
+      const isAdded = notice.kind === 'added';
+      const svcs = (r.all_services || r.services || []).map((s) => svcShortLabel(resolveServiceIconKey(s)));
+      const uniqSvcs = Array.from(new Set(svcs)).join(' · ');
+      const noCoords = !hasValidCoords(r);
+      const msg = isAdded
+        ? pickLang(
+            `Nuevo centro publicado en directo (${notice.at}): <strong>${escapeHtml(r.name)}</strong>${uniqSvcs ? ` (${escapeHtml(uniqSvcs)})` : ''}${noCoords ? ' · ubicación pendiente en el mapa' : ''}`,
+            `Nou centre publicat en directe (${notice.at}): <strong>${escapeHtml(r.name)}</strong>${uniqSvcs ? ` (${escapeHtml(uniqSvcs)})` : ''}${noCoords ? ' · ubicació pendent al mapa' : ''}`,
+            `New venue published live (${notice.at}): <strong>${escapeHtml(r.name)}</strong>${uniqSvcs ? ` (${escapeHtml(uniqSvcs)})` : ''}${noCoords ? ' · location pending on map' : ''}`
+          )
+        : pickLang(
+            `Centro actualizado en directo (${notice.at}): <strong>${escapeHtml(r.name)}</strong>${uniqSvcs ? ` (${escapeHtml(uniqSvcs)})` : ''}`,
+            `Centre actualitzat en directe (${notice.at}): <strong>${escapeHtml(r.name)}</strong>${uniqSvcs ? ` (${escapeHtml(uniqSvcs)})` : ''}`,
+            `Venue updated live (${notice.at}): <strong>${escapeHtml(r.name)}</strong>${uniqSvcs ? ` (${escapeHtml(uniqSvcs)})` : ''}`
+          );
+      box.innerHTML = `
+        <div>${msg}</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          ${!noCoords ? `<button type="button" class="btn btn-sm btn-ok" id="btn-live-focus-map">${escapeHtml(pickLang('Centrar en mapa', 'Centrar al mapa', 'Center on map'))}</button>` : ''}
+          <button type="button" class="btn btn-sm btn-primary" id="btn-live-open-detail">${escapeHtml(t('open_detail'))}</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-live-dismiss">${escapeHtml(t('btn_close'))}</button>
+        </div>
+      `;
+      box.classList.remove('hidden');
+      const focusBtn = document.getElementById('btn-live-focus-map');
+      if (focusBtn) focusBtn.addEventListener('click', () => focusResourceOnMap(r.id));
+      const openBtn = document.getElementById('btn-live-open-detail');
+      if (openBtn) openBtn.addEventListener('click', () => openDetailSheet(r.id, openBtn));
+      const disBtn = document.getElementById('btn-live-dismiss');
+      if (disBtn) disBtn.addEventListener('click', () => { state.liveChangeNotice = null; box.classList.add('hidden'); });
+    }
+
+    function computeAutoMapFrame() {
+      const res = (state.data && state.data.resources) || [];
+      const ss = (state.data && state.data.social_services) || [];
+      const pts = (res.length ? res : ss).filter((r) => hasValidCoords(r));
+      if (!pts.length) {
+        state.mapCenter = { lat: 41.394, lon: 2.172 };
+        state.mapZoom = 12;
+        return;
+      }
+      const lats = pts.map((p) => p.lat);
+      const lons = pts.map((p) => p.lon);
+      const minLat = Math.min(...lats), maxLat = Math.max(...lats);
+      const minLon = Math.min(...lons), maxLon = Math.max(...lons);
+      state.mapCenter = { lat: (minLat + maxLat) / 2, lon: (minLon + maxLon) / 2 };
+
+      const stage = document.getElementById('map-stage');
+      const W = (stage && stage.clientWidth) || 350;
+      const H = (stage && stage.clientHeight) || 252;
+      let chosen = 11;
+      for (let z = 15; z >= 11; z--) {
+        const [x1, y1] = lonLatToWorldPx(minLon, maxLat, z);
+        const [x2, y2] = lonLatToWorldPx(maxLon, minLat, z);
+        if (Math.abs(x2 - x1) < W * 0.78 && Math.abs(y2 - y1) < H * 0.74) {
+          chosen = z;
+          break;
+        }
+      }
+      state.mapZoom = Math.min(14, Math.max(11, chosen));
+    }
+
+    function pinLabelForResource(r, idx) {
+      const cov = r.coverage || {};
+      const star = (cov.requested_count >= 2 && cov.covers_all) ? '★' : '';
+      if (isFictitiousResource(r)) return r.editorial_ref ? `${r.editorial_ref}·F` : 'F';
+      if (r.editorial_ref) return `${r.editorial_ref}${star}`;
+      return `${idx + 1}${star}`;
+    }
+
+    function resolvePinVisual(r) {
+      const allSvcs = (r.all_services && r.all_services.length) ? r.all_services : (r.services || []);
+      const distinctTypes = [];
+      for (const s of allSvcs) {
+        const k = resolveServiceIconKey(s);
+        if (!distinctTypes.includes(k)) distinctTypes.push(k);
+      }
+      const requested = Array.from(state.services);
+      let iconKey = distinctTypes[0] || 'apoyo';
+      let extraCount = 0;
+
+      if (requested.length >= 1) {
+        const matchedReq = requested.find((code) => allSvcs.some((s) => serviceMatchesFilterCode(s, code)));
+        if (matchedReq && SERVICE_ICONS_SVG[matchedReq]) {
+          iconKey = matchedReq;
+        }
+        // When user selected 1 filter, keep the marker ultra-clean on that chosen pictogram;
+        // if center also has other services, show them when tapped (detail sheet) without cluttering.
+        extraCount = 0;
+      } else {
+        // Unfiltered multi-service resolution: prioritize iconic duchas / alimentacion if present,
+        // keep ONE clean pin with a compact +N corner pill so it never obscures the map!
+        if (distinctTypes.includes('duchas')) iconKey = 'duchas';
+        else if (distinctTypes.includes('alimentacion')) iconKey = 'alimentacion';
+        else iconKey = distinctTypes[0] || 'apoyo';
+        extraCount = Math.max(0, distinctTypes.length - 1);
+      }
+      return {
+        iconKey,
+        extraCount,
+        distinctTypes,
+        servicesSummary: distinctTypes.map((k) => svcShortLabel(k)).join(', '),
+      };
+    }
+
+    function renderHybridMap() {
+      const stage = document.getElementById('map-stage');
+      const svg = document.getElementById('bcn-vector-svg');
+      const tileLayer = document.getElementById('map-tile-layer');
+      const pinLayer = document.getElementById('map-pin-layer');
+      const geom = (state.data && state.data.map_geometry) || state.mapGeometry;
+      if (!stage || !geom) return;
+
+      const W = stage.clientWidth || 350;
+      const H = stage.clientHeight || 252;
+      const z = state.mapZoom;
+      const [cx, cy] = lonLatToWorldPx(state.mapCenter.lon, state.mapCenter.lat, z);
+
+      function toStagePx(lon, lat) {
+        const [wx, wy] = lonLatToWorldPx(lon, lat, z);
+        return [W / 2 + (wx - cx), H / 2 + (wy - cy)];
+      }
+
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      let vHtml = `<rect x="0" y="0" width="${W}" height="${H}" fill="#e9eff1" />`;
+
+      for (const [dname, pts] of Object.entries(geom.polygons)) {
+        const isSel = state.districts.has(dname);
+        const poly = pts.map(([lo, la]) => toStagePx(lo, la).map((v) => v.toFixed(1)).join(',')).join(' ');
+        vHtml += `<polygon points="${poly}" fill="${isSel ? '#d4eaee' : '#f8f8f5'}" stroke="${isSel ? '#004a59' : '#aeb6ba'}" stroke-width="${isSel ? 2 : 1}" />`;
+      }
+
+      const coastD = geom.coastline.map(([lo, la], i) => (i === 0 ? 'M' : 'L') + toStagePx(lo, la).map((v) => v.toFixed(1)).join(',')).join(' ');
+      vHtml += `<path d="${coastD}" fill="none" stroke="#004a59" stroke-width="2" />`;
+
+      for (const [rname, rpts, lbl] of geom.roads) {
+        const d = rpts.map(([lo, la], i) => (i === 0 ? 'M' : 'L') + toStagePx(lo, la).map((v) => v.toFixed(1)).join(',')).join(' ');
+        vHtml += `<path d="${d}" fill="none" stroke="#8b969c" stroke-width="1.4" stroke-dasharray="4 3" />`;
+        const [lx, ly] = toStagePx(lbl[0], lbl[1]);
+        if (lx > 10 && lx < W - 10 && ly > 10 && ly < H - 10) {
+          vHtml += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="9.5" font-weight="700" fill="#465257" text-anchor="middle">${escapeHtml(rname)}</text>`;
+        }
+      }
+
+      if (z >= 13 && geom.neighborhoods) {
+        for (const [bname, blo, bla] of geom.neighborhoods) {
+          const [bx, by] = toStagePx(blo, bla);
+          if (bx > 10 && bx < W - 10 && by > 10 && by < H - 10) {
+            vHtml += `<text x="${bx.toFixed(1)}" y="${by.toFixed(1)}" font-size="10.5" font-weight="800" fill="#2c3e45" text-anchor="middle">${escapeHtml(bname)}</text>`;
+          }
+        }
+      } else {
+        for (const [dname, [lo, la, shortLbl]] of Object.entries(geom.labels)) {
+          const [lx, ly] = toStagePx(lo, la);
+          if (lx > 10 && lx < W - 10 && ly > 10 && ly < H - 10) {
+            vHtml += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="10" font-weight="700" fill="#4a5459" text-anchor="middle">${escapeHtml(shortLbl)}</text>`;
+          }
+        }
+      }
+
+      if (geom.metro_stations) {
+        for (const [mname, mlo, mla] of geom.metro_stations) {
+          const [mx, my] = toStagePx(mlo, mla);
+          if (mx > 12 && mx < W - 28 && my > 12 && my < H - 12) {
+            vHtml += `<rect x="${(mx - 3).toFixed(1)}" y="${(my - 3).toFixed(1)}" width="6" height="6" fill="#fff" stroke="#111" stroke-width="1.2" />`;
+            vHtml += `<text x="${(mx + 6).toFixed(1)}" y="${(my + 3).toFixed(1)}" font-size="9" font-weight="700" fill="#1e2a2f">${escapeHtml(mname)}</text>`;
+          }
+        }
+      }
+      svg.innerHTML = vHtml;
+
+      tileLayer.innerHTML = '';
+      state.tilesLoadedCount = 0;
+      const visibleTileUrls = [];
+      const minTx = Math.floor((cx - W / 2) / 256);
+      const maxTx = Math.floor((cx + W / 2) / 256);
+      const minTy = Math.floor((cy - H / 2) / 256);
+      const maxTy = Math.floor((cy + H / 2) / 256);
+      const maxIdx = Math.pow(2, z);
+      const attribEl = document.getElementById('map-attrib-pill');
+      attribEl.textContent = pickLang('Plano sin conexión (calles y Metro)', 'Plànol sense connexió (carrers i Metro)', 'Offline backup map (streets & Metro)');
+
+      for (let tx = minTx; tx <= maxTx; tx++) {
+        for (let ty = minTy; ty <= maxTy; ty++) {
+          if (ty < 0 || ty >= maxIdx) continue;
+          const wrapTx = ((tx % maxIdx) + maxIdx) % maxIdx;
+          const url = `https://tile.openstreetmap.org/${z}/${wrapTx}/${ty}.png`;
+          visibleTileUrls.push(url);
+          const img = document.createElement('img');
+          img.className = 'map-tile-img';
+          img.alt = '';
+          img.decoding = 'async';
+          img.referrerPolicy = 'no-referrer-when-downgrade';
+          img.style.left = `${Math.round(W / 2 + tx * 256 - cx)}px`;
+          img.style.top = `${Math.round(H / 2 + ty * 256 - cy)}px`;
+          img.onload = () => {
+            img.classList.add('loaded');
+            state.tilesLoadedCount += 1;
+            attribEl.textContent = pickLang(
+              '© OpenStreetMap contributors · respaldo sin conexión',
+              '© OpenStreetMap contributors · còpia sense connexió',
+              '© OpenStreetMap contributors · offline backup ready'
+            );
+          };
+          img.onerror = () => { img.remove(); };
+          img.src = url;
+          tileLayer.appendChild(img);
+        }
+      }
+      state.lastTileUrls = visibleTileUrls;
+
+      pinLayer.innerHTML = '';
+      // Draw subtle reference origin dot when user selected a proximity point
+      if (state.nearRef) {
+        const [ox, oy] = toStagePx(state.nearRef.lon, state.nearRef.lat);
+        const dot = document.createElement('div');
+        dot.className = 'map-pin-origin';
+        dot.style.left = `${ox.toFixed(1)}px`;
+        dot.style.top = `${oy.toFixed(1)}px`;
+        dot.title = `Punto de referencia: ${state.nearRef.label}`;
+        pinLayer.appendChild(dot);
+      }
+
+      const resources = (state.data && state.data.resources) || [];
+      const social = (state.data && state.data.social_services) || [];
+      let activeFictitiousItem = null;
+      if (state.detailOpen && state.selectedId) {
+        const selObj = getMarkerCodeForResource(state.selectedId);
+        if (selObj && isFictitiousResource(selObj.item) && !resources.some((r) => String(r.id) === String(selObj.item.id))) {
+          activeFictitiousItem = selObj.item;
+        }
+      }
+      const mapResources = activeFictitiousItem ? [...resources, activeFictitiousItem] : resources;
+      const isDense = (mapResources.length + social.length) > 18;
+      const minDist = isDense ? 29 : 38;
+      const placed = [];
+
+      function placePin(lon, lat) {
+        const [bx, by] = toStagePx(lon, lat);
+        let px = bx, py = by;
+        for (let k = 0; k < 36; k++) {
+          if (!placed.some(([ox, oy]) => Math.hypot(px - ox, py - oy) < minDist)) break;
+          const ang = k * 0.85;
+          const rad = (isDense ? 17 : 22) + Math.floor(k / 5) * (isDense ? 11 : 16);
+          px = bx + Math.cos(ang) * rad;
+          py = by + Math.sin(ang) * rad;
+        }
+        placed.push([px, py]);
+        return [px, py];
+      }
+
+      social.forEach((r, idx) => {
+        if (!hasValidCoords(r)) return;
+        const [px, py] = placePin(r.lon, r.lat);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'map-pin pin-picto pin-social' + (isDense ? ' pin-dense' : '') + (String(state.selectedId) === String(r.id) ? ' is-selected' : '');
+        btn.style.left = `${px.toFixed(1)}px`;
+        btn.style.top = `${py.toFixed(1)}px`;
+        btn.dataset.resourceId = String(r.id);
+        btn.dataset.pinService = 'servicios_sociales';
+        btn.dataset.lat = String(r.lat);
+        btn.dataset.lon = String(r.lon);
+        btn.innerHTML = `<span class="pin-svg" aria-hidden="true">${serviceIconSvg('servicios_sociales')}</span><span class="pin-ref">S${idx + 1}</span>`;
+        const ssRef = r.editorial_ref ? ` · ${pickLang('Guía 2026', 'Guia 2026', '2026 Guide')} [${r.editorial_ref}]` : '';
+        btn.setAttribute('aria-label', `${pickLang('Servicios Sociales', 'Serveis Socials', 'Social Services')} S${idx + 1}${ssRef}: ${r.name} (${r.district}) · ${r.address}`);
+        btn.title = `S${idx + 1}${ssRef} · ${r.name}`;
+        btn.addEventListener('click', (ev) => { ev.stopPropagation(); openDetailSheet(r.id, btn); });
+        pinLayer.appendChild(btn);
+      });
+
+      const renderedPinIds = new Set();
+      mapResources.forEach((r, idx) => {
+        const ridStr = String(r.id);
+        if (renderedPinIds.has(ridStr) || !hasValidCoords(r)) return;
+        renderedPinIds.add(ridStr);
+        const [px, py] = placePin(r.lon, r.lat);
+        const cov = r.coverage || {};
+        const isPartial = cov.requested_count >= 2 && !cov.covers_all;
+        const isFict = isFictitiousResource(r);
+        const isNewLive = state.recentAddedIds.has(ridStr) || state.recentUpdatedIds.has(ridStr);
+        const lbl = pinLabelForResource(r, idx);
+        const pv = resolvePinVisual(r);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const kindCls = isFict ? 'pin-fictitious' : (isPartial ? 'pin-partial' : `pin-full pin-svc-${pv.iconKey}`);
+        btn.className = `map-pin pin-picto ${kindCls}` + (isDense ? ' pin-dense' : '') + (isNewLive ? ' pin-new-live' : '') + (String(state.selectedId) === ridStr ? ' is-selected' : '');
+        btn.style.left = `${px.toFixed(1)}px`;
+        btn.style.top = `${py.toFixed(1)}px`;
+        btn.dataset.resourceId = ridStr;
+        btn.dataset.pinService = pv.iconKey;
+        btn.dataset.serviceCount = String(pv.distinctTypes.length);
+        btn.dataset.lat = String(r.lat);
+        btn.dataset.lon = String(r.lon);
+        const extraHtml = pv.extraCount > 0 ? `<span class="pin-extra-badge" aria-hidden="true">+${pv.extraCount}</span>` : '';
+        btn.innerHTML = `<span class="pin-svg" aria-hidden="true">${serviceIconSvg(pv.iconKey)}</span><span class="pin-ref">${escapeHtml(lbl)}</span>${extraHtml}`;
+        const edRefTxt = r.editorial_ref ? ` · ${pickLang('Guía 2026', 'Guia 2026', '2026 Guide')} [${r.editorial_ref}]` : '';
+        const fictPrefix = isFict ? `${t('legend_fictitious')} · ` : '';
+        const distPart = r.distance_m != null ? ` · ${formatApproxDistance(r.distance_m)}` : '';
+        const svcTxt = pv.servicesSummary ? ` · ${pickLang('Servicios', 'Serveis', 'Services')}: ${pv.servicesSummary}` : '';
+        btn.setAttribute('aria-label', `${fictPrefix}${pickLang('Punto', 'Punt', 'Pin')} ${lbl}${edRefTxt}: ${r.name} (${r.district})${svcTxt}${distPart} · ${r.address}`);
+        btn.title = `${fictPrefix}${lbl}${edRefTxt} · ${r.name}${svcTxt}${distPart}`;
+        btn.addEventListener('click', (ev) => { ev.stopPropagation(); openDetailSheet(r.id, btn); });
+        pinLayer.appendChild(btn);
+      });
+
+      const legFict = document.getElementById('legend-fictitious');
+      if (legFict) {
+        legFict.classList.toggle('hidden', !mapResources.some(isFictitiousResource));
+      }
+
+      const strip = document.getElementById('map-index-strip');
+      const chips = [];
+      resources.forEach((r, idx) => {
+        const cov = r.coverage || {};
+        const isPartial = cov.requested_count >= 2 && !cov.covers_all;
+        const isFict = isFictitiousResource(r);
+        const lbl = pinLabelForResource(r, idx);
+        const pv = resolvePinVisual(r);
+        const shortAddr = (r.address || '').replace(', Barcelona', '').replace(', 08001 Barcelona', '');
+        const locBit = !hasValidCoords(r) ? ` · ${t('pending_location')}` : (r.distance_m != null ? ` · ${formatApproxDistance(r.distance_m)}` : '');
+        chips.push(`
+          <button type="button" class="map-index-chip ${String(state.selectedId) === String(r.id) ? 'selected' : ''}" data-open-rid="${escapeHtml(r.id)}">
+            <span class="marker-pill ${isFict ? 'fictitious' : (isPartial ? 'partial' : '')}">${escapeHtml(lbl)}</span>
+            ${serviceIconSpan(pv.iconKey)}
+            <span>${escapeHtml(r.name)}${r.editorial_ref ? ` <span class="badge badge-edref">[${escapeHtml(r.editorial_ref)}]</span>` : ''}<br/><small style="font-weight:500; color:#424242;">${escapeHtml(shortAddr)}${escapeHtml(locBit)}</small></span>
+          </button>
+        `);
+      });
+      social.forEach((r, idx) => {
+        const shortAddr = (r.address || '').replace(', Barcelona', '');
+        chips.push(`
+          <button type="button" class="map-index-chip ${String(state.selectedId) === String(r.id) ? 'selected' : ''}" data-open-rid="${escapeHtml(r.id)}">
+            <span class="marker-pill social">S${idx + 1}</span>
+            ${serviceIconSpan('servicios_sociales')}
+            <span>${escapeHtml(r.name)}${r.editorial_ref ? ` <span class="badge badge-edref">[${escapeHtml(r.editorial_ref)}]</span>` : ''}<br/><small style="font-weight:500; color:#424242;">${escapeHtml(shortAddr)}</small></span>
+          </button>
+        `);
+      });
+      strip.innerHTML = chips.join('');
+      strip.querySelectorAll('[data-open-rid]').forEach((btn) => {
+        btn.addEventListener('click', () => openDetailSheet(btn.dataset.openRid, btn));
+      });
+    }
+
+    (function bindMapDrag() {
+      const stage = document.getElementById('map-stage');
+      let dragging = false, startX = 0, startY = 0, startCenterPx = null;
+      stage.addEventListener('pointerdown', (ev) => {
+        if (ev.target.closest('button')) return;
+        dragging = true;
+        startX = ev.clientX;
+        startY = ev.clientY;
+        startCenterPx = lonLatToWorldPx(state.mapCenter.lon, state.mapCenter.lat, state.mapZoom);
+        stage.setPointerCapture(ev.pointerId);
+      });
+      stage.addEventListener('pointermove', (ev) => {
+        if (!dragging || !startCenterPx) return;
+        const dx = ev.clientX - startX;
+        const dy = ev.clientY - startY;
+        state.mapCenter = worldPxToLonLat(startCenterPx[0] - dx, startCenterPx[1] - dy, state.mapZoom);
+        renderHybridMap();
+      });
+      const endDrag = () => { dragging = false; startCenterPx = null; };
+      stage.addEventListener('pointerup', endDrag);
+      stage.addEventListener('pointercancel', endDrag);
+    })();
+
+    function getMarkerCodeForResource(rid) {
+      const target = String(rid);
+      const resources = (state.data && state.data.resources) || [];
+      const social = (state.data && state.data.social_services) || [];
+      const idx = resources.findIndex((x) => String(x.id) === target);
+      if (idx >= 0) {
+        return { code: pinLabelForResource(resources[idx], idx), isSocial: false, item: resources[idx] };
+      }
+      const sidx = social.findIndex((x) => String(x.id) === target);
+      if (sidx >= 0) return { code: `S${sidx + 1}`, isSocial: true, item: social[sidx] };
+      if (state.rawRemotePayload && Array.isArray(state.rawRemotePayload.allForDisplay)) {
+        const rawMatch = state.rawRemotePayload.allForDisplay.find((x) => String(x.id) === target);
+        if (rawMatch) {
+          const item = attachDistance(normalizeRemoteResource(rawMatch));
+          return { code: item.is_fictitious ? `${item.editorial_ref || '41'}·F` : (item.editorial_ref || '?'), isSocial: item.is_social_services, item };
+        }
+      }
+      return null;
+    }
+
+    function focusResourceOnMap(rid) {
+      const found = getMarkerCodeForResource(rid);
+      state.selectedId = String(rid);
+      if (found && hasValidCoords(found.item)) {
+        state.mapCenter = { lat: found.item.lat, lon: found.item.lon };
+        state.mapZoom = 15;
+      }
+      if (window.innerWidth < 960 && state.mobileMode === 'list') setMobileMode('both');
+      renderHybridMap();
+      document.querySelectorAll('.resource-card').forEach((c) => c.classList.toggle('highlighted', c.id === 'res-card-' + rid));
+      const mapPane = document.getElementById('map-pane');
+      if (mapPane) mapPane.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderAlertsHtml(r) {
+      const pills = [];
+      const cov = r.coverage || {};
+      if (cov.requested_count >= 2) {
+        if (cov.covers_all) {
+          const names = (cov.matched_types || []).map(svcShortLabel).join(' + ');
+          pills.push(`<span class="alert-pill sev-full">★ ${escapeHtml(pickLang('Tiene todo:', 'Té tot:', 'Has all:'))} ${escapeHtml(names)}</span>`);
+        } else if (cov.missing_types && cov.missing_types.length) {
+          const miss = cov.missing_types.map(svcShortLabel).join(', ');
+          pills.push(`<span class="alert-pill sev-miss">! ${escapeHtml(pickLang(`Sin ${miss} aquí`, `Aquí no hi ha ${miss}`, `No ${miss} here`))}</span>`);
+        }
+      }
+      (r.access_alerts || []).forEach((a) => {
+        const cls = a.severity === 'warn' ? 'sev-warn' : (a.severity === 'ok' ? 'sev-ok' : 'sev-info');
+        const prefix = a.severity === 'warn' ? '! ' : (a.severity === 'ok' ? '✓ ' : '');
+        let labelText = a.label;
+        if (a.code === 'fictitious') {
+          labelText = t('legend_fictitious');
+        } else if (a.code === 'consumo' || a.code === 'consumo_activo') {
+          labelText = pickLang('Personas con consumo activo', 'Persones amb consum actiu', 'Active drug use service');
+        } else if (a.code === 'closure' && state.lang === 'en') {
+          labelText = `Temporary closure: ${String(a.label || '').replace(/^Cierre temporal:\s*/i, '')}`;
+        } else if (a.code === 'summer' && state.lang === 'en') {
+          labelText = `Summer notice (original): ${String(a.label || '').replace(/^Verano:\s*/i, '')}`;
+        } else if (a.code === 'limite_3dias' && state.lang === 'en') {
+          labelText = 'Max. 3 days/year without Social Services referral';
+        }
+        pills.push(`<span class="alert-pill ${cls}">${prefix}${escapeHtml(labelText)}</span>`);
+      });
+      return pills.length ? `<div class="alert-strip">${pills.join('')}</div>` : '';
+    }
+
+    function appointmentBadgeHtml(s) {
+      if (s.requires_appointment) {
+        const detail = s.appointment_notes ? `: ${s.appointment_notes}` : '';
+        const lbl = pickLang('Necesita cita previa', 'Cita prèvia', 'Appointment required');
+        return `<span class="badge cita-pill-warn">! ${escapeHtml(lbl)}${detail ? `<span${state.lang === 'en' ? ' lang="es"' : ''}>${escapeHtml(detail)}</span>` : ''}</span>`;
+      }
+      return `<span class="badge cita-pill-ok">✓ ${escapeHtml(pickLang('Sin cita previa', 'Sense cita prèvia', 'No appointment needed'))}</span>`;
+    }
+
+    async function openDetailSheet(rid, triggerEl, opts = {}) {
+      const found = getMarkerCodeForResource(rid);
+      if (!found) return;
+      state.selectedId = String(found.item.id);
+      state.detailOpen = true;
+      state.savedScrollY = window.scrollY;
+      state.lastTriggerEl = triggerEl || document.activeElement;
+      updateUrlResourceParam(state.selectedId);
+
+      if (hasValidCoords(found.item)) {
+        state.mapCenter = { lat: found.item.lat, lon: found.item.lon };
+        if (state.mapZoom < 14) state.mapZoom = 14;
+      }
+
+      renderDetailSheet(found.item, found.code, found.isSocial);
+      renderHybridMap();
+      document.querySelectorAll('.resource-card').forEach((c) => {
+        c.classList.toggle('highlighted', c.id === 'res-card-' + state.selectedId);
+      });
+
+      const sheet = document.getElementById('detail-sheet');
+      sheet.classList.remove('hidden');
+      if (!opts.skipScroll) {
+        sheet.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const backBtn = document.getElementById('btn-detail-back');
+        if (backBtn) backBtn.focus();
+      }
+
+      if (state.sourceMode === 'remote' && !opts.skipSingleFetch) {
+        try {
+          const resp = await fetch(PUBLIC_API_BASE + '/api/public/resources/' + encodeURIComponent(state.selectedId), { cache: 'no-store' });
+          if (resp.ok) {
+            const oneData = await resp.json();
+            if (oneData && oneData.resource && state.rawRemotePayload && Array.isArray(state.rawRemotePayload.allForDisplay)) {
+              const idx = state.rawRemotePayload.allForDisplay.findIndex((x) => String(x.id) === String(oneData.resource.id));
+              if (idx >= 0) state.rawRemotePayload.allForDisplay[idx] = oneData.resource;
+              state.data = buildViewFromRemotePayload(state.rawRemotePayload);
+              renderAll(true);
+            }
+          }
+        } catch (_e) {}
+      }
+    }
+
+    function closeDetailSheet() {
+      state.detailOpen = false;
+      state.selectedId = null;
+      updateUrlResourceParam('');
+      document.getElementById('detail-sheet').classList.add('hidden');
+      renderHybridMap();
+      if (state.lastTriggerEl && document.contains(state.lastTriggerEl)) {
+        state.lastTriggerEl.focus({ preventScroll: true });
+      }
+      window.scrollTo({ top: state.savedScrollY, behavior: 'smooth' });
+    }
+
+    function renderDetailSheet(r, markerCode, isSocial) {
+      const sheet = document.getElementById('detail-sheet');
+      const isFict = isFictitiousResource(r);
+      const allSvcs = (r.all_services && r.all_services.length) ? r.all_services : (r.services || []).map((s) => ({ ...s, matches_filter: true }));
+      const matched = allSvcs.filter((s) => s.matches_filter !== false);
+      const others = allSvcs.filter((s) => s.matches_filter === false);
+      const qs = buildFilterQueryString();
+      const pdfHref = PUBLIC_API_BASE + '/api/public/pdf?mode=filtered' + (qs ? '&' + qs : '');
+      const shareHref = directResourceUrl(r.id);
+      const walkUrl = buildWalkingMapsUrl(r);
+      const savedDateLbl = getSavedScheduleDateLabel();
+
+      const renderExcNote = (s) => {
+        if (!s.active_exception) return '';
+        const ex = s.active_exception;
+        return `<div class="exc-return-note">${escapeHtml(pickLang(
+          `Horario especial solo el ${ex.date_es} (hora de Barcelona). El ${ex.returns_on_es} vuelve el horario habitual: ${ex.regular_schedule}`,
+          `Horari puntual només el ${ex.date_es} (hora de Barcelona). El ${ex.returns_on_es} torna l'horari habitual: ${ex.regular_schedule}`,
+          `One-day special hours on ${ex.date_es} (Barcelona time). Regular hours return on ${ex.returns_on_es}: ${ex.regular_schedule}`
+        ))}</div>`;
+      };
+
+      const renderSvcBlock = (s, isOther) => {
+        const svcClosed = Boolean(s.temporarily_closed || s.closure_notice || r.temporarily_closed || r.closure_notice);
+        const closureTxt = s.closure_notice || r.closure_notice || '';
+        const hasSchedule = Boolean(String(s.days_schedule || '').trim());
+        const schedHtml = hasSchedule
+          ? `${origInfoTagHtml()}<p class="qa-answer" data-service-schedule="1"${state.lang === 'en' ? ' lang="es"' : ''}>${escapeHtml(s.days_schedule)}</p>`
+          : `<p class="qa-answer" data-service-schedule="1">${escapeHtml(pickLang('Horario pendiente de confirmación', 'Horari pendent de confirmació', 'Schedule unknown (check on arrival)'))}</p>`;
+
+        const apptHtml = s.requires_appointment
+          ? (s.appointment_notes
+              ? `<p style="margin:0 0 6px; font-weight:700;">${escapeHtml(pickLang('Requiere cita previa.', 'Cal cita prèvia.', 'Appointment required.'))} ${origInfoTagHtml()} <span${state.lang === 'en' ? ' lang="es"' : ''}>${escapeHtml(s.appointment_notes)}</span></p>`
+              : `<p style="margin:0 0 6px; font-weight:700;">${escapeHtml(pickLang('Requiere cita previa antes de acudir.', 'Requereix cita prèvia abans d’anar-hi.', 'Appointment required before going.'))}</p>`)
+          : (s.appointment_notes
+              ? `<p style="margin:0 0 6px; font-weight:700;">${escapeHtml(t('no_appointment'))} ${origInfoTagHtml()} <span${state.lang === 'en' ? ' lang="es"' : ''}>${escapeHtml(s.appointment_notes)}</span></p>`
+              : `<p style="margin:0 0 6px; font-weight:700;">${escapeHtml(t('no_appointment'))}</p>`);
+
+        const structAccess = buildStructuredAccessText(s, r);
+        const extraOrigParts = [s.women_schedule, s.raw_notes, s.summer_exceptions ? (state.lang === 'en' ? `Summer: ${s.summer_exceptions}` : `Verano: ${s.summer_exceptions}`) : ''].filter(Boolean);
+        const origExtraHtml = extraOrigParts.length
+          ? `<div style="margin:2px 0 6px;">${origInfoTagHtml()} <span${state.lang === 'en' ? ' lang="es"' : ''}>${escapeHtml(extraOrigParts.join(' · '))}</span></div>`
+          : '';
+        const needHtml = state.lang === 'en'
+          ? `<p style="margin:0 0 4px;">${escapeHtml(structAccess || t('no_conditions'))}</p>${origExtraHtml}`
+          : `<p style="margin:0 0 6px;">${s.conditions ? escapeHtml(s.conditions) : `<span class="meta-row">${escapeHtml(t('no_conditions'))}</span>`}</p>`;
+
+        const catKey = s.category || s.service_type;
+        const iconKey = resolveServiceIconKey(s);
+        const lblText = svcFullLabel(catKey, s.subcategory);
+        return `
+          <div class="qa-block ${isOther ? 'qa-other' : 'qa-match'}" data-service-category="${escapeHtml(s.category || s.service_type)}" data-service-icon="${escapeHtml(iconKey)}" data-service-id="${escapeHtml(s.id || s.service_key || '')}">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:6px;">
+              <span class="badge badge-with-icon ${isOther ? '' : 'badge-ok'}">${serviceIconSpan(iconKey)}<span>${escapeHtml(lblText)}</span></span>
+              ${appointmentBadgeHtml(s)}
+              ${svcClosed ? `<span class="badge badge-closed">${escapeHtml(t('q_closure'))}</span>` : ''}
+              ${s.active_exception ? `<span class="badge badge-exc">${escapeHtml(pickLang('Solo el ', 'Només el ', 'Only on '))}${escapeHtml(s.active_exception.date_es)}</span>` : ''}
+            </div>
+            ${svcClosed ? `<div class="closure-box">${escapeHtml(pickLang('Aviso de cierre temporal:', 'Avís de tancament temporal:', 'Temporary closure notice:'))} ${closureTxt ? `${origInfoTagHtml()} <span${state.lang === 'en' ? ' lang="es"' : ''}>${escapeHtml(closureTxt)}</span>` : escapeHtml(pickLang('Cierre temporal comunicado.', 'Tancament temporal comunicat.', 'Temporary closure reported.'))}</div>` : ''}
+            <p class="qa-label">${escapeHtml(t('q_when'))}</p>
+            ${schedHtml}
+            ${savedDateLbl ? `<div class="saved-schedule-tag" data-saved-schedule-date="1">${escapeHtml(savedDateLbl)}</div>` : ''}
+            ${renderExcNote(s)}
+            <p class="qa-label">${escapeHtml(t('q_appointment'))}</p>
+            ${apptHtml}
+            <p class="qa-label">${escapeHtml(t('q_need'))}</p>
+            ${needHtml}
+            <div class="tag-row">
+              <span class="badge ${s.women_adapted === 'yes' ? 'badge-ok' : (s.women_adapted === 'unknown' ? 'badge-unknown' : '')}">${escapeHtml(womenShort(s.women_adapted))}</span>
+              <span class="badge ${['yes', 'entrance'].includes(s.pets_allowed) ? 'badge-ok' : (s.pets_allowed === 'unknown' ? 'badge-unknown' : '')}">${escapeHtml(petsShort(s.pets_allowed))}</span>
+            </div>
+          </div>
+        `;
+      };
+
+      const phoneAction = r.public_phone_tel
+        ? `<a class="btn btn-sm btn-ok" href="tel:${escapeHtml(r.public_phone_tel)}">${escapeHtml(t('call_now'))}: ${escapeHtml(r.public_contact)}</a>`
+        : `<span class="badge badge-unknown">${escapeHtml(t('no_phone'))}</span>`;
+
+      const noCoords = !hasValidCoords(r);
+      const othersCollapsible = others.length
+        ? `<details class="other-svcs-details">
+            <summary>${escapeHtml(t('other_svc_here'))} (${others.length}): ${others.map((o) => escapeHtml(svcShortLabel(resolveServiceIconKey(o)))).join(', ')}</summary>
+            <div style="margin-top:8px;">${others.map((s) => renderSvcBlock(s, true)).join('')}</div>
+          </details>`
+        : '';
+
+      sheet.innerHTML = `
+        <div class="detail-topbar">
+          <button type="button" class="btn btn-sm" id="btn-detail-back">${escapeHtml(t('back_to_results'))}</button>
+          <div style="display:flex; flex-wrap:wrap; gap:5px; align-items:center;">
+            ${isFict ? `<span class="badge badge-fictitious">${escapeHtml(t('legend_fictitious'))}</span>` : ''}
+            ${noCoords ? `<span class="badge badge-pending-loc">${escapeHtml(t('pending_location'))}</span>` : ''}
+            ${r.distance_m != null ? `<span class="dist-badge">${escapeHtml(formatApproxDistance(r.distance_m))}</span>` : ''}
+            ${r.editorial_ref ? `<span class="badge badge-edref">${escapeHtml(pickLang('Guía 2026', 'Guia 2026', '2026 Guide'))} [${escapeHtml(r.editorial_ref)}]</span>` : ''}
+          </div>
+        </div>
+
+        ${isFict ? `<div class="banner banner-warn" style="margin-bottom:8px;"><strong>${escapeHtml(t('legend_fictitious'))}.</strong> ${escapeHtml(pickLang('Ficha ficticia de demostración técnica; excluida del recuento de centros reales de Barcelona.', 'Fitxa fictícia de demostració tècnica; exclosa del recompte de centres reals de Barcelona.', 'Technical demo venue; excluded from real Barcelona centre counts and ordinary PDFs.'))}</div>` : ''}
+        ${noCoords ? `<div class="banner banner-warn" style="margin-bottom:8px;"><strong>${escapeHtml(t('pending_location'))}:</strong> ${escapeHtml(pickLang('esta sede todavía no tiene coordenadas verificadas para el plano; puedes usar la dirección indicada abajo.', 'aquesta seu encara no té coordenades verificades per al plànol; pots fer servir l’adreça indicada a sota.', 'this venue does not have verified map coordinates yet; please use the street address below.'))}</div>` : ''}
+        ${(r.temporarily_closed || r.closure_notice) ? `<div class="closure-box">${escapeHtml(pickLang('Cierre temporal del centro:', 'Tancament temporal del centre:', 'Temporary centre closure:'))} ${r.closure_notice ? `${origInfoTagHtml()} <span${state.lang === 'en' ? ' lang="es"' : ''}>${escapeHtml(r.closure_notice)}</span>` : escapeHtml(pickLang('Cierre temporal comunicado para este centro.', 'Tancament temporal comunicat per a aquest centre.', 'Temporary closure reported for this venue.'))}</div>` : ''}
+
+        <div style="display:flex; align-items:flex-start; gap:10px; margin-bottom:6px;">
+          <span class="marker-pill ${isFict ? 'fictitious' : (isSocial ? 'social' : '')}">${escapeHtml(markerCode)}</span>
+          <div>
+            <h2 id="detail-title" style="margin:0; font-size:1.12rem;">${escapeHtml(r.name)} ${r.editorial_ref ? `<span class="badge badge-edref" style="vertical-align:middle;">Ref. [${escapeHtml(r.editorial_ref)}]</span>` : ''}</h2>
+            <p class="meta-row" style="margin:2px 0 0; color:#141414;">
+              <strong>${escapeHtml(r.address || pickLang('Dirección no indicada', 'Adreça no indicada', 'Address unknown'))}</strong> · ${escapeHtml(r.district)}${r.transit ? ' · ' + escapeHtml(r.transit) : ''}
+            </p>
+          </div>
+        </div>
+
+        ${renderAlertsHtml(r)}
+
+        <!-- Chosen service(s) FIRST: schedule, appointment, closures, and conditions -->
+        ${matched.map((s) => renderSvcBlock(s, false)).join('')}
+
+        <!-- Immediate 1-tap actions right below chosen service (no scrolling past 2000px!) -->
+        <div class="card-actions-row no-print" style="margin:8px 0;">
+          <a class="btn btn-sm btn-primary" href="${escapeHtml(walkUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('open_gmaps'))}</a>
+          ${!noCoords ? `<button type="button" class="btn btn-sm" id="btn-detail-map">${escapeHtml(t('see_on_map'))}</button>` : `<span class="badge badge-pending-loc">${escapeHtml(t('pending_location'))}</span>`}
+          ${phoneAction}
+        </div>
+
+        <div class="quick-actions-grid no-print" style="margin-top:6px;">
+          <div class="quick-info-pill">
+            <strong>${escapeHtml(t('animals_title'))}</strong>
+            <span>${escapeHtml(summarizePets(allSvcs))}</span>
+          </div>
+          <div class="quick-info-pill">
+            <strong>${escapeHtml(t('women_title'))}</strong>
+            <span>${escapeHtml(summarizeWomen(allSvcs))}</span>
+          </div>
+        </div>
+
+        ${othersCollapsible}
+
+        ${r.public_observations ? `<p class="meta-row" style="margin:6px 0;"><strong>${escapeHtml(t('observations'))}:</strong> ${origInfoTagHtml()} <span${state.lang === 'en' ? ' lang="es"' : ''}>${escapeHtml(r.public_observations)}</span></p>` : ''}
+        <p class="meta-row" style="margin:4px 0;">${escapeHtml(t('verified'))}: ${escapeHtml(r.last_verified_at || pickLang('No consta', 'No consta', 'Unknown'))} · ${escapeHtml(t('source'))}: ${escapeHtml(pickLang(r.source_label || 'Arrels Fundació', 'Publicació aprovada Arrels (API)', 'Approved Arrels publication (API)'))}</p>
+
+        <div class="card-actions-row no-print">
+          <a class="btn btn-sm" href="${escapeHtml(pdfHref)}" download>${escapeHtml(t('btn_pdf_primary'))}</a>
+          <a class="btn btn-sm btn-ghost" href="${escapeHtml(shareHref)}">${escapeHtml(t('direct_link'))}</a>
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-detail-back-bottom">${escapeHtml(t('back_to_results'))}</button>
+        </div>
+      `;
+
+      document.getElementById('btn-detail-back').addEventListener('click', closeDetailSheet);
+      document.getElementById('btn-detail-back-bottom').addEventListener('click', closeDetailSheet);
+      const mapBtn = document.getElementById('btn-detail-map');
+      if (mapBtn) mapBtn.addEventListener('click', () => focusResourceOnMap(r.id));
+    }
+
+    function renderResourceCardHtml(r, markerCode, isSocial) {
+      const cov = r.coverage || {};
+      const isFict = isFictitiousResource(r);
+      const isPartial = !isSocial && !isFict && cov.requested_count >= 2 && !cov.covers_all;
+      const allSvcs = (r.all_services && r.all_services.length) ? r.all_services : (r.services || []).map((s) => ({ ...s, matches_filter: true }));
+      const matched = allSvcs.filter((s) => s.matches_filter !== false);
+      const others = allSvcs.filter((s) => s.matches_filter === false);
+      const savedDateLbl = getSavedScheduleDateLabel();
+      const walkUrl = buildWalkingMapsUrl(r);
+
+      const noCoords = !hasValidCoords(r);
+      const isNewLive = state.recentAddedIds.has(String(r.id));
+      const svcsHtml = matched.map((s) => {
+        const svcClosed = Boolean(s.temporarily_closed || s.closure_notice || r.temporarily_closed || r.closure_notice);
+        const catKey = s.category || s.service_type;
+        const iconKey = resolveServiceIconKey(s);
+        const hasSched = Boolean(String(s.days_schedule || '').trim());
+        const schedText = hasSched ? s.days_schedule : pickLang('Horario pendiente de confirmación', 'Horari pendent de confirmació', 'Schedule unknown (check on arrival)');
+        return `
+          <div class="svc-focus-box" data-service-category="${escapeHtml(s.category || s.service_type)}" data-service-icon="${escapeHtml(iconKey)}">
+            <div style="display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-bottom:4px;">
+              <span class="badge badge-ok badge-with-icon">${serviceIconSpan(iconKey)}<span>${escapeHtml(svcFullLabel(catKey, s.subcategory))}</span></span>
+              ${appointmentBadgeHtml(s)}
+              ${svcClosed ? `<span class="badge badge-closed">${escapeHtml(t('q_closure'))}</span>` : ''}
+              ${s.active_exception ? `<span class="badge badge-exc">${escapeHtml(pickLang('Solo el ', 'Només el ', 'Only on '))}${escapeHtml(s.active_exception.date_es)}</span>` : ''}
+            </div>
+            ${svcClosed ? `<div class="closure-box">${origInfoTagHtml()} <span${state.lang === 'en' ? ' lang="es"' : ''}>${escapeHtml(s.closure_notice || r.closure_notice || pickLang('Cierre temporal comunicado.', 'Tancament temporal comunicat.', 'Temporary closure reported.'))}</span></div>` : ''}
+            ${hasSched ? origInfoTagHtml() : ''}
+            <p class="service-schedule" style="margin:2px 0;"${hasSched && state.lang === 'en' ? ' lang="es"' : ''}>${escapeHtml(schedText)}</p>
+            ${savedDateLbl ? `<div class="saved-schedule-tag" data-saved-schedule-date="1">${escapeHtml(savedDateLbl)}</div>` : ''}
+            ${s.active_exception ? `<div class="exc-return-note">${escapeHtml(pickLang(
+              `El ${s.active_exception.returns_on_es} vuelve el horario habitual: ${s.active_exception.regular_schedule}`,
+              `El ${s.active_exception.returns_on_es} torna l'horari habitual: ${s.active_exception.regular_schedule}`,
+              `Regular hours return on ${s.active_exception.returns_on_es}: ${s.active_exception.regular_schedule}`
+            ))}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const otherSummary = others.length
+        ? `<div class="other-svcs-compact"><strong>${escapeHtml(t('other_svc_here'))}:</strong> ${others.map((o) => {
+            const ok = resolveServiceIconKey(o);
+            return `<span class="other-svc-pill">${serviceIconSpan(ok)}<span>${escapeHtml(svcShortLabel(ok))}</span></span>`;
+          }).join('')}</div>`
+        : '';
+
+      const telBtn = r.public_phone_tel
+        ? `<a class="btn btn-sm btn-ok" href="tel:${escapeHtml(r.public_phone_tel)}">${escapeHtml(t('call_now'))}</a>`
+        : '';
+
+      return `
+        <article id="res-card-${escapeHtml(r.id)}" data-resource-id="${escapeHtml(r.id)}" data-editorial-ref="${escapeHtml(r.editorial_ref || '')}" class="resource-card ${isSocial ? 'social-card' : ''} ${isFict ? 'fictitious-card' : ''} ${isPartial ? 'partial-card' : ''} ${String(state.selectedId) === String(r.id) ? 'highlighted' : ''}">
+          <div class="resource-head">
+            <div style="display:flex; gap:9px; align-items:flex-start;">
+              <span class="marker-pill ${isFict ? 'fictitious' : (isSocial ? 'social' : (isPartial ? 'partial' : ''))}">${escapeHtml(markerCode)}</span>
+              <div>
+                <h3 style="margin:0; font-size:1rem;">
+                  ${escapeHtml(r.name)}
+                  ${isNewLive ? `<span class="badge badge-new-live">${escapeHtml(pickLang('Nuevo', 'Nou', 'New'))}</span>` : ''}
+                  ${r.editorial_ref ? `<span class="badge badge-edref">[${escapeHtml(r.editorial_ref)}]</span>` : ''}
+                  ${noCoords ? `<span class="badge badge-pending-loc">${escapeHtml(t('pending_location'))}</span>` : ''}
+                  ${r.distance_m != null ? `<span class="dist-badge">${escapeHtml(formatApproxDistance(r.distance_m))}</span>` : ''}
+                </h3>
+                <p class="meta-row" style="margin:2px 0 0; color:#141414;">
+                  <strong>${escapeHtml(r.address || pickLang('Dirección no indicada', 'Adreça no indicada', 'Address unknown'))}</strong> · ${escapeHtml(r.district)}${r.transit ? ' (' + escapeHtml(r.transit) + ')' : ''}
+                </p>
+              </div>
+            </div>
+          </div>
+          ${renderAlertsHtml(r)}
+          ${svcsHtml}
+          ${otherSummary}
+          <div class="card-actions-row no-print">
+            <button type="button" class="btn btn-sm btn-primary" data-open-detail="${escapeHtml(r.id)}">${escapeHtml(t('open_detail'))}</button>
+            ${!noCoords ? `<button type="button" class="btn btn-sm" data-focus-map="${escapeHtml(r.id)}">${escapeHtml(t('see_on_map'))}</button>` : ''}
+            <a class="btn btn-sm btn-ghost" href="${escapeHtml(walkUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('open_gmaps'))}</a>
+            ${telBtn}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAll(isBackgroundRefresh = false) {
+      const demoBanner = document.getElementById('demo-mode-banner');
+      if (demoBanner) demoBanner.classList.toggle('hidden', !state.demoMode);
+      renderLiveChangeBanner();
+      const dateBanner = document.getElementById('date-view-banner');
+      if (dateBanner) {
+        if (state.dateOverride) {
+          dateBanner.textContent = pickLang(
+            `Mostrando horarios para el ${formatDateEs(state.dateOverride)} (fecha de Barcelona).`,
+            `Mostrant horaris per al ${formatDateEs(state.dateOverride)} (data de Barcelona).`,
+            `Showing schedules for ${formatDateEs(state.dateOverride)} (Barcelona date).`
+          );
+          dateBanner.classList.remove('hidden');
+        } else {
+          dateBanner.classList.add('hidden');
+        }
+      }
+      const resources = (state.data && state.data.resources) || [];
+      const social = (state.data && state.data.social_services) || [];
+      const counts = (state.data && state.data.counts) || {};
+      const realVisible = counts.filtered != null ? counts.filtered : resources.filter((r) => !isFictitiousResource(r)).length;
+      const fictVisible = counts.fictitious_visible || 0;
+      const demoNote = (state.demoMode && fictVisible > 0)
+        ? pickLang(
+            ` · +${fictVisible} ficha(s) ficticia(s) (demo)`,
+            ` · +${fictVisible} fitxa fictícia (demo)`,
+            ` · +${fictVisible} demo venue(s)`
+          )
+        : '';
+      const hasFilters = state.services.size > 0 || state.districts.size > 0 || state.women || state.pets || Boolean(state.q.trim());
+      const nearNote = state.nearRef
+        ? pickLang(
+            ` · ordenados cerca de ${state.nearRef.label}`,
+            ` · ordenats a prop de ${state.nearRef.label}`,
+            ` · sorted near ${state.nearRef.label}`
+          )
+        : '';
+
+      let summary;
+      if (!hasFilters && counts.total_real_centers != null) {
+        summary = pickLang(
+          `${counts.total_real_centers} centros reales (${realVisible} + ${social.length} Serv. Sociales) · ${counts.total_real_services} servicios${demoNote}${nearNote}`,
+          `${counts.total_real_centers} centres reals (${realVisible} + ${social.length} Serv. Socials) · ${counts.total_real_services} serveis${demoNote}${nearNote}`,
+          `${counts.total_real_centers} real venues (${realVisible} + ${social.length} Social Services) · ${counts.total_real_services} services${demoNote}${nearNote}`
+        );
+      } else if (state.services.size >= 2 && realVisible > 0) {
+        summary = pickLang(
+          `${counts.full_matches} reales con todo · ${counts.partial_matches} solo parte${demoNote}${nearNote} · ${social.length} Serv. Sociales`,
+          `${counts.full_matches} reals amb tot · ${counts.partial_matches} només part${demoNote}${nearNote} · ${social.length} Serv. Socials`,
+          `${counts.full_matches} venues with all · ${counts.partial_matches} partial${demoNote}${nearNote} · ${social.length} Social Services`
+        );
+      } else {
+        summary = pickLang(
+          `${realVisible} centro(s) reales encontrados${demoNote}${nearNote} · ${social.length} Serv. Sociales siempre disponibles`,
+          `${realVisible} centre(s) reals trobats${demoNote}${nearNote} · ${social.length} Serv. Socials sempre disponibles`,
+          `${realVisible} real venue(s) found${demoNote}${nearNote} · ${social.length} Social Services always available`
+        );
+      }
+      document.getElementById('desktop-results-summary').textContent = summary;
+      document.getElementById('mobile-summary-bar').textContent = summary;
+
+      document.getElementById('zero-results-box').classList.toggle('hidden', resources.length > 0);
+      document.getElementById('resource-list').innerHTML = resources
+        .map((r, i) => renderResourceCardHtml(r, pinLabelForResource(r, i), false))
+        .join('');
+      document.getElementById('social-list').innerHTML = social
+        .map((r, i) => renderResourceCardHtml(r, 'S' + (i + 1), true))
+        .join('');
+
+      document.querySelectorAll('[data-open-detail]').forEach((btn) => {
+        btn.addEventListener('click', () => openDetailSheet(btn.dataset.openDetail, btn));
+      });
+      document.querySelectorAll('[data-focus-map]').forEach((btn) => {
+        btn.addEventListener('click', () => focusResourceOnMap(btn.dataset.focusMap));
+      });
+
+      if (state.detailOpen && state.selectedId) {
+        const cur = getMarkerCodeForResource(state.selectedId);
+        if (cur) renderDetailSheet(cur.item, cur.code, cur.isSocial);
+        else if (!isBackgroundRefresh) closeDetailSheet();
+      }
+      renderHybridMap();
+    }
+
+    function setMobileMode(mode) {
+      state.mobileMode = mode;
+      const layout = document.getElementById('guide-layout');
+      layout.classList.remove('mobile-mode-both', 'mobile-mode-map', 'mobile-mode-list');
+      layout.classList.add('mobile-mode-' + mode);
+      document.getElementById('btn-mode-both').setAttribute('aria-pressed', mode === 'both');
+      document.getElementById('btn-mode-map').setAttribute('aria-pressed', mode === 'map');
+      document.getElementById('btn-mode-list').setAttribute('aria-pressed', mode === 'list');
+      setTimeout(renderHybridMap, 20);
+    }
+
+    function showOfflineToast(text, isWarn = false, opts = {}) {
+      const toast = document.getElementById('offline-toast');
+      const txtEl = document.getElementById('offline-toast-text');
+      const pdfLink = document.getElementById('btn-toast-pdf');
+      const openCachedBtn = document.getElementById('btn-toast-open-cached');
+      const retryBtn = document.getElementById('btn-toast-retry-pdf');
+      if (!toast || !txtEl) return;
+      txtEl.textContent = text;
+      toast.classList.toggle('is-warn', Boolean(isWarn));
+      if (pdfLink) {
+        pdfLink.classList.toggle('hidden', opts.hideDownloadLink === true);
+      }
+      if (openCachedBtn) {
+        if (opts.onOpenCached && opts.openCachedLabel) {
+          openCachedBtn.textContent = opts.openCachedLabel;
+          openCachedBtn.onclick = opts.onOpenCached;
+          openCachedBtn.classList.remove('hidden');
+        } else {
+          openCachedBtn.classList.add('hidden');
+          openCachedBtn.onclick = null;
+        }
+      }
+      if (retryBtn) {
+        if (opts.onRetry && opts.retryLabel) {
+          retryBtn.textContent = opts.retryLabel;
+          retryBtn.onclick = opts.onRetry;
+          retryBtn.classList.remove('hidden');
+        } else {
+          retryBtn.classList.add('hidden');
+          retryBtn.onclick = null;
+        }
+      }
+      toast.classList.remove('hidden');
+    }
+
+    function updateOfflineMetaLabel() {
+      const snap = readSavedOfflineSnap();
+      const desktopEl = document.getElementById('offline-saved-meta-desktop');
+      const footerEl = document.getElementById('offline-guidance-footer');
+      const hint = window.isSecureContext
+        ? pickLang(
+            'Sin internet: esta pestaña y la recarga guardan la guía; la Hoja PDF descargada se abre siempre sin red.',
+            'Sense internet: aquesta pestanya i la recàrrega guarden la guia; el PDF descarregat s’obre sempre sense xarxa.',
+            'Offline: this tab and reload keep the guide; the downloaded PDF (in Spanish) always opens without internet.'
+          )
+        : pickLang(
+            'Sin internet en Wi-Fi HTTP: esta pestaña abierta conserva la guía; para volver a abrirla si cierras el navegador, descarga la Hoja PDF.',
+            'Sense internet en Wi-Fi HTTP: aquesta pestanya oberta conserva la guia; per tornar-la a obrir si tanques el navegador, baixa el PDF.',
+            'Offline on HTTP Wi-Fi: keeping this tab open preserves the guide; if you close the browser, download the PDF (in Spanish) to reopen offline.'
+          );
+      if (!snap) {
+        if (desktopEl) desktopEl.textContent = hint;
+        if (footerEl) footerEl.textContent = hint;
+        return;
+      }
+      const list = Array.isArray(snap.allForDisplay) ? snap.allForDisplay : (snap.resources || []);
+      const realCnt = list.filter((r) => !isFictitiousResource(r)).length;
+      const pubPart = snap.last_published_at ? ` · pub. ${formatIsoLocal(snap.last_published_at)}` : '';
+      const msg = pickLang(
+        `Copia guardada: ${realCnt} centros reales (${snap.saved_at_local || '—'}${pubPart}).`,
+        `Còpia guardada: ${realCnt} centres reals (${snap.saved_at_local || '—'}${pubPart}).`,
+        `Saved copy: ${realCnt} real venues (${snap.saved_at_local || '—'}${pubPart}).`
+      );
+      if (desktopEl) desktopEl.textContent = `${msg} ${hint}`;
+      if (footerEl) footerEl.textContent = `${msg} ${hint}`;
+    }
+
+    async function saveOfflineCopy() {
+      try {
+        const resp = await fetch(PUBLIC_API_BASE + '/api/public/offline-snapshot', { cache: 'no-store' });
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const snap = await resp.json();
+        snap.api_base = String(snap.api_base || (snap._sourceStatus && snap._sourceStatus.api_base) || state.apiBaseDisplay || '').trim().replace(/\/+$/, '');
+        snap.saved_at_local = new Date().toLocaleString('es-ES', { timeZone: 'Europe/Madrid' });
+        localStorage.setItem(OFFLINE_KEY, JSON.stringify(snap));
+
+        if (navigator.serviceWorker && navigator.serviceWorker.controller && state.lastTileUrls.length) {
+          navigator.serviceWorker.controller.postMessage({ type: 'PRECACHE_TILES', urls: state.lastTileUrls });
+        }
+
+        updateOfflineMetaLabel();
+        const pubNote = snap.last_published_at ? ` · pub. ${formatIsoLocal(snap.last_published_at)}` : '';
+        const toastMsg = window.isSecureContext
+          ? pickLang(
+              `Guardado (${snap.saved_at_local}${pubNote}). Esta pestaña y la recarga funcionan sin internet. También puedes descargar la Hoja PDF.`,
+              `Guardat (${snap.saved_at_local}${pubNote}). Aquesta pestanya i la recàrrega funcionen sense internet. També pots baixar el PDF.`,
+              `Saved (${snap.saved_at_local}${pubNote}). This tab and reload work offline. You can also download the guide (PDF in Spanish).`
+            )
+          : pickLang(
+              `Guardado en esta pestaña (${snap.saved_at_local}${pubNote}). Mientras no la cierres podrás consultar la guía sin internet. Para volver a abrirla si cierras el navegador, descarga la Hoja PDF (abre siempre sin red).`,
+              `Guardat en aquesta pestanya (${snap.saved_at_local}${pubNote}). Mentre no la tanquis podràs consultar la guia sense internet. Si tanques el navegador, baixa la Fulla PDF (obre sempre sense xarxa).`,
+              `Saved in this tab (${snap.saved_at_local}${pubNote}). Keep this tab open to use the guide offline. If you close the browser, download the guide (PDF in Spanish) so it always opens offline.`
+            );
+        showOfflineToast(toastMsg, false);
+      } catch (_e) {
+        showOfflineToast(
+          pickLang(
+            'Necesitas conexión un momento para actualizar la copia guardada. Si ya bajaste el PDF, puedes abrirlo sin red.',
+            'Necessites connexió un moment per actualitzar la còpia desada. Si ja has baixat el PDF, el pots obrir sense xarxa.',
+            'You need a brief connection to refresh the saved copy. Your current saved copy or downloaded PDF (in Spanish) still works offline.'
+          ),
+          true
+        );
+      }
+    }
+
+    function clearAllFilters() {
+      state.services.clear();
+      state.districts.clear();
+      state.women = false;
+      state.pets = false;
+      state.q = '';
+      state.nearRef = null;
+      state.mapCenter = { lat: 41.394, lon: 2.172 };
+      state.mapZoom = 12;
+      document.getElementById('chk-women').checked = false;
+      document.getElementById('chk-pets').checked = false;
+      document.getElementById('lbl-women').classList.remove('active');
+      document.getElementById('lbl-pets').classList.remove('active');
+      document.getElementById('search-input').value = '';
+      document.querySelectorAll('#district-chips input').forEach((i) => { i.checked = false; i.parentElement.classList.remove('active'); });
+      setNearStatusMsg('');
+      renderNearPresets();
+      updateNearTriggerLabel();
+      renderServiceChips();
+      applyFiltersAndRender(false);
+    }
+
+    // Event bindings
+    document.getElementById('lang-es').addEventListener('click', () => setLanguage('es'));
+    document.getElementById('lang-ca').addEventListener('click', () => setLanguage('ca'));
+    document.getElementById('lang-en').addEventListener('click', () => setLanguage('en'));
+    document.getElementById('btn-sync-details').addEventListener('click', () => {
+      state.syncDetailsOpen = !state.syncDetailsOpen;
+      updateSyncStatusUi();
+    });
+    document.getElementById('btn-sync-now').addEventListener('click', () => refreshLiveData('manual', false));
+    document.getElementById('btn-retry-no-copy').addEventListener('click', () => refreshLiveData('manual_retry', false));
+    document.getElementById('btn-toast-close').addEventListener('click', () => document.getElementById('offline-toast').classList.add('hidden'));
+
+    const nDrawer = document.getElementById('near-drawer');
+    const zDrawer = document.getElementById('zones-drawer');
+    const eDrawer = document.getElementById('extra-drawer');
+
+    function closeOtherDrawers(except) {
+      if (except !== 'near') { nDrawer.classList.add('hidden'); document.getElementById('btn-toggle-near').setAttribute('aria-expanded', 'false'); }
+      if (except !== 'zones') { zDrawer.classList.add('hidden'); document.getElementById('btn-toggle-zones').setAttribute('aria-expanded', 'false'); }
+      if (except !== 'extra') { eDrawer.classList.add('hidden'); document.getElementById('btn-toggle-extra').setAttribute('aria-expanded', 'false'); }
+    }
+
+    document.getElementById('btn-toggle-near').addEventListener('click', (ev) => {
+      const open = nDrawer.classList.toggle('hidden') === false;
+      ev.currentTarget.setAttribute('aria-expanded', open);
+      if (open) {
+        closeOtherDrawers('near');
+        if (!window.isSecureContext) {
+          setNearStatusMsg(
+            pickLang(
+              'En Wi-Fi HTTP el navegador no activa el GPS: elige tu punto cercano abajo en 1 toque.',
+              'En Wi-Fi HTTP el navegador no activa el GPS: tria el teu punt proper a sota en 1 toc.',
+              'On HTTP Wi-Fi browsers block GPS: pick your nearby landmark below in 1 tap.'
+            ),
+            'info'
+          );
+        }
+      }
+    });
+    document.getElementById('btn-use-gps').addEventListener('click', requestVoluntaryLocation);
+    document.getElementById('btn-clear-near').addEventListener('click', () => {
+      state.nearRef = null;
+      setNearStatusMsg('');
+      renderNearPresets();
+      updateNearTriggerLabel();
+      applyFiltersAndRender(true);
+    });
+
+    document.getElementById('btn-toggle-zones').addEventListener('click', (ev) => {
+      const open = zDrawer.classList.toggle('hidden') === false;
+      ev.currentTarget.setAttribute('aria-expanded', open);
+      if (open) closeOtherDrawers('zones');
+    });
+    document.getElementById('btn-close-zones').addEventListener('click', () => {
+      zDrawer.classList.add('hidden');
+      document.getElementById('btn-toggle-zones').setAttribute('aria-expanded', 'false');
+    });
+    document.getElementById('btn-toggle-extra').addEventListener('click', (ev) => {
+      const open = eDrawer.classList.toggle('hidden') === false;
+      ev.currentTarget.setAttribute('aria-expanded', open);
+      if (open) closeOtherDrawers('extra');
+    });
+
+    document.getElementById('btn-mode-both').addEventListener('click', () => setMobileMode('both'));
+    document.getElementById('btn-mode-map').addEventListener('click', () => setMobileMode('map'));
+    document.getElementById('btn-mode-list').addEventListener('click', () => setMobileMode('list'));
+
+    document.getElementById('chk-women').addEventListener('change', (e) => {
+      state.women = e.target.checked;
+      document.getElementById('lbl-women').classList.toggle('active', state.women);
+      applyFiltersAndRender(true);
+    });
+    document.getElementById('chk-pets').addEventListener('change', (e) => {
+      state.pets = e.target.checked;
+      document.getElementById('lbl-pets').classList.toggle('active', state.pets);
+      applyFiltersAndRender(true);
+    });
+
+    let searchTimer = null;
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      state.q = e.target.value;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => applyFiltersAndRender(true), 180);
+    });
+
+    document.getElementById('btn-clear-filters').addEventListener('click', clearAllFilters);
+    document.getElementById('btn-quick-clear').addEventListener('click', clearAllFilters);
+    document.getElementById('btn-zero-clear').addEventListener('click', clearAllFilters);
+
+    document.getElementById('zoom-in').addEventListener('click', () => { state.mapZoom = Math.min(16, state.mapZoom + 1); renderHybridMap(); });
+    document.getElementById('zoom-out').addEventListener('click', () => { state.mapZoom = Math.max(11, state.mapZoom - 1); renderHybridMap(); });
+    document.getElementById('zoom-fit').addEventListener('click', () => { computeAutoMapFrame(); renderHybridMap(); });
+    document.getElementById('zoom-reset').addEventListener('click', () => { state.mapCenter = { lat: 41.394, lon: 2.172 }; state.mapZoom = 12; renderHybridMap(); });
+
+    document.getElementById('btn-save-offline-desktop').addEventListener('click', saveOfflineCopy);
+    document.getElementById('btn-save-offline-mobile').addEventListener('click', saveOfflineCopy);
+
+    // --- PER-SELECTION OFFLINE PDF CACHE (IndexedDB: works on both HTTP Wi-Fi and HTTPS) ---
+    const PDF_IDB_NAME = 'arrels_pdf_cache_v1';
+    const PDF_IDB_STORE = 'pdfs';
+
+    function openPdfCacheDb() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) {
+          reject(new Error('IndexedDB unavailable'));
+          return;
+        }
+        const req = indexedDB.open(PDF_IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(PDF_IDB_STORE)) {
+            db.createObjectStore(PDF_IDB_STORE, { keyPath: 'key' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error || new Error('IndexedDB open failed'));
+      });
+    }
+
+    async function saveCachedPdfEntry(entry) {
+      try {
+        const db = await openPdfCacheDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(PDF_IDB_STORE, 'readwrite');
+          tx.objectStore(PDF_IDB_STORE).put(entry);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (_e) {}
+    }
+
+    async function getCachedPdfEntry(key) {
+      try {
+        const db = await openPdfCacheDb();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(PDF_IDB_STORE, 'readonly');
+          const req = tx.objectStore(PDF_IDB_STORE).get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (_e) {
+        return null;
+      }
+    }
+
+    function canonicalPdfSelectionKey(rawHref) {
+      const u = new URL(rawHref, window.location.origin);
+      const apiScope = String(state.apiBaseDisplay || state.sourceMode || 'local').trim().replace(/\/+$/, '');
+      const mode = (u.searchParams.get('mode') || 'filtered').trim().toLowerCase();
+      const dt = (u.searchParams.get('date') || '').trim();
+      if (mode === 'full') {
+        return dt ? `api=${apiScope}|mode=full|date=${dt}` : `api=${apiScope}|mode=full`;
+      }
+      const normList = (name) =>
+        (u.searchParams.get(name) || '')
+          .split(',')
+          .map((x) => x.trim().toLowerCase())
+          .filter(Boolean)
+          .sort()
+          .join(',');
+      const parts = [`api=${apiScope}`, 'mode=filtered'];
+      const svcs = normList('services');
+      const dists = normList('districts');
+      const women = u.searchParams.get('women') === '1' ? '1' : '';
+      const pets = u.searchParams.get('pets') === '1' ? '1' : '';
+      const q = foldText((u.searchParams.get('q') || '').trim());
+      if (svcs) parts.push(`services=${svcs}`);
+      if (dists) parts.push(`districts=${dists}`);
+      if (women) parts.push('women=1');
+      if (pets) parts.push('pets=1');
+      if (q) parts.push(`q=${q}`);
+      if (dt) parts.push(`date=${dt}`);
+      return parts.join('|');
+    }
+
+    function humanPdfSelectionLabel(rawHref) {
+      const u = new URL(rawHref, window.location.origin);
+      const mode = (u.searchParams.get('mode') || 'filtered').trim().toLowerCase();
+      if (mode === 'full') {
+        return pickLang('Guía completa', 'Guia completa', 'Full guide');
+      }
+      const parts = [];
+      const svcs = (u.searchParams.get('services') || '').split(',').map((s) => s.trim()).filter(Boolean);
+      const dists = (u.searchParams.get('districts') || '').split(',').map((d) => d.trim()).filter(Boolean);
+      if (svcs.length) parts.push(svcs.map((k) => svcShortLabel(k)).join(' + '));
+      if (dists.length) parts.push(dists.join(', '));
+      if (u.searchParams.get('women') === '1') parts.push(t('opt_women'));
+      if (u.searchParams.get('pets') === '1') parts.push(t('opt_pets'));
+      const q = (u.searchParams.get('q') || '').trim();
+      if (q) parts.push(`"${q}"`);
+      return parts.length ? parts.join(' · ') : pickLang('Guía completa', 'Guia completa', 'Full guide');
+    }
+
+    function triggerBlobDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename || 'guia-arrels.pdf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }
+
+    function parseContentDispositionFilename(hdr) {
+      const m = String(hdr || '').match(/filename="([^"]+)"/i);
+      return m ? m[1] : 'guia-arrels.pdf';
+    }
+
+    let pdfRequestInFlight = false;
+
+    async function handlePdfDownload(href, triggerEl) {
+      if (pdfRequestInFlight) return;
+      pdfRequestInFlight = true;
+      const key = canonicalPdfSelectionKey(href);
+      const label = humanPdfSelectionLabel(href);
+      const origText = triggerEl ? triggerEl.textContent : '';
+      if (triggerEl) {
+        triggerEl.dataset.origLabel = origText;
+        triggerEl.textContent = pickLang('Generando PDF...', 'Generant PDF...', 'Generating PDF...');
+        triggerEl.setAttribute('aria-busy', 'true');
+        triggerEl.style.pointerEvents = 'none';
+      }
+
+      const retryAction = () => handlePdfDownload(href, triggerEl);
+      const retryLabel = pickLang('Reintentar', 'Reintentar', 'Retry');
+
+      try {
+        // Explicit offline path: ONLY open exact cached copy for THIS selection (never substitute another PDF!)
+        if (navigator.onLine === false) {
+          const cached = await getCachedPdfEntry(key);
+          if (cached && cached.blob) {
+            showOfflineToast(
+              pickLang(
+                `Sin conexión. Tienes la última copia descargada de «${label}» (descargada el ${cached.savedAtLocal}${cached.publishedAt ? ` · pub. ${formatIsoLocal(cached.publishedAt)}` : ''}).`,
+                `Sense connexió. Tens l'última còpia descarregada de «${label}» (descarregada el ${cached.savedAtLocal}${cached.publishedAt ? ` · pub. ${formatIsoLocal(cached.publishedAt)}` : ''}).`,
+                `You are offline. A saved copy of "${label}" is available (downloaded ${cached.savedAtLocal}${cached.publishedAt ? ` · pub. ${formatIsoLocal(cached.publishedAt)}` : ''}).`
+              ),
+              false,
+              {
+                hideDownloadLink: true,
+                openCachedLabel: pickLang('Abrir copia guardada', 'Obrir còpia guardada', 'Open saved PDF'),
+                onOpenCached: () => triggerBlobDownload(cached.blob, cached.filename),
+                retryLabel,
+                onRetry: retryAction,
+              }
+            );
+          } else {
+            showOfflineToast(
+              pickLang(
+                `Sin conexión: nunca se descargó un PDF para «${label}». No se muestra la guía completa ni otra búsqueda para evitar errores.`,
+                `Sense connexió: mai s'ha descarregat un PDF per a «${label}». No es mostra la guia completa ni cap altra cerca per evitar errors.`,
+                `You are offline: no PDF has ever been downloaded for "${label}". Another search or the full guide will not be substituted.`
+              ),
+              true,
+              { hideDownloadLink: true, retryLabel, onRetry: retryAction }
+            );
+          }
+          return;
+        }
+
+        const resp = await fetch(href, {
+          method: 'GET',
+          headers: { Accept: 'application/pdf, application/json' },
+          cache: 'no-store',
+        });
+
+        if (!resp.ok) {
+          let errJson = null;
+          try { errJson = await resp.json(); } catch (_e) {}
+          const detail = (errJson && errJson.error) ? String(errJson.error) : `HTTP ${resp.status}`;
+          const cached = await getCachedPdfEntry(key);
+          const msg = pickLang(
+            `No se pudo generar el PDF ahora (${detail}). El generador PDF no está disponible o ha devuelto un error.`,
+            `No s'ha pogut generar el PDF ara (${detail}). El generador PDF no està disponible o ha retornat un error.`,
+            `Could not generate the PDF right now (${detail}). The PDF generator is temporarily unavailable.`
+          );
+          showOfflineToast(msg, true, {
+            hideDownloadLink: true,
+            retryLabel,
+            onRetry: retryAction,
+            ...(cached && cached.blob
+              ? {
+                  openCachedLabel: pickLang(
+                    `Abrir copia anterior (${cached.savedAtLocal})`,
+                    `Obrir còpia anterior (${cached.savedAtLocal})`,
+                    `Open previous copy (${cached.savedAtLocal})`
+                  ),
+                  onOpenCached: () => triggerBlobDownload(cached.blob, cached.filename),
+                }
+              : {}),
+          });
+          return;
+        }
+
+        const ctype = resp.headers.get('content-type') || '';
+        if (!ctype.includes('application/pdf')) {
+          throw new Error('Respuesta inesperada (no es un archivo PDF).');
+        }
+        const blob = await resp.blob();
+        const filename = parseContentDispositionFilename(resp.headers.get('content-disposition'));
+        const savedAtLocal = new Date().toLocaleString('es-ES', { timeZone: 'Europe/Madrid' });
+        const publishedAt = resp.headers.get('x-arrels-pdf-published-at') || '';
+        const excluded = (resp.headers.get('x-arrels-pdf-excluded') || '').trim();
+
+        await saveCachedPdfEntry({
+          key,
+          selectionLabel: label,
+          filename,
+          savedAtLocal,
+          publishedAt,
+          blob,
+        });
+        triggerBlobDownload(blob, filename);
+
+        const doneMsg = pickLang(
+          `PDF descargado («${label}» · guardado sin conexión el ${savedAtLocal}).${excluded ? ` Aviso de cobertura: excluido por geografía (${excluded}).` : ''}`,
+          `PDF descarregat («${label}» · desat sense connexió el ${savedAtLocal}).${excluded ? ` Avís de cobertura: exclòs per geografia (${excluded}).` : ''}`,
+          `PDF in Spanish downloaded ("${label}" · saved offline ${savedAtLocal}).${excluded ? ` Coverage note: excluded by geography (${excluded}).` : ''}`
+        );
+        showOfflineToast(doneMsg, false, { hideDownloadLink: true });
+      } catch (_netErr) {
+        const cached = await getCachedPdfEntry(key);
+        if (cached && cached.blob) {
+          showOfflineToast(
+            pickLang(
+              `Sin conexión con el servidor. Puedes abrir la última copia descargada de «${label}» (${cached.savedAtLocal}${cached.publishedAt ? ` · pub. ${formatIsoLocal(cached.publishedAt)}` : ''}).`,
+              `Sense connexió amb el servidor. Pots obrir l'última còpia descarregada de «${label}» (${cached.savedAtLocal}${cached.publishedAt ? ` · pub. ${formatIsoLocal(cached.publishedAt)}` : ''}).`,
+              `Could not reach the server. You can open your last downloaded copy of "${label}" (${cached.savedAtLocal}${cached.publishedAt ? ` · pub. ${formatIsoLocal(cached.publishedAt)}` : ''}).`
+            ),
+            true,
+            {
+              hideDownloadLink: true,
+              openCachedLabel: pickLang('Abrir copia guardada', 'Obrir còpia guardada', 'Open saved PDF'),
+              onOpenCached: () => triggerBlobDownload(cached.blob, cached.filename),
+              retryLabel,
+              onRetry: retryAction,
+            }
+          );
+        } else {
+          showOfflineToast(
+            pickLang(
+              `No se pudo descargar el PDF para «${label}» (sin conexión o generador caído) y no existe ninguna copia guardada de esta búsqueda exacta.`,
+              `No s'ha pogut descarregar el PDF per a «${label}» (sense connexió o generador caigut) i no hi ha cap còpia guardada d'aquesta cerca exacta.`,
+              `Could not download the PDF for "${label}" (offline or generator unavailable), and no saved copy exists for this exact search.`
+            ),
+            true,
+            { hideDownloadLink: true, retryLabel, onRetry: retryAction }
+          );
+        }
+      } finally {
+        pdfRequestInFlight = false;
+        if (triggerEl) {
+          triggerEl.textContent = triggerEl.dataset.origLabel || origText;
+          triggerEl.removeAttribute('aria-busy');
+          triggerEl.style.pointerEvents = '';
+        }
+      }
+    }
+
+    // Intercept EVERY PDF download link (desktop, mobile, footer, toast, and detail sheet!)
+    document.addEventListener('click', (ev) => {
+      const link = ev.target && ev.target.closest ? ev.target.closest('a[href*="/api/public/pdf"]') : null;
+      if (!link) return;
+      ev.preventDefault();
+      handlePdfDownload(link.getAttribute('href') || link.href, link);
+    });
+
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') {
+        if (!document.getElementById('offline-toast').classList.contains('hidden')) {
+          document.getElementById('offline-toast').classList.add('hidden');
+        } else if (state.detailOpen) {
+          closeDetailSheet();
+        } else {
+          closeOtherDrawers('');
+        }
+      }
+    });
+    window.addEventListener('resize', () => { if (state.data) renderHybridMap(); });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && Date.now() - state.lastSyncAtMs > 1500) {
+        refreshLiveData('tab_return', false);
+      }
+    });
+    window.addEventListener('focus', () => {
+      if (!document.hidden && Date.now() - state.lastSyncAtMs > 1500) {
+        refreshLiveData('window_focus', false);
+      }
+    });
+    setInterval(() => {
+      if (!document.hidden) {
+        refreshLiveData('poll_auto', false);
+      }
+    }, POLL_INTERVAL_MS);
+
+    if (new URLSearchParams(window.location.search).get('embed') === '1') {
+      document.getElementById('role-nav').classList.add('hidden');
+    }
+
+    if ('serviceWorker' in navigator && window.isSecureContext) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+
+    function initWhatsAppButton(configuredUrl = '') {
+      const btn = document.getElementById('btn-whatsapp-float');
+      if (!btn) return;
+      const url = String(configuredUrl || WHATSAPP_BOT_URL || '').trim();
+      if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(url)) {
+        btn.href = url;
+        btn.removeAttribute('hidden');
+        btn.classList.remove('hidden');
+      } else {
+        btn.setAttribute('href', '#');
+        btn.setAttribute('hidden', '');
+        btn.classList.add('hidden');
+      }
+    }
+
+    function purgeForeignOfflineSnapshot(currentApiBase) {
+      const cur = String(currentApiBase || '').trim().replace(/\/+$/, '');
+      if (!cur) return;
+      try {
+        const raw = localStorage.getItem(OFFLINE_KEY);
+        if (!raw) return;
+        const snap = JSON.parse(raw);
+        const snapBase = String(
+          (snap && (snap.api_base || (snap._sourceStatus && snap._sourceStatus.api_base))) || ''
+        ).trim().replace(/\/+$/, '');
+        if (!snapBase || snapBase !== cur) {
+          localStorage.removeItem(OFFLINE_KEY);
+        }
+      } catch (_e) {}
+    }
+
+    async function bootstrap() {
+      applyTranslations();
+      initWhatsAppButton();
+      try {
+        const cfgResp = await fetch(PUBLIC_API_BASE + '/api/public/config', { cache: 'no-store' });
+        if (cfgResp.ok) {
+          const cfg = await cfgResp.json();
+          state.sourceMode = cfg.mode === 'remote' ? 'remote' : 'local';
+          state.apiBaseDisplay = cfg.public_api_base || '';
+          state.mapGeometry = cfg.map_geometry || null;
+          state.districtsList = cfg.districts || [];
+          if (state.sourceMode === 'remote' && state.apiBaseDisplay) {
+            purgeForeignOfflineSnapshot(state.apiBaseDisplay);
+          }
+          initWhatsAppButton(cfg.whatsapp_url || '');
+        }
+      } catch (_e) {
+        const snap = readSavedOfflineSnap();
+        if (snap && Array.isArray(snap.allForDisplay)) {
+          state.sourceMode = 'remote';
+          state.mapGeometry = snap.map_geometry || null;
+          state.districtsList = snap.districts || [];
+        }
+      }
+      await refreshLiveData('load', false);
+    }
+
+    bootstrap();
+  </script>
+</body>
+</html>

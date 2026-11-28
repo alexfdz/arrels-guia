@@ -1,0 +1,7 @@
+# Arranque del concurso
+
+Cuando recibas el enunciado pegado o adjunto, abre y lee el documento y los datos que lo acompañan. Aplica desde el primer turno la guía local en `./.agents/skills/hackathon/SKILL.md` a ese reto. Si el mensaje solicita otra cosa, atiende esa petición. Si falta el enunciado o el adjunto resulta ilegible, pide únicamente lo imprescindible.
+
+Trabaja con la rúbrica, la hora límite y las reglas oficiales. Empieza por la dependencia más arriesgada y construye cuanto antes un recorrido ejecutable. Si falta un dato que permite avanzar, explica la suposición y continúa. El ámbito de trabajo es este repositorio y las fuentes autorizadas por el evento. Conserva evidencia local del primer recorrido correcto, el comando de arranque, sus entradas y resultados, los límites y el tiempo. Un tercero debe poder usar la entrega siguiendo el README. Usa los formatos de entrega que exija el enunciado.
+
+El equipo ha solicitado coordinación con la skill aether instalada en Antigravity. Aplica sus instrucciones de alcance de proyecto junto a la guía local de hackathon. Usa solo la información de este constructor y registra qué operación real ha ayudado a entregar. Mantén el laboratorio, las demás candidaturas y sus chats fuera del encargo. El concurso no autoriza alta en flota, publicación ni acceso a proyectos ajenos. Si AETHER requiere esa autorización o no está disponible, prosigue localmente y declara el modo efectivo.

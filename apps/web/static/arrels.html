@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Backoffice Arrels · Revisión y Publicación</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="/assets/logo-arrels.png" alt="Logo Arrels Fundació" />
+        <div>
+          <h1 class="brand-title">Backoffice Arrels · Revisión y publicación</h1>
+          <p class="brand-slogan">#nadiedurmiendoenlacalle · Nada se publica sin validación de Arrels</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="trial-pill" class="badge badge-warn hidden">COPIA DE ENSAYO · APROBACIONES SIMULADAS</span>
+        <span id="user-pill" class="badge hidden"></span>
+        <a class="btn btn-sm btn-ghost" href="/" target="_blank" rel="noopener">Abrir guía pública (otra pestaña)</a>
+        <a class="btn btn-sm btn-ghost" href="/entidad" target="_blank" rel="noopener">Formulario entidades</a>
+        <button type="button" id="btn-logout" class="btn btn-sm hidden">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- Login View -->
+    <section id="login-view" class="card" style="max-width:480px; margin:28px auto;">
+      <h2 style="margin-top:0;">Acceso restringido · Equipo Arrels</h2>
+      <p class="meta-row">Solo las personas autorizadas de Arrels pueden ver notas internas, revisar propuestas de entidades y publicar cambios en el mapa y el PDF.</p>
+      <div class="banner" style="font-size:0.88rem;">
+        <strong>Credenciales locales de demo:</strong><br/>
+        Usuario: <code>laura</code> · Contraseña: <code>arrels2026</code> (Trabajadora de revisión)<br/>
+        Usuario: <code>equip</code> · Contraseña: <code>arrels2026</code> (Equipo Guía)
+      </div>
+      <form id="login-form" class="form-grid">
+        <div class="field">
+          <label for="login-user">Usuario</label>
+          <input id="login-user" name="username" required autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="login-pass">Contraseña</label>
+          <input id="login-pass" name="password" type="password" required autocomplete="current-password" />
+        </div>
+        <div id="login-error" class="banner banner-warn hidden" role="alert"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="submit" class="btn btn-primary">Entrar al backoffice</button>
+          <button type="button" id="btn-fill-demo" class="btn btn-ghost">Rellenar demo (Laura)</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Authenticated App View -->
+    <section id="app-view" class="hidden">
+      <div id="toast-bar" class="banner banner-ok hidden" role="status" aria-live="polite"></div>
+
+      <div class="tabs" role="tablist" aria-label="Secciones de gestión">
+        <button type="button" class="tab-btn active" data-tab="inbox" role="tab" aria-selected="true">
+          1. Bandeja de revisión <span id="pending-badge" class="badge badge-warn">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="catalog" role="tab" aria-selected="false">
+          2. Recursos y servicios
+        </button>
+        <button type="button" class="tab-btn" data-tab="data" role="tab" aria-selected="false">
+          3. Historial, Exportar e Importar
+        </button>
+      </div>
+
+      <!-- TAB 1: REVIEW INBOX -->
+      <section id="tab-inbox">
+        <!-- Quick Worker Update / Correction Bar (supports 'Solo este día' with Barcelona expiry OR 'Horario habitual') -->
+        <details id="quick-schedule-box" class="card" style="margin-bottom:14px; border:2px solid #004a59; background:#eef6f8;">
+          <summary style="font-weight:800; cursor:pointer; color:#00313b;">
+            Cambiar o corregir un horario publicado (solo un día o horario habitual · sin tocar el resto de la ficha)
+          </summary>
+          <div style="margin-top:12px;">
+            <p class="meta-row" style="margin:0 0 10px; color:#141414;">
+              Úsalo para avisos puntuales (por ejemplo, solo hoy) o para corregir una publicación equivocada. El nombre del centro y el resto de servicios (como Consigna) se conservan intactos.
+            </p>
+            <div class="form-grid form-grid-2">
+              <div class="field">
+                <label for="qs-resource">1. Elige el centro</label>
+                <select id="qs-resource"></select>
+              </div>
+              <div class="field">
+                <label for="qs-service">2. Elige SOLO el servicio que cambia</label>
+                <select id="qs-service"></select>
+              </div>
+            </div>
+            <div id="qs-current-info" class="banner" style="margin:10px 0; background:#ffffff; font-size:0.88rem;"></div>
+
+            <div class="field" style="margin:8px 0;">
+              <label>3. ¿Este cambio es solo para una fecha o cambia el horario habitual?</label>
+              <div class="scope-toggle-row" role="radiogroup" aria-label="Duración del cambio de horario">
+                <label class="scope-pill active" id="qs-pill-single">
+                  <input type="radio" name="qs-scope" id="qs-scope-single" value="single_day" checked />
+                  Solo este día
+                </label>
+                <label class="scope-pill" id="qs-pill-regular">
+                  <input type="radio" name="qs-scope" id="qs-scope-regular" value="regular" />
+                  Horario habitual
+                </label>
+              </div>
+            </div>
+
+            <div id="qs-single-day-panel" class="exception-box" style="margin-bottom:10px;">
+              <div class="form-grid form-grid-2">
+                <div class="field">
+                  <label for="qs-date">Fecha del cambio puntual (hora de Barcelona)</label>
+                  <input type="date" id="qs-date" />
+                </div>
+                <div class="field">
+                  <label>Cuándo vuelve el horario habitual</label>
+                  <div id="qs-return-hint" class="exc-return-note" style="margin:0;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid form-grid-2">
+              <div class="field">
+                <label for="qs-new-schedule" id="qs-sched-label">4. Horario SOLO para la fecha elegida</label>
+                <input id="qs-new-schedule" placeholder="Ej.: De 14:37 h a 15:19 h" />
+              </div>
+              <div class="field">
+                <label for="qs-new-conditions">5. Condiciones de acceso (revisa si cambia la cita previa)</label>
+                <input id="qs-new-conditions" placeholder="Ej.: Acceso directo sin cita previa / Pedir cita los lunes..." />
+              </div>
+            </div>
+
+            <div id="qs-public-preview" style="margin-top:10px;"></div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+              <button type="button" class="btn btn-ok btn-sm" id="qs-publish-now">Publicar cambio solo en este servicio</button>
+              <button type="button" class="btn btn-sm" id="qs-save-draft">Enviar a bandeja para revisar antes</button>
+            </div>
+          </div>
+        </details>
+
+        <!-- Assisted Source Import to Review Inbox (NEVER modifies published guide directly!) -->
+        <details id="source-import-box" class="card" style="margin-bottom:14px; border:2px solid #8a4b00; background:#fffaf2;">
+          <summary style="font-weight:800; cursor:pointer; color:#5c3200;">
+            Importar desde Excel / Word de Arrels a la bandeja de revisión (nunca modifica la guía pública sin aprobar)
+          </summary>
+          <div style="margin-top:12px;">
+            <p class="meta-row" style="margin:0 0 10px; color:#141414;">
+              Lee el Excel de respuestas de entidades (y opcionalmente el Word 2026) omitiendo automáticamente nombres, correos de contacto internos y enlaces de edición. Crea <strong>propuestas pendientes</strong> con avisos de ambigüedad y evita duplicados si importas el mismo archivo varias veces.
+            </p>
+            <div class="form-grid form-grid-2">
+              <div class="field">
+                <label for="src-xlsx-file">Archivo Excel de Arrels (.xlsx)</label>
+                <input type="file" id="src-xlsx-file" accept=".xlsx" />
+              </div>
+              <div class="field">
+                <label for="src-docx-file">Word edición 2026 (.docx, opcional para referencias [N])</label>
+                <input type="file" id="src-docx-file" accept=".docx" />
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-stage-uploaded-xlsx">Analizar archivo elegido y enviar a bandeja</button>
+              <button type="button" class="btn btn-sm hidden" id="btn-stage-local-sample">Preparar muestra local autorizada (Meridiana [4], Pujades 29 [1] y Metzineres [8])</button>
+            </div>
+            <div id="src-import-report" class="banner hidden" style="margin-top:10px;"></div>
+          </div>
+        </details>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+          <div>
+            <strong>Propuestas pendientes de validación:</strong>
+            <span class="meta-row">Mientras no apruebes un cambio, la guía pública y el PDF conservan el horario anterior.</span>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <label for="status-filter" style="font-weight:700; font-size:0.86rem;">Ver:</label>
+            <select id="status-filter" style="min-height:36px; padding:4px 8px; border:1.5px solid #222; border-radius:6px;">
+              <option value="pending">Solo pendientes</option>
+              <option value="all">Todas (pendientes, devueltas, aprobadas)</option>
+              <option value="returned">Devueltas</option>
+              <option value="approved">Aprobadas</option>
+            </select>
+            <button type="button" id="btn-refresh-inbox" class="btn btn-sm">Actualizar</button>
+          </div>
+        </div>
+
+        <div class="inbox-layout">
+          <div id="inbox-list" aria-label="Lista de propuestas"></div>
+          <div id="inbox-detail" class="card">
+            <p class="meta-row">Selecciona una propuesta en la bandeja para comparar antes y después.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CATALOG CRUD -->
+      <section id="tab-catalog" class="hidden">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0; font-size:1.15rem;">Catálogo centralizado de recursos y servicios</h2>
+            <p class="meta-row" style="margin:2px 0 0;">Crea, edita o desactiva recursos y servicios sin borrarlos. Las notas internas nunca salen en la guía pública ni en el PDF.</p>
+          </div>
+          <button type="button" id="btn-new-resource" class="btn btn-primary">+ Nuevo recurso</button>
+        </div>
+
+        <div id="resource-editor-panel" class="card hidden" style="margin-bottom:16px; border:2px solid #004a59;"></div>
+        <div id="catalog-list" class="resource-list"></div>
+      </section>
+
+      <!-- TAB 3: HISTORY & EXPORT/IMPORT -->
+      <section id="tab-data" class="hidden">
+        <div class="form-grid form-grid-2" style="margin-bottom:16px;">
+          <div class="card">
+            <h2 style="margin-top:0; font-size:1.08rem;">Copia de seguridad y exportación</h2>
+            <p class="meta-row">Descarga toda la base de datos en formatos abiertos para copias de seguridad, análisis en Excel o migración.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <a class="btn btn-primary btn-sm" href="/api/admin/export.json" download>Exportar JSON completo</a>
+              <a class="btn btn-sm" href="/api/admin/export.csv" download>Exportar CSV (Excel)</a>
+              <a class="btn btn-sm" href="/api/public/pdf?mode=full" download>Descargar PDF guía completa</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 style="margin-top:0; font-size:1.08rem;">Importar catálogo JSON autorizado</h2>
+            <p class="meta-row">Permite sustituir o actualizar el catálogo sin tocar el código ni la interfaz.</p>
+            <div class="field" style="margin-bottom:8px;">
+              <label for="import-file">Archivo JSON (esquema arrels-guia-v1)</label>
+              <input type="file" id="import-file" accept=".json,application/json" />
+            </div>
+            <label style="display:flex; gap:8px; align-items:center; font-size:0.88rem; margin-bottom:10px;">
+              <input type="checkbox" id="import-replace" />
+              Desactivar los recursos previos no incluidos en el JSON (sustitución limpia sin borrar)
+            </label>
+            <button type="button" id="btn-run-import" class="btn btn-sm btn-primary">Importar catálogo</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-top:0; font-size:1.08rem;">Historial de cambios y validaciones</h2>
+          <div id="history-table-wrap"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const DISTRICTS = [
+      'Ciutat Vella', 'Eixample', 'Sants-Montjuïc', 'Les Corts', 'Sarrià-Sant Gervasi',
+      'Gràcia', 'Horta-Guinardó', 'Nou Barris', 'Sant Andreu', 'Sant Martí'
+    ];
+    const SERVICE_OPTIONS = [
+      ['duchas', 'Duchas e higiene'],
+      ['consigna', 'Consigna'],
+      ['alimentacion', 'Alimentación'],
+      ['descanso', 'Descanso / Centro abierto'],
+      ['ropero', 'Ropero y lavandería'],
+      ['salud', 'Salud / Reducción de daños'],
+      ['servicios_sociales', 'Servicios Sociales'],
+    ];
+
+    const appState = {
+      user: null,
+      proposals: [],
+      selectedProposalId: null,
+      resources: [],
+      editingProposalDraft: null,
+      inlineEditorDirty: false,
+      conflictChoices: {},
+      editingResourceId: null,
+      barcelonaToday: new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date()),
+    };
+
+    function formatDateEs(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '';
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function nextDayIso(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+      const dt = new Date(iso + 'T12:00:00Z');
+      dt.setUTCDate(dt.getUTCDate() + 1);
+      return dt.toISOString().slice(0, 10);
+    }
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function svcName(code) {
+      const f = SERVICE_OPTIONS.find((x) => x[0] === code);
+      return f ? f[1] : code;
+    }
+
+    function womenLbl(v) {
+      return v === 'yes' ? 'Sí (adaptado mujeres)' : (v === 'no' ? 'No específico' : 'Desconocido');
+    }
+
+    function petsLbl(v) {
+      if (v === 'yes') return 'Sí';
+      if (v === 'entrance') return 'En la entrada';
+      if (v === 'no') return 'No';
+      return 'Desconocido';
+    }
+
+    function showToast(msg, isWarn = false) {
+      const el = document.getElementById('toast-bar');
+      el.className = 'banner ' + (isWarn ? 'banner-warn' : 'banner-ok');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function api(url, opts = {}) {
+      const resp = await fetch(url, {
+        headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
+        ...opts,
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) {
+        const err = new Error(data.error || ('Error HTTP ' + resp.status));
+        err.status = resp.status;
+        err.data = data;
+        throw err;
+      }
+      return data;
+    }
+
+    async function checkAuth() {
+      const me = await api('/api/auth/me');
+      appState.trialMode = Boolean(me.trial_mode);
+      const trialPill = document.getElementById('trial-pill');
+      if (trialPill) trialPill.classList.toggle('hidden', !appState.trialMode);
+      const localBtn = document.getElementById('btn-stage-local-sample');
+      if (localBtn) localBtn.classList.toggle('hidden', !me.local_authorized_files_available);
+      if (me.authenticated) {
+        appState.user = me.user;
+        document.getElementById('login-view').classList.add('hidden');
+        document.getElementById('app-view').classList.remove('hidden');
+        document.getElementById('btn-logout').classList.remove('hidden');
+        const pill = document.getElementById('user-pill');
+        pill.textContent = me.user.display_name;
+        pill.classList.remove('hidden');
+        await Promise.all([loadProposals(), loadCatalog(), loadHistory()]);
+      } else {
+        appState.user = null;
+        document.getElementById('login-view').classList.remove('hidden');
+        document.getElementById('app-view').classList.add('hidden');
+        document.getElementById('btn-logout').classList.add('hidden');
+        document.getElementById('user-pill').classList.add('hidden');
+      }
+    }
+
+    // --- TAB 1: PROPOSALS INBOX ---
+    async function loadProposals() {
+      const st = document.getElementById('status-filter').value;
+      const data = await api('/api/admin/proposals' + (st === 'all' ? '' : '?status=' + encodeURIComponent(st)));
+      appState.proposals = data.proposals || [];
+      const allData = st === 'pending' ? data : await api('/api/admin/proposals?status=pending');
+      document.getElementById('pending-badge').textContent = String((allData.proposals || []).length);
+
+      if (!appState.proposals.some((p) => p.id === appState.selectedProposalId)) {
+        appState.selectedProposalId = appState.proposals.length ? appState.proposals[0].id : null;
+      }
+      renderInboxList();
+      renderProposalDetail();
+    }
+
+    function renderInboxList() {
+      const box = document.getElementById('inbox-list');
+      if (!appState.proposals.length) {
+        box.innerHTML = '<div class="card"><p class="meta-row">No hay propuestas en este estado.</p></div>';
+        return;
+      }
+      box.innerHTML = appState.proposals.map((p) => {
+        const stLbl = p.status === 'pending' ? 'PENDIENTE' : (p.status === 'approved' ? 'APROBADA' : 'DEVUELTA');
+        const stCls = p.status === 'pending' ? 'badge-warn' : (p.status === 'approved' ? 'badge-ok' : 'badge-diff');
+        const m = p.merge || {};
+        const isUnknownBase = p.status === 'pending' && Boolean(m.origin_unknown);
+        const hasConflicts = p.status === 'pending' && !isUnknownBase && (m.conflicts || []).length > 0;
+        const hasPreserved = p.status === 'pending' && !hasConflicts && !isUnknownBase && (m.preserved_from_current || []).length > 0;
+        const hasSingleDay = (p.payload.services || []).some((s) => s.schedule_scope === 'single_day');
+        const isSourceImport = p.submitted_via === 'source_import';
+        const hasReviewDoubt = isSourceImport && p.review_meta && p.review_meta.match_status === 'ambiguous_review';
+        const edRef = (p.payload && p.payload.editorial_ref) || (p.before && p.before.editorial_ref) || '';
+        return `
+          <button type="button" class="inbox-item status-${esc(p.status)} ${p.id === appState.selectedProposalId ? 'selected' : ''}" onclick="selectProposal(${p.id})">
+            <div style="display:flex; justify-content:space-between; gap:6px; align-items:center; flex-wrap:wrap;">
+              <div style="display:flex; gap:4px; flex-wrap:wrap;">
+                <span class="badge ${stCls}">${stLbl}</span>
+                ${edRef ? `<span class="badge badge-edref">Guía [${esc(edRef)}]</span>` : ''}
+                ${hasReviewDoubt ? '<span class="badge badge-warn">REVISAR DUDA</span>' : (isSourceImport ? '<span class="badge">EXCEL 2026</span>' : '')}
+                ${isUnknownBase ? '<span class="badge badge-diff">ORIGEN ANTIGUO · REVISAR</span>' : ''}
+                ${hasConflicts ? '<span class="badge badge-diff">CONFLICTO</span>' : ''}
+                ${hasPreserved ? `<span class="badge badge-ok">Conserva v${m.current_version}</span>` : ''}
+                ${hasSingleDay ? '<span class="badge badge-exc">Solo 1 día</span>' : ''}
+              </div>
+              <span class="meta-row" style="margin:0; font-size:0.78rem;">#${p.id} · ${esc(p.created_at.slice(0, 16))}</span>
+            </div>
+            <div style="font-weight:800; margin-top:5px;">${esc(p.payload.name)}</div>
+            <div class="meta-row" style="margin:2px 0 0;">${esc(p.payload.district)} · ${p.proposal_type === 'create' ? 'Alta nueva' : 'Cambio en ficha'}</div>
+            <div class="meta-row" style="font-size:0.8rem;">De: ${esc(p.submitted_by_name)}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectProposal(id) {
+      appState.selectedProposalId = id;
+      appState.editingProposalDraft = null;
+      appState.inlineEditorDirty = false;
+      appState.conflictChoices = {};
+      renderInboxList();
+      renderProposalDetail();
+    }
+
+    function renderPublicPreviewHtml(pub) {
+      return `
+        <div class="resource-card" style="margin-top:8px;">
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <div>
+              <strong>${esc(pub.name)}</strong> ${pub.editorial_ref ? `<span class="badge badge-edref">Guía 2026 [${esc(pub.editorial_ref)}]</span>` : ''} <span class="badge">${esc(pub.district)}</span>
+              <div class="meta-row">${esc(pub.address)}${pub.transit ? ' (' + esc(pub.transit) + ')' : ''}</div>
+              <div class="meta-row">Contacto público: ${pub.public_contact ? esc(pub.public_contact) : '<span class="badge badge-unknown">Desconocido / sin teléfono público</span>'}</div>
+            </div>
+          </div>
+          ${(pub.services || []).map((s) => `
+            <div class="service-item">
+              <div style="display:flex; flex-wrap:wrap; gap:5px; align-items:center;">
+                <span class="badge">${esc(svcName(s.service_type))}</span>
+                ${s.active_exception ? `<span class="badge badge-exc">Solo el ${esc(s.active_exception.date_es)}</span>` : ''}
+              </div>
+              <div class="service-schedule">${esc(s.days_schedule)}</div>
+              ${s.active_exception ? `<div class="exc-return-note">El ${esc(s.active_exception.returns_on_es)} vuelve el horario habitual: ${esc(s.active_exception.regular_schedule)}</div>` : ''}
+              ${s.conditions ? `<div class="meta-row">Condiciones: ${esc(s.conditions)}</div>` : ''}
+              <div class="tag-row">
+                <span class="badge">${esc(womenLbl(s.women_adapted))}</span>
+                <span class="badge">${esc(petsLbl(s.pets_allowed))}</span>
+              </div>
+            </div>
+          `).join('')}
+          ${pub.public_observations ? `<div class="meta-row" style="margin-top:6px;">Observaciones: ${esc(pub.public_observations)}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function buildResolvedPreviewFromProposal(p) {
+      const basePreview = JSON.parse(JSON.stringify(p.preview_public));
+      const conflicts = (p.merge && p.merge.conflicts) || [];
+      if (!conflicts.length) return basePreview;
+      for (const c of conflicts) {
+        const sel = appState.conflictChoices[c.key];
+        if (!sel) continue;
+        if (c.scope === 'service_add') {
+          if (sel.choice === 'proposed' && c.service_obj && !(basePreview.services || []).some((x) => x.service_key === c.service_key)) {
+            basePreview.services = (basePreview.services || []).concat([c.service_obj]);
+          }
+          continue;
+        }
+        if (c.scope === 'service_remove') {
+          if (sel.choice === 'proposed') {
+            basePreview.services = (basePreview.services || []).filter((x) => x.service_key !== c.service_key);
+          }
+          continue;
+        }
+        let val = c.current_value;
+        if (sel.choice === 'proposed') val = c.proposed_value;
+        else if (sel.choice === 'custom') val = (sel.value || '').trim() || c.current_value;
+        if (c.scope === 'resource') {
+          basePreview[c.field] = val;
+        } else if (c.scope === 'service') {
+          const s = (basePreview.services || []).find((x) => x.service_key === c.service_key);
+          if (s) s[c.field] = val;
+        } else if (c.scope === 'exception') {
+          const s = (basePreview.services || []).find((x) => x.service_key === c.service_key);
+          if (s) {
+            s.days_schedule = val;
+            if (s.active_exception) s.active_exception.schedule = val;
+          }
+        }
+      }
+      return basePreview;
+    }
+
+    function renderProposalDetail() {
+      const box = document.getElementById('inbox-detail');
+      const p = appState.proposals.find((x) => x.id === appState.selectedProposalId);
+      if (!p) {
+        box.innerHTML = '<p class="meta-row">No hay ninguna propuesta seleccionada.</p>';
+        return;
+      }
+
+      const merge = p.merge || { is_stale: false, base_version: 0, current_version: 0, preserved_from_current: [], conflicts: [], merged_payload: p.payload };
+      const diff = p.diff || { field_diffs: [], service_diffs: [] };
+      const fieldRows = (diff.field_diffs || []).map((fd) => `
+        <tr>
+          <td><strong>${esc(fd.label)}</strong></td>
+          <td class="diff-before"><span class="badge badge-diff">ANTES</span><br/>${esc(fd.before)}</td>
+          <td class="diff-after"><span class="badge badge-ok">DESPUÉS</span><br/>${esc(fd.after)}</td>
+        </tr>
+      `).join('');
+
+      const svcRows = (diff.service_diffs || []).map((sd) => {
+        if (sd.status === 'unchanged') {
+          const kept = sd.days_schedule ? ` · Se conserva intacto: «${esc(sd.days_schedule)}»` : '';
+          return `<tr><td colspan="3" class="meta-row"><span class="badge">SIN CAMBIOS</span> Servicio <strong>${esc(svcName(sd.service_type))}</strong>${kept}</td></tr>`;
+        }
+        return (sd.changes || []).map((ch) => `
+          <tr>
+            <td><strong>${esc(svcName(sd.service_type))} · ${esc(ch.label)}</strong><br/><span class="badge badge-diff">${esc(sd.status.toUpperCase())}</span></td>
+            <td class="diff-before"><span class="badge badge-diff">ANTES (publicado)</span><br/>${esc(ch.before)}</td>
+            <td class="diff-after"><span class="badge badge-ok">DESPUÉS (propuesta)</span><br/>${esc(ch.after)}</td>
+          </tr>
+        `).join('');
+      }).join('');
+
+      const isPending = p.status === 'pending';
+      const draftSource = (merge && merge.merged_payload) ? merge.merged_payload : p.payload;
+      const draft = appState.editingProposalDraft || JSON.parse(JSON.stringify(draftSource));
+      appState.editingProposalDraft = draft;
+
+      const isUnknownBase = Boolean(merge.origin_unknown);
+      const baseOriginNote = merge.base_source === 'inferred_only_v1'
+        ? `Propuesta antigua comparada con la versión histórica original v${merge.base_version} (actual v${merge.current_version}).`
+        : `Esta ficha se actualizó desde que se envió la propuesta (v${merge.base_version} → v${merge.current_version}).`;
+
+      const preservedHtml = (isPending && merge.is_stale && !isUnknownBase && (merge.preserved_from_current || []).length)
+        ? `
+          <div class="banner banner-ok" id="stale-preserved-banner" style="margin-top:10px;">
+            <strong>${esc(baseOriginNote)}</strong><br/>
+            Los cambios compatibles ya publicados <strong>se conservan automáticamente</strong> y no se perderán al aprobar:
+            <ul style="margin:6px 0 0 18px; padding:0;">
+              ${merge.preserved_from_current.map((pr) => `
+                <li><strong>${esc(pr.label)}:</strong> se conserva «${esc(pr.current_value)}» <span class="meta-row">(la propuesta antigua aún llevaba «${esc(pr.proposed_value)}»)</span></li>
+              `).join('')}
+            </ul>
+          </div>
+        ` : '';
+
+      const conflictsHtml = (isPending && (merge.conflicts || []).length)
+        ? `
+          <div class="conflict-panel" id="conflict-resolution-panel" role="region" aria-label="Resolución de conflictos y confirmación selectiva">
+            <strong style="color:#8f2508; font-size:1rem;">${isUnknownBase
+              ? `PROPUESTA ANTIGUA SIN VERSIÓN DE PARTIDA CONOCIDA (ficha publicada ahora: v${merge.current_version})`
+              : `CONFLICTO DETECTADO (v${merge.base_version} → v${merge.current_version}): dos propuestas modifican el mismo dato`}</strong>
+            <p class="meta-row" style="margin:4px 0 0; color:#141414;">
+              ${isUnknownBase
+                ? 'Esta propuesta viene de una versión anterior de la guía y la ficha actual puede haber cambiado después. Para no borrar horarios ya publicados, elige campo por campo qué cambios aplicar y cuáles conservar:'
+                : 'Para evitar sobrescribir por error un horario ya validado, elige de forma explícita qué valor quedará publicado en el mapa y el PDF:'}
+            </p>
+            ${isUnknownBase && merge.conflicts.length > 1 ? `
+              <div style="margin-top:8px;">
+                <button type="button" class="btn btn-sm" id="btn-keep-all-current">Marcar todo como «Conservar lo publicado ahora» (y luego activa solo el cambio que quieras aplicar)</button>
+              </div>
+            ` : ''}
+            ${merge.conflicts.map((c, idx) => {
+              const curChoice = appState.conflictChoices[c.key] || null;
+              const allowCustom = !['service_add', 'service_remove'].includes(c.scope);
+              return `
+                <div class="conflict-item" data-conflict-key="${esc(c.key)}">
+                  <div style="font-weight:800;">${isUnknownBase ? 'Diferencia' : 'Conflicto'} ${idx + 1}: ${esc(c.label)}</div>
+                  ${!isUnknownBase ? `<div class="meta-row" style="margin:3px 0 6px;">Versión original cuando se envió (v${merge.base_version}): <em>${esc(c.base_value)}</em></div>` : ''}
+                  <label class="conflict-choice ${curChoice && curChoice.choice === 'current' ? 'selected' : ''}">
+                    <input type="radio" name="conflict-${idx}" value="current" data-ckey="${esc(c.key)}" ${curChoice && curChoice.choice === 'current' ? 'checked' : ''} />
+                    <div><strong>Conservar lo publicado ahora (v${merge.current_version}):</strong><br/><span>${esc(c.current_value)}</span></div>
+                  </label>
+                  <label class="conflict-choice ${curChoice && curChoice.choice === 'proposed' ? 'selected' : ''}">
+                    <input type="radio" name="conflict-${idx}" value="proposed" data-ckey="${esc(c.key)}" ${curChoice && curChoice.choice === 'proposed' ? 'checked' : ''} />
+                    <div><strong>${isUnknownBase ? 'Aplicar el dato recibido en la propuesta' : 'Usar el de esta propuesta'} (#${p.id}):</strong><br/><span>${esc(c.proposed_value)}</span></div>
+                  </label>
+                  ${allowCustom ? `
+                  <label class="conflict-choice ${curChoice && curChoice.choice === 'custom' ? 'selected' : ''}">
+                    <input type="radio" name="conflict-${idx}" value="custom" data-ckey="${esc(c.key)}" ${curChoice && curChoice.choice === 'custom' ? 'checked' : ''} />
+                    <div style="width:100%;">
+                      <strong>Escribir otro valor / horario combinado:</strong><br/>
+                      <input type="text" class="conflict-custom-input" data-ckey="${esc(c.key)}" value="${esc(curChoice && curChoice.choice === 'custom' ? (curChoice.value || '') : '')}" placeholder="Ej.: Combinar ambos horarios..." style="width:100%; margin-top:4px; min-height:36px; padding:5px 8px; border:1.5px solid #222; border-radius:6px;" />
+                    </div>
+                  </label>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : '';
+
+      const unresolvedCount = isPending
+        ? (merge.conflicts || []).filter((c) => {
+            const sel = appState.conflictChoices[c.key];
+            if (!sel) return true;
+            if (sel.choice === 'custom' && !(sel.value || '').trim()) return true;
+            return false;
+          }).length
+        : 0;
+
+      box.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:flex-start;">
+          <div>
+            <span class="badge ${isPending ? 'badge-warn' : (p.status === 'approved' ? 'badge-ok' : 'badge-diff')}">Propuesta #${p.id} · ${esc(p.status.toUpperCase())}</span>
+            ${isUnknownBase
+              ? `<span class="badge badge-diff">Origen desconocido · Actual v${merge.current_version}</span>`
+              : (merge.base_version ? `<span class="badge">Base v${merge.base_version}${merge.base_source === 'inferred_only_v1' ? ' (histórica)' : ''} · Actual v${merge.current_version}</span>` : '')}
+            <h2 style="margin:6px 0 2px;">${esc(p.payload.name)}</h2>
+            <p class="meta-row" style="margin:0;">Enviado por: <strong>${esc(p.submitted_by_name)}</strong> (${esc(p.created_at)}) · Vía: ${p.submitted_via === 'entity_form' ? 'Formulario de entidad' : 'Borrador interno'}</p>
+          </div>
+        </div>
+
+        <div class="banner-internal">
+          <strong>SOLO USO INTERNO ARRELS (nunca se publica en mapa ni PDF):</strong><br/>
+          Contacto entidad remitente: ${esc(p.submitted_by_contact || 'No indicado')}<br/>
+          Comentario de la entidad: ${esc(p.entity_comment || 'Sin comentario')}
+          ${p.before && p.before.internal_notes ? `<br/>Notas internas ficha actual: ${esc(p.before.internal_notes)}` : ''}
+        </div>
+
+        ${p.review_meta ? `
+          <div class="banner ${p.review_meta.match_status === 'ambiguous_review' ? 'banner-warn' : 'banner-ok'}" id="source-review-meta-box" style="margin-top:10px;">
+            <strong>Importación asistida desde «${esc(p.review_meta.source_file)}» (fila ${esc(p.review_meta.selected_row_num)}, fecha ${esc(p.review_meta.selected_row_date)}${p.review_meta.editorial_ref ? `, Ref. guía 2026 [${esc(p.review_meta.editorial_ref)}]` : ''})</strong>
+            <div class="meta-row" style="margin:3px 0 6px; color:#141414;">
+              Correspondencia: <strong>${p.review_meta.match_status === 'ambiguous_review' ? 'Con dudas o discrepancias que requieren decisión de Arrels' : 'Inequívoca (1 a 1 con la ficha existente)'}</strong> ·
+              Columnas internas omitidas por privacidad: <strong>${esc(p.review_meta.private_columns_omitted_count || 0)}</strong>.
+            </div>
+            ${(p.review_meta.discrepancies || []).map((d) => `
+              <div style="background:#ffffff; border:1.5px solid ${d.severity === 'warn' ? '#8a4b00' : '#004a59'}; border-radius:6px; padding:7px 9px; margin-top:6px;">
+                <strong>${d.severity === 'warn' ? '⚠ ' : 'ℹ '}${esc(d.title)}</strong><br/>
+                <span style="font-size:0.86rem;">${esc(d.detail)}</span>
+              </div>
+            `).join('')}
+            ${(p.review_meta.decisions_needed || []).length ? `
+              <div style="margin-top:8px; font-size:0.88rem;">
+                <strong>Decisiones pendientes de Arrels antes de aprobar:</strong>
+                <ul style="margin:4px 0 0 18px; padding:0;">
+                  ${p.review_meta.decisions_needed.map((dec) => `<li>${esc(dec)}</li>`).join('')}
+                </ul>
+              </div>
+            ` : ''}
+          </div>
+        ` : ''}
+
+        ${preservedHtml}
+        ${conflictsHtml}
+
+        <h3 style="margin-bottom:4px;">1. Comparativa ANTES (publicado ahora) vs DESPUÉS (resultado al aprobar)</h3>
+        <table class="diff-table">
+          <thead>
+            <tr>
+              <th style="width:24%;">Campo / Servicio</th>
+              <th style="width:38%;">ANTES · Guía pública y PDF actuales</th>
+              <th style="width:38%;">DESPUÉS · Cambio que se publicará</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${fieldRows || ''}
+            ${svcRows || '<tr><td colspan="3">Sin diferencias detectadas respecto a la versión publicada.</td></tr>'}
+          </tbody>
+        </table>
+
+        <h3 style="margin-bottom:4px;">2. Vista previa: qué leerá la persona usuaria (mapa y PDF) si apruebas</h3>
+        <p class="meta-row" style="margin:0;">Comprueba claridad, horarios, fechas de caducidad y que no hay datos internos:</p>
+        <div id="proposal-live-preview">${renderPublicPreviewHtml(buildResolvedPreviewFromProposal(p))}</div>
+
+        ${isPending ? `
+          <details style="margin-top:14px; border:1.5px solid #004a59; border-radius:8px; padding:10px 12px; background:#faf9f5;">
+            <summary style="font-weight:800; cursor:pointer; color:#00313b;">3. Corregir propuesta antes de aprobar (editar horario, dirección o condiciones)</summary>
+            <div id="inline-proposal-editor" style="margin-top:12px;"></div>
+          </details>
+
+          <div style="margin-top:14px; border-top:2px solid #c9c6bc; padding-top:14px;">
+            <div class="form-grid form-grid-2">
+              <div class="field">
+                <label for="reviewer-note">Nota de revisión / motivo si devuelves a la entidad</label>
+                <textarea id="reviewer-note" placeholder="Ej.: Confirmado por teléfono con el centro / O bien: Falta aclarar si el lunes requiere cita previa.">${esc(p.reviewer_note || '')}</textarea>
+              </div>
+              <div class="field">
+                <label for="internal-append">Añadir nota interna Arrels (opcional, nunca pública)</label>
+                <textarea id="internal-append" placeholder="Solo visible para el equipo de Arrels en el backoffice."></textarea>
+              </div>
+            </div>
+            ${appState.trialMode ? `<div class="banner banner-warn" style="margin-top:10px;"><strong>Copia de ensayo activa:</strong> cualquier aprobación quedará identificada automáticamente como <code>[APROBACIÓN SIMULADA · COPIA DE ENSAYO]</code>.</div>` : ''}
+            ${unresolvedCount > 0 ? `<div class="banner banner-warn" id="conflict-gate-msg" style="margin-top:10px;"><strong>Falta elegir ${unresolvedCount} conflicto(s) arriba</strong> antes de poder aprobar y publicar.</div>` : ''}
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+              <button type="button" class="btn btn-ok" id="btn-approve-prop" ${unresolvedCount > 0 ? 'disabled style="opacity:0.55; cursor:not-allowed;"' : ''}>Aprobar y publicar en mapa y PDF</button>
+              <button type="button" class="btn btn-danger" id="btn-return-prop">Devolver a la entidad (sin publicar)</button>
+            </div>
+          </div>
+        ` : `
+          <div class="banner" style="margin-top:14px;">
+            <strong>Resuelta por:</strong> ${esc(p.reviewed_by || 'Arrels')} el ${esc(p.reviewed_at || '—')}<br/>
+            <strong>Nota de revisión:</strong> ${esc(p.reviewer_note || 'Sin nota')}
+          </div>
+        `}
+      `;
+
+      if (isPending) {
+        bindConflictResolutionHandlers(p);
+        renderInlineProposalEditor(p.id, draft);
+        document.getElementById('btn-approve-prop').addEventListener('click', () => approveCurrentProposal(p.id));
+        document.getElementById('btn-return-prop').addEventListener('click', () => returnCurrentProposal(p.id));
+      }
+    }
+
+    function bindConflictResolutionHandlers(p) {
+      const panel = document.getElementById('conflict-resolution-panel');
+      if (!panel) return;
+      function syncConflictUi() {
+        const previewEl = document.getElementById('proposal-live-preview');
+        if (previewEl) previewEl.innerHTML = renderPublicPreviewHtml(buildResolvedPreviewFromProposal(p));
+        const unresolved = (p.merge.conflicts || []).filter((c) => {
+          const sel = appState.conflictChoices[c.key];
+          if (!sel) return true;
+          if (sel.choice === 'custom' && !(sel.value || '').trim()) return true;
+          return false;
+        }).length;
+        const btn = document.getElementById('btn-approve-prop');
+        const gate = document.getElementById('conflict-gate-msg');
+        if (btn) {
+          btn.disabled = unresolved > 0;
+          btn.style.opacity = unresolved > 0 ? '0.55' : '1';
+          btn.style.cursor = unresolved > 0 ? 'not-allowed' : 'pointer';
+        }
+        if (gate) gate.classList.toggle('hidden', unresolved === 0);
+        panel.querySelectorAll('.conflict-choice').forEach((lbl) => {
+          const r = lbl.querySelector('input[type="radio"]');
+          lbl.classList.toggle('selected', Boolean(r && r.checked));
+        });
+      }
+
+      panel.querySelectorAll('input[type="radio"][data-ckey]').forEach((rad) => {
+        rad.addEventListener('change', () => {
+          const ckey = rad.dataset.ckey;
+          const prev = appState.conflictChoices[ckey] || {};
+          appState.conflictChoices[ckey] = { choice: rad.value, value: prev.value || '' };
+          syncConflictUi();
+        });
+      });
+      panel.querySelectorAll('.conflict-custom-input').forEach((inp) => {
+        inp.addEventListener('input', () => {
+          const ckey = inp.dataset.ckey;
+          const rad = panel.querySelector(`input[type="radio"][data-ckey="${CSS.escape(ckey)}"][value="custom"]`);
+          if (rad) rad.checked = true;
+          appState.conflictChoices[ckey] = { choice: 'custom', value: inp.value };
+          syncConflictUi();
+        });
+      });
+
+      const keepAllBtn = document.getElementById('btn-keep-all-current');
+      if (keepAllBtn) {
+        keepAllBtn.addEventListener('click', () => {
+          (p.merge.conflicts || []).forEach((c) => {
+            appState.conflictChoices[c.key] = { choice: 'current', value: '' };
+            const rad = panel.querySelector(`input[type="radio"][data-ckey="${CSS.escape(c.key)}"][value="current"]`);
+            if (rad) rad.checked = true;
+          });
+          syncConflictUi();
+        });
+      }
+    }
+
+    function renderInlineProposalEditor(proposalId, draft) {
+      const wrap = document.getElementById('inline-proposal-editor');
+      wrap.innerHTML = `
+        <div class="form-grid form-grid-2">
+          <div class="field"><label>Nombre del recurso</label><input id="ep-name" value="${esc(draft.name)}" /></div>
+          <div class="field"><label>Distrito</label>
+            <select id="ep-district">${DISTRICTS.map((d) => `<option value="${esc(d)}" ${d === draft.district ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select>
+          </div>
+          <div class="field"><label>Dirección</label><input id="ep-address" value="${esc(draft.address)}" /></div>
+          <div class="field"><label>Cómo llegar (Metro/FGC)</label><input id="ep-transit" value="${esc(draft.transit)}" /></div>
+          <div class="field"><label>Contacto público (dejar vacío si desconocido)</label><input id="ep-contact" value="${esc(draft.public_contact)}" /></div>
+          <div class="field"><label>Observaciones públicas</label><input id="ep-obs" value="${esc(draft.public_observations)}" /></div>
+        </div>
+        <h4 style="margin:12px 0 6px;">Servicios de esta propuesta</h4>
+        <div id="ep-services"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+          <button type="button" class="btn btn-sm" id="ep-add-svc">+ Añadir servicio</button>
+          <button type="button" class="btn btn-sm btn-primary" id="ep-save-draft">Guardar corrección (mantener pendiente)</button>
+        </div>
+      `;
+
+      const svcContainer = document.getElementById('ep-services');
+      function drawSvcs() {
+        svcContainer.innerHTML = draft.services.map((s, idx) => `
+          <div class="svc-editor-box" data-idx="${idx}">
+            <div class="form-grid form-grid-2">
+              <div class="field"><label>Tipo de servicio</label>
+                <select class="ep-s-type">${SERVICE_OPTIONS.map(([k, l]) => `<option value="${k}" ${s.service_type === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
+              </div>
+              <div class="field"><label>Días y horario habitual</label>
+                <input class="ep-s-sched" value="${esc(s.days_schedule)}" />
+              </div>
+              <div class="field"><label>Condiciones de acceso</label>
+                <input class="ep-s-cond" value="${esc(s.conditions)}" />
+              </div>
+              <div class="form-grid form-grid-2">
+                <div class="field"><label>Adaptado a mujeres</label>
+                  <select class="ep-s-women">
+                    <option value="unknown" ${s.women_adapted === 'unknown' ? 'selected' : ''}>Desconocido</option>
+                    <option value="yes" ${s.women_adapted === 'yes' ? 'selected' : ''}>Sí</option>
+                    <option value="no" ${s.women_adapted === 'no' ? 'selected' : ''}>No específico</option>
+                  </select>
+                </div>
+                <div class="field"><label>Acceso con animal</label>
+                  <select class="ep-s-pets">
+                    <option value="unknown" ${s.pets_allowed === 'unknown' ? 'selected' : ''}>Desconocido</option>
+                    <option value="yes" ${s.pets_allowed === 'yes' ? 'selected' : ''}>Sí</option>
+                    <option value="entrance" ${s.pets_allowed === 'entrance' ? 'selected' : ''}>En la entrada</option>
+                    <option value="no" ${s.pets_allowed === 'no' ? 'selected' : ''}>No</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            ${s.schedule_scope === 'single_day' ? `
+              <div class="exception-box" style="margin-top:8px;">
+                <strong>Excepción puntual de un solo día (hora de Barcelona):</strong>
+                <div class="form-grid form-grid-2" style="margin-top:6px;">
+                  <div class="field"><label>Fecha (AAAA-MM-DD)</label><input type="date" class="ep-s-exdate" value="${esc(s.exception_date || appState.barcelonaToday)}" /></div>
+                  <div class="field"><label>Horario solo para ese día</label><input class="ep-s-exsched" value="${esc(s.exception_schedule || '')}" /></div>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `).join('');
+      }
+      drawSvcs();
+
+      wrap.addEventListener('input', () => { appState.inlineEditorDirty = true; });
+      wrap.addEventListener('change', () => { appState.inlineEditorDirty = true; });
+
+      document.getElementById('ep-add-svc').addEventListener('click', () => {
+        appState.inlineEditorDirty = true;
+        draft = collectInlineDraft(draft);
+        draft.services.push({ service_key: 'servicio-' + (draft.services.length + 1), service_type: 'duchas', days_schedule: '', conditions: '', women_adapted: 'unknown', pets_allowed: 'unknown', is_active: true, schedule_scope: 'regular', exception_date: '', exception_schedule: '', exception_conditions: '' });
+        drawSvcs();
+      });
+
+      document.getElementById('ep-save-draft').addEventListener('click', async () => {
+        try {
+          const updatedPayload = collectInlineDraft(draft);
+          const note = document.getElementById('reviewer-note').value;
+          await api(`/api/admin/proposals/${proposalId}`, {
+            method: 'PUT',
+            body: JSON.stringify({ payload: updatedPayload, reviewer_note: note }),
+          });
+          appState.editingProposalDraft = null;
+          appState.inlineEditorDirty = false;
+          showToast('Corrección guardada en la propuesta pendiente. La guía pública aún mantiene la versión anterior.');
+          await loadProposals();
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      });
+    }
+
+    function collectInlineDraft(baseDraft) {
+      const nameEl = document.getElementById('ep-name');
+      if (!nameEl) return baseDraft;
+      const svcs = Array.from(document.querySelectorAll('#ep-services .svc-editor-box')).map((box, idx) => {
+        const orig = (baseDraft.services || [])[idx] || {};
+        const stype = box.querySelector('.ep-s-type').value;
+        const exDateEl = box.querySelector('.ep-s-exdate');
+        const exSchedEl = box.querySelector('.ep-s-exsched');
+        return {
+          service_key: orig.service_key || stype,
+          service_type: stype,
+          days_schedule: box.querySelector('.ep-s-sched').value,
+          conditions: box.querySelector('.ep-s-cond').value,
+          women_adapted: box.querySelector('.ep-s-women').value,
+          pets_allowed: box.querySelector('.ep-s-pets').value,
+          is_active: orig.is_active !== false,
+          schedule_scope: orig.schedule_scope || 'regular',
+          exception_date: exDateEl ? exDateEl.value : (orig.exception_date || ''),
+          exception_schedule: exSchedEl ? exSchedEl.value : (orig.exception_schedule || ''),
+          exception_conditions: orig.exception_conditions || '',
+        };
+      });
+      return {
+        ...baseDraft,
+        name: nameEl.value,
+        district: document.getElementById('ep-district').value,
+        address: document.getElementById('ep-address').value,
+        transit: document.getElementById('ep-transit').value,
+        public_contact: document.getElementById('ep-contact').value,
+        public_observations: document.getElementById('ep-obs').value,
+        services: svcs,
+      };
+    }
+
+    async function approveCurrentProposal(proposalId) {
+      try {
+        const p = appState.proposals.find((x) => x.id === proposalId);
+        const merge = (p && p.merge) || {};
+        const conflicts = merge.conflicts || [];
+        if (conflicts.length) {
+          for (const c of conflicts) {
+            const sel = appState.conflictChoices[c.key];
+            if (!sel || (sel.choice === 'custom' && !(sel.value || '').trim())) {
+              showToast(`Elige explícitamente qué opción conservar en el conflicto «${c.label}» antes de aprobar.`, true);
+              return;
+            }
+          }
+        }
+        const reviewer_note = document.getElementById('reviewer-note').value;
+        const internal_notes_append = document.getElementById('internal-append').value;
+        const body = {
+          reviewer_note,
+          internal_notes_append,
+          expected_current_version: merge.current_version || null,
+        };
+        if (conflicts.length) {
+          body.conflict_resolutions = appState.conflictChoices;
+        }
+        if (appState.inlineEditorDirty) {
+          body.payload = collectInlineDraft(appState.editingProposalDraft);
+          if (conflicts.length) body.resolve_conflicts = true;
+        }
+        const out = await api(`/api/admin/proposals/${proposalId}/approve`, {
+          method: 'POST',
+          body: JSON.stringify(body),
+        });
+        appState.editingProposalDraft = null;
+        appState.inlineEditorDirty = false;
+        appState.conflictChoices = {};
+        const extraMsg = (out.preserved_from_current && out.preserved_from_current.length)
+          ? ` Se conservaron automáticamente ${out.preserved_from_current.length} cambio(s) previo(s) compatibles.`
+          : '';
+        showToast(`Propuesta #${proposalId} aprobada y publicada (v${out.published_version}).${extraMsg} El mapa público y el PDF ya reflejan el resultado.`);
+        await Promise.all([loadProposals(), loadCatalog(), loadHistory()]);
+      } catch (err) {
+        if (err && err.status === 409) {
+          appState.conflictChoices = {};
+          appState.editingProposalDraft = null;
+          appState.inlineEditorDirty = false;
+          const msg = (err.data && err.data.code === 'VERSION_MISMATCH')
+            ? `La ficha cambió a v${err.data.current_version} mientras decidías. Hemos cargado la versión nueva: revisa los valores y vuelve a confirmar.`
+            : err.message;
+          showToast(msg, true);
+        } else {
+          showToast(err.message, true);
+        }
+        await Promise.all([loadProposals(), loadCatalog()]);
+      }
+    }
+
+    async function returnCurrentProposal(proposalId) {
+      try {
+        const reviewer_note = document.getElementById('reviewer-note').value;
+        if (!reviewer_note.trim()) {
+          showToast('Escribe en "Nota de revisión" el motivo de devolución para la entidad.', true);
+          document.getElementById('reviewer-note').focus();
+          return;
+        }
+        await api(`/api/admin/proposals/${proposalId}/return`, {
+          method: 'POST',
+          body: JSON.stringify({ reviewer_note }),
+        });
+        appState.editingProposalDraft = null;
+        showToast(`Propuesta #${proposalId} devuelta a la entidad. La guía pública y el PDF conservan intacta la versión anterior.`);
+        await loadProposals();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    // --- TAB 2: CATALOG CRUD ---
+    async function loadCatalog() {
+      const data = await api('/api/admin/resources');
+      appState.resources = data.resources || [];
+      if (data.barcelona_today) appState.barcelonaToday = data.barcelona_today;
+      renderCatalogList();
+      populateQuickScheduleBar();
+    }
+
+    async function removeServiceException(resourceId, serviceKey, exceptionDate) {
+      try {
+        await api(`/api/admin/resources/${resourceId}/exceptions/delete`, {
+          method: 'POST',
+          body: JSON.stringify({ service_key: serviceKey, exception_date: exceptionDate }),
+        });
+        showToast(`Excepción del ${formatDateEs(exceptionDate)} retirada. El servicio vuelve de inmediato a su horario habitual.`);
+        await Promise.all([loadProposals(), loadCatalog(), loadHistory()]);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    function populateQuickScheduleBar() {
+      const rSel = document.getElementById('qs-resource');
+      const sSel = document.getElementById('qs-service');
+      const info = document.getElementById('qs-current-info');
+      const inp = document.getElementById('qs-new-schedule');
+      const condInp = document.getElementById('qs-new-conditions');
+      const dateInp = document.getElementById('qs-date');
+      const singlePanel = document.getElementById('qs-single-day-panel');
+      const retHint = document.getElementById('qs-return-hint');
+      const schedLbl = document.getElementById('qs-sched-label');
+      const previewBox = document.getElementById('qs-public-preview');
+      const rSingle = document.getElementById('qs-scope-single');
+      const rRegular = document.getElementById('qs-scope-regular');
+      if (!rSel || !appState.resources.length) return;
+
+      const activeList = appState.resources.filter((r) => r.is_active);
+      const prevRid = rSel.value;
+      const prevSkey = sSel.value;
+      rSel.innerHTML = activeList.map((r) => `<option value="${r.id}">${esc(r.name)} (${esc(r.district)})</option>`).join('');
+      if (prevRid && activeList.some((r) => String(r.id) === prevRid)) rSel.value = prevRid;
+      if (dateInp && !dateInp.value) dateInp.value = appState.barcelonaToday;
+
+      function currentScope() {
+        return (rRegular && rRegular.checked) ? 'regular' : 'single_day';
+      }
+
+      function currentResAndSvc() {
+        const res = activeList.find((r) => String(r.id) === rSel.value) || activeList[0];
+        if (!res) return { res: null, svcs: [], chosen: null };
+        const svcs = (res.services || []).filter((s) => s.is_active);
+        const chosen = svcs.find((s) => s.service_key === sSel.value) || svcs[0] || null;
+        return { res, svcs, chosen };
+      }
+
+      function renderQuickPreview() {
+        const { res, svcs, chosen } = currentResAndSvc();
+        if (!res || !chosen) return;
+        const scope = currentScope();
+        const chosenDate = (dateInp && dateInp.value) || appState.barcelonaToday;
+        const retDate = nextDayIso(chosenDate);
+
+        if (singlePanel) singlePanel.classList.toggle('hidden', scope !== 'single_day');
+        document.getElementById('qs-pill-single').classList.toggle('active', scope === 'single_day');
+        document.getElementById('qs-pill-regular').classList.toggle('active', scope === 'regular');
+        if (schedLbl) {
+          schedLbl.textContent = scope === 'single_day'
+            ? `4. Horario SOLO para el ${formatDateEs(chosenDate)}`
+            : '4. Nuevo horario habitual (sustituye el publicado)';
+        }
+        if (retHint) {
+          retHint.innerHTML = `Solo el <strong>${esc(formatDateEs(chosenDate))}</strong> (fecha de Barcelona). El <strong>${esc(formatDateEs(retDate))}</strong> volverá automáticamente el horario habitual: «${esc(chosen.days_schedule)}».`;
+        }
+
+        const typedSched = inp.value.trim() || chosen.days_schedule;
+        const typedCond = condInp ? condInp.value.trim() : chosen.conditions;
+        const previewSvcs = svcs.map((s) => {
+          if (s.service_key !== chosen.service_key) return { ...s, active_exception: null };
+          if (scope === 'single_day') {
+            return {
+              ...s,
+              days_schedule: typedSched,
+              conditions: typedCond || s.conditions,
+              active_exception: {
+                date: chosenDate,
+                date_es: formatDateEs(chosenDate),
+                returns_on: retDate,
+                returns_on_es: formatDateEs(retDate),
+                schedule: typedSched,
+                regular_schedule: s.days_schedule,
+              },
+            };
+          }
+          return { ...s, days_schedule: typedSched, conditions: typedCond, active_exception: null };
+        });
+        if (previewBox) {
+          previewBox.innerHTML = `
+            <div style="font-weight:800; font-size:0.9rem; color:#00313b;">Vista previa: qué quedará publicado en la guía y el PDF ${scope === 'single_day' ? `el ${esc(formatDateEs(chosenDate))}` : '(horario habitual)'}:</div>
+            ${renderPublicPreviewHtml({ ...res, services: previewSvcs })}
+          `;
+        }
+      }
+
+      function syncSelectedService(res, svcs) {
+        const chosen = svcs.find((s) => s.service_key === sSel.value) || svcs[0];
+        if (!chosen) return;
+        const others = svcs.filter((s) => s.service_key !== chosen.service_key);
+        const othersTxt = others.length
+          ? `<br/><strong>Se conservan sin cambios:</strong> ${others.map((o) => `${esc(svcName(o.service_type))} (${esc(o.days_schedule)})`).join(' · ')}`
+          : '';
+        const excs = (res.service_exceptions || []).filter((e) => e.service_key === chosen.service_key);
+        const excsHtml = excs.length
+          ? `<div style="margin-top:6px;"><strong>Excepciones de un solo día activas en este servicio:</strong> ${excs.map((e) => `
+              <span class="badge badge-exc" style="margin-right:4px;">Solo ${esc(e.exception_date_es)}: ${esc(e.override_schedule)}</span>
+              <button type="button" class="btn btn-sm btn-ghost" style="min-height:26px; padding:2px 7px; font-size:0.78rem;" onclick="removeServiceException(${res.id}, '${esc(chosen.service_key)}', '${esc(e.exception_date)}')">Quitar excepción del ${esc(e.exception_date_es)}</button>
+            `).join(' ')}</div>`
+          : '';
+        info.innerHTML = `<strong>Horario habitual publicado de ${esc(svcName(chosen.service_type))}:</strong> ${esc(chosen.days_schedule)}<br/><strong>Condiciones actuales:</strong> ${esc(chosen.conditions || 'Sin requisitos especiales')}${othersTxt}${excsHtml}`;
+
+        const scope = currentScope();
+        const chosenDate = (dateInp && dateInp.value) || appState.barcelonaToday;
+        const matchEx = excs.find((e) => e.exception_date === chosenDate);
+        if (scope === 'single_day') {
+          inp.value = matchEx ? matchEx.override_schedule : '';
+          inp.placeholder = 'Ej.: De 14:37 h a 15:19 h (solo para ese día)';
+          if (condInp) condInp.value = (matchEx && matchEx.override_conditions) ? matchEx.override_conditions : (chosen.conditions || '');
+        } else {
+          inp.value = chosen.days_schedule || '';
+          inp.placeholder = 'Ej.: De lunes a viernes de 08:30 h a 12:30 h...';
+          if (condInp) condInp.value = chosen.conditions || '';
+        }
+        renderQuickPreview();
+      }
+
+      function syncServices() {
+        const res = activeList.find((r) => String(r.id) === rSel.value) || activeList[0];
+        if (!res) return;
+        const svcs = (res.services || []).filter((s) => s.is_active);
+        sSel.innerHTML = svcs.map((s) => `<option value="${esc(s.service_key)}">${esc(svcName(s.service_type))}</option>`).join('');
+        if (prevSkey && svcs.some((s) => s.service_key === prevSkey)) sSel.value = prevSkey;
+        syncSelectedService(res, svcs);
+      }
+
+      rSel.onchange = syncServices;
+      sSel.onchange = () => {
+        const { res, svcs } = currentResAndSvc();
+        if (res) syncSelectedService(res, svcs);
+      };
+      if (rSingle) rSingle.onchange = () => { const { res, svcs } = currentResAndSvc(); if (res) syncSelectedService(res, svcs); };
+      if (rRegular) rRegular.onchange = () => { const { res, svcs } = currentResAndSvc(); if (res) syncSelectedService(res, svcs); };
+      if (dateInp) dateInp.oninput = () => { const { res, svcs } = currentResAndSvc(); if (res) syncSelectedService(res, svcs); };
+      inp.oninput = renderQuickPreview;
+      if (condInp) condInp.oninput = renderQuickPreview;
+      syncServices();
+
+      async function submitQuickSchedule(mode) {
+        try {
+          const { res } = currentResAndSvc();
+          if (!res) return;
+          const scope = currentScope();
+          const newVal = inp.value.trim();
+          const newCond = condInp ? condInp.value.trim() : null;
+          if (!newVal) throw new Error('Escribe el horario antes de guardar.');
+          const chosenDate = (dateInp && dateInp.value) || appState.barcelonaToday;
+          const out = await api(`/api/admin/resources/${res.id}/quick-schedule`, {
+            method: 'POST',
+            body: JSON.stringify({
+              mode,
+              service_key: sSel.value,
+              schedule_scope: scope,
+              exception_date: scope === 'single_day' ? chosenDate : null,
+              days_schedule: newVal,
+              conditions: newCond,
+              expected_version: res.published_version,
+            }),
+          });
+          if (mode === 'draft') {
+            showToast(`Propuesta guardada en bandeja para revisar (${res.name}). La guía pública aún conserva el horario anterior.`);
+          } else if (scope === 'single_day') {
+            showToast(`Excepción publicada solo para el ${formatDateEs(chosenDate)} en ${res.name}. El ${formatDateEs(out.returns_on)} volverá automáticamente el horario habitual.`);
+          } else {
+            showToast(`Horario habitual corregido y publicado en mapa y PDF (${res.name}, v${out.published_version}). El resto de la ficha y servicios se conservan intactos.`);
+          }
+          await Promise.all([loadProposals(), loadCatalog(), loadHistory()]);
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      }
+
+      document.getElementById('qs-publish-now').onclick = () => submitQuickSchedule('publish');
+      document.getElementById('qs-save-draft').onclick = () => submitQuickSchedule('draft');
+    }
+
+    function renderCatalogList() {
+      const box = document.getElementById('catalog-list');
+      box.innerHTML = appState.resources.map((r) => `
+        <article class="resource-card ${r.is_social_services ? 'social-card' : ''}" style="${r.is_active ? '' : 'opacity:0.65; border-style:dashed;'}">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:flex-start;">
+            <div>
+              <span class="badge ${r.is_active ? 'badge-ok' : 'badge-diff'}">${r.is_active ? 'ACTIVO (Publicado)' : 'DESACTIVADO (Oculto sin borrar)'}</span>
+              ${r.is_social_services ? '<span class="badge">BLOQUE SERVICIOS SOCIALES</span>' : ''}
+              ${r.pending_proposals_count ? `<span class="badge badge-warn">${r.pending_proposals_count} cambio(s) pendiente(s)</span>` : ''}
+              <h3 style="margin:6px 0 2px;">${esc(r.name)}</h3>
+              <p class="meta-row" style="margin:0;"><strong>${esc(r.district)}</strong> · ${esc(r.address)}${r.transit ? ' (' + esc(r.transit) + ')' : ''}</p>
+              <p class="meta-row" style="margin:2px 0 0;">v${r.published_version} · Validado: ${esc(r.last_verified_at)} · Contacto público: ${esc(r.public_contact || 'Desconocido')}</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button type="button" class="btn btn-sm btn-primary" onclick="openResourceEditor(${r.id})">Editar / corregir ficha</button>
+              <a class="btn btn-sm btn-ghost" href="/entidad?recurso=${r.id}" target="_blank" rel="noopener">Enlace entidad</a>
+              <button type="button" class="btn btn-sm ${r.is_active ? 'btn-danger' : 'btn-ok'}" onclick="toggleResource(${r.id}, ${!r.is_active})">${r.is_active ? 'Desactivar' : 'Reactivar'}</button>
+            </div>
+          </div>
+
+          <div style="margin-top:8px;">
+            ${(r.services || []).map((s) => {
+              const excs = (r.service_exceptions || []).filter((e) => e.service_key === s.service_key);
+              return `
+              <div class="service-item" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center;">
+                <div>
+                  <span class="badge">${esc(svcName(s.service_type))}</span>
+                  <span class="badge ${s.is_active ? 'badge-ok' : 'badge-diff'}">${s.is_active ? 'Activo' : 'Desactivado'}</span>
+                  <strong>${esc(s.days_schedule)}</strong>
+                  <div class="meta-row">${esc(s.conditions)} · ${esc(womenLbl(s.women_adapted))} · ${esc(petsLbl(s.pets_allowed))}</div>
+                  ${excs.map((e) => `
+                    <div class="exc-return-note" style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                      <span>Solo el ${esc(e.exception_date_es)}: <strong>${esc(e.override_schedule)}</strong> (el ${esc(e.returns_on_es)} vuelve el habitual)</span>
+                      <button type="button" class="btn btn-sm btn-ghost" style="min-height:26px; padding:2px 7px; font-size:0.78rem;" onclick="removeServiceException(${r.id}, '${esc(s.service_key)}', '${esc(e.exception_date)}')">Quitar excepción</button>
+                    </div>
+                  `).join('')}
+                </div>
+                <button type="button" class="btn btn-sm btn-ghost" onclick="toggleService(${s.id}, ${!s.is_active})">${s.is_active ? 'Desactivar servicio' : 'Reactivar servicio'}</button>
+              </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="banner-internal">
+            <strong>SOLO USO INTERNO ARRELS:</strong> Contacto interno: ${esc(r.internal_contact || '—')} · Notas: ${esc(r.internal_notes || '—')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    async function toggleResource(id, is_active) {
+      try {
+        await api(`/api/admin/resources/${id}/toggle`, { method: 'POST', body: JSON.stringify({ is_active }) });
+        showToast(is_active ? 'Recurso reactivado en la guía pública y el PDF.' : 'Recurso desactivado sin borrarlo. Ya no aparece en la guía pública ni en el PDF.');
+        await Promise.all([loadCatalog(), loadHistory()]);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function toggleService(id, is_active) {
+      try {
+        await api(`/api/admin/services/${id}/toggle`, { method: 'POST', body: JSON.stringify({ is_active }) });
+        showToast(is_active ? 'Servicio reactivado.' : 'Servicio desactivado sin borrarlo.');
+        await Promise.all([loadCatalog(), loadHistory()]);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    function openResourceEditor(resourceId) {
+      const panel = document.getElementById('resource-editor-panel');
+      const existing = resourceId ? appState.resources.find((r) => r.id === resourceId) : null;
+      const draft = existing ? JSON.parse(JSON.stringify(existing)) : {
+        name: '', district: 'Ciutat Vella', address: '', transit: '', lat: 41.382, lon: 2.172,
+        public_contact: '', public_observations: '', is_social_services: false,
+        internal_contact: '', internal_notes: '',
+        services: [{ service_key: 'duchas', service_type: 'duchas', days_schedule: '', conditions: '', women_adapted: 'unknown', pets_allowed: 'unknown', is_active: true }],
+      };
+
+      panel.classList.remove('hidden');
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="margin:0;">${existing ? 'Editar ficha: ' + esc(existing.name) : 'Crear nuevo recurso'}</h3>
+          <button type="button" class="btn btn-sm btn-ghost" id="close-res-ed">Cerrar</button>
+        </div>
+        <div class="form-grid form-grid-2" style="margin-top:10px;">
+          <div class="field"><label>Nombre del recurso *</label><input id="re-name" value="${esc(draft.name)}" required /></div>
+          <div class="field"><label>Distrito *</label>
+            <select id="re-district">${DISTRICTS.map((d) => `<option value="${esc(d)}" ${d === draft.district ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select>
+          </div>
+          <div class="field"><label>Dirección</label><input id="re-address" value="${esc(draft.address)}" /></div>
+          <div class="field"><label>Cómo llegar (Metro/FGC)</label><input id="re-transit" value="${esc(draft.transit)}" /></div>
+          <div class="field"><label>Latitud (mapa BCN)</label><input id="re-lat" type="number" step="0.0001" value="${esc(draft.lat ?? 41.385)}" /></div>
+          <div class="field"><label>Longitud (mapa BCN)</label><input id="re-lon" type="number" step="0.0001" value="${esc(draft.lon ?? 2.173)}" /></div>
+          <div class="field"><label>Contacto público (vacío = Desconocido)</label><input id="re-contact" value="${esc(draft.public_contact)}" /></div>
+          <div class="field"><label>Observaciones públicas</label><input id="re-obs" value="${esc(draft.public_observations)}" /></div>
+        </div>
+        <label style="display:flex; gap:8px; align-items:center; margin:10px 0; font-weight:700;">
+          <input type="checkbox" id="re-social" ${draft.is_social_services ? 'checked' : ''} />
+          Incluir en bloque permanente de Servicios Sociales (siempre visible)
+        </label>
+
+        <div class="banner-internal">
+          <strong>Datos internos exclusivos de Arrels (NUNCA se muestran al público ni en el PDF):</strong>
+          <div class="form-grid form-grid-2" style="margin-top:8px;">
+            <div class="field"><label>Contacto interno de la entidad</label><input id="re-ic" value="${esc(draft.internal_contact)}" /></div>
+            <div class="field"><label>Notas internas de seguimiento</label><input id="re-in" value="${esc(draft.internal_notes)}" /></div>
+          </div>
+        </div>
+
+        <h4 style="margin:12px 0 6px;">Servicios que ofrece este recurso</h4>
+        <div id="re-svcs"></div>
+        <button type="button" class="btn btn-sm" id="re-add-svc">+ Añadir otro servicio</button>
+
+        <h4 style="margin:14px 0 4px;">Vista previa: qué quedará publicado en la guía y el PDF</h4>
+        <div id="re-live-preview"></div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; border-top:1.5px solid #c9c6bc; padding-top:12px;">
+          <button type="button" class="btn btn-ok" id="re-publish">Guardar y publicar ahora</button>
+          <button type="button" class="btn" id="re-draft">Guardar como borrador en bandeja (sin publicar)</button>
+        </div>
+      `;
+
+      const svcWrap = document.getElementById('re-svcs');
+      function renderReSvcs() {
+        svcWrap.innerHTML = draft.services.map((s, idx) => `
+          <div class="svc-editor-box">
+            <div class="form-grid form-grid-2">
+              <div class="field"><label>Tipo de servicio</label>
+                <select class="re-s-type">${SERVICE_OPTIONS.map(([k, l]) => `<option value="${k}" ${s.service_type === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
+              </div>
+              <div class="field"><label>Días y horario habitual</label><input class="re-s-sched" value="${esc(s.days_schedule)}" /></div>
+              <div class="field"><label>Condiciones de acceso</label><input class="re-s-cond" value="${esc(s.conditions)}" /></div>
+              <div class="form-grid form-grid-2">
+                <div class="field"><label>Mujeres</label>
+                  <select class="re-s-women">
+                    <option value="unknown" ${s.women_adapted === 'unknown' ? 'selected' : ''}>Desconocido</option>
+                    <option value="yes" ${s.women_adapted === 'yes' ? 'selected' : ''}>Sí</option>
+                    <option value="no" ${s.women_adapted === 'no' ? 'selected' : ''}>No</option>
+                  </select>
+                </div>
+                <div class="field"><label>Animales</label>
+                  <select class="re-s-pets">
+                    <option value="unknown" ${s.pets_allowed === 'unknown' ? 'selected' : ''}>Desconocido</option>
+                    <option value="yes" ${s.pets_allowed === 'yes' ? 'selected' : ''}>Sí</option>
+                    <option value="entrance" ${s.pets_allowed === 'entrance' ? 'selected' : ''}>En la entrada</option>
+                    <option value="no" ${s.pets_allowed === 'no' ? 'selected' : ''}>No</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+      renderReSvcs();
+
+      function readRePayload(mode) {
+        const svcs = Array.from(svcWrap.querySelectorAll('.svc-editor-box')).map((b, i) => ({
+          service_key: (draft.services[i] && draft.services[i].service_key) || (b.querySelector('.re-s-type').value + '-' + (i + 1)),
+          service_type: b.querySelector('.re-s-type').value,
+          days_schedule: b.querySelector('.re-s-sched').value,
+          conditions: b.querySelector('.re-s-cond').value,
+          women_adapted: b.querySelector('.re-s-women').value,
+          pets_allowed: b.querySelector('.re-s-pets').value,
+          is_active: (draft.services[i] && draft.services[i].is_active === false) ? false : true,
+        }));
+        return {
+          mode,
+          expected_version: existing ? existing.published_version : null,
+          name: document.getElementById('re-name').value,
+          district: document.getElementById('re-district').value,
+          address: document.getElementById('re-address').value,
+          transit: document.getElementById('re-transit').value,
+          lat: document.getElementById('re-lat').value,
+          lon: document.getElementById('re-lon').value,
+          public_contact: document.getElementById('re-contact').value,
+          public_observations: document.getElementById('re-obs').value,
+          is_social_services: document.getElementById('re-social').checked,
+          internal_contact: document.getElementById('re-ic').value,
+          internal_notes: document.getElementById('re-in').value,
+          services: svcs,
+        };
+      }
+
+      function updateRePreview() {
+        const prevEl = document.getElementById('re-live-preview');
+        if (!prevEl) return;
+        const p = readRePayload('publish');
+        prevEl.innerHTML = renderPublicPreviewHtml({ ...p, services: (p.services || []).filter((s) => s.is_active) });
+      }
+      panel.addEventListener('input', updateRePreview);
+      panel.addEventListener('change', updateRePreview);
+      updateRePreview();
+
+      document.getElementById('close-res-ed').addEventListener('click', () => panel.classList.add('hidden'));
+      document.getElementById('re-add-svc').addEventListener('click', () => {
+        draft.services = readRePayload('publish').services;
+        draft.services.push({ service_key: 'svc-' + (draft.services.length + 1), service_type: 'consigna', days_schedule: '', conditions: '', women_adapted: 'unknown', pets_allowed: 'unknown', is_active: true });
+        renderReSvcs();
+        updateRePreview();
+      });
+
+      async function saveRes(mode) {
+        try {
+          const payload = readRePayload(mode);
+          const url = existing ? `/api/admin/resources/${existing.id}` : '/api/admin/resources';
+          const method = existing ? 'PUT' : 'POST';
+          await api(url, { method, body: JSON.stringify(payload) });
+          panel.classList.add('hidden');
+          showToast(mode === 'draft' ? 'Borrador enviado a la bandeja de revisión sin modificar la guía pública.' : 'Ficha guardada y publicada en la guía digital y el PDF.');
+          await Promise.all([loadProposals(), loadCatalog(), loadHistory()]);
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      }
+      document.getElementById('re-publish').addEventListener('click', () => saveRes('publish'));
+      document.getElementById('re-draft').addEventListener('click', () => saveRes('draft'));
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // --- TAB 3: HISTORY & IMPORT ---
+    async function loadHistory() {
+      const data = await api('/api/admin/history');
+      const rows = data.history || [];
+      document.getElementById('history-table-wrap').innerHTML = `
+        <table class="diff-table">
+          <thead><tr><th>Fecha</th><th>Recurso</th><th>Versión</th><th>Acción</th><th>Persona</th><th>Detalle</th></tr></thead>
+          <tbody>
+            ${rows.map((h) => `
+              <tr>
+                <td>${esc(h.created_at)}</td>
+                <td><strong>${esc(h.resource_name)}</strong></td>
+                <td>v${esc(h.version_num)}</td>
+                <td><span class="badge">${esc(h.action)}</span></td>
+                <td>${esc(h.actor)}</td>
+                <td>${esc(h.summary)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // --- GLOBAL HANDLERS ---
+    document.getElementById('btn-fill-demo').addEventListener('click', () => {
+      document.getElementById('login-user').value = 'laura';
+      document.getElementById('login-pass').value = 'arrels2026';
+    });
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('login-error');
+      errBox.classList.add('hidden');
+      try {
+        await api('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({
+            username: document.getElementById('login-user').value,
+            password: document.getElementById('login-pass').value,
+          }),
+        });
+        await checkAuth();
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('btn-logout').addEventListener('click', async () => {
+      await api('/api/auth/logout', { method: 'POST' });
+      await checkAuth();
+    });
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        ['inbox', 'catalog', 'data'].forEach((t) => {
+          document.getElementById('tab-' + t).classList.toggle('hidden', btn.dataset.tab !== t);
+        });
+      });
+    });
+
+    document.getElementById('status-filter').addEventListener('change', loadProposals);
+    document.getElementById('btn-refresh-inbox').addEventListener('click', loadProposals);
+    document.getElementById('btn-new-resource').addEventListener('click', () => openResourceEditor(null));
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.onerror = () => reject(new Error('No se pudo leer el archivo seleccionado.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function runAssistedSourceStage(opts) {
+      const reportBox = document.getElementById('src-import-report');
+      reportBox.classList.add('hidden');
+      try {
+        const res = await api('/api/admin/import-source/stage', {
+          method: 'POST',
+          body: JSON.stringify(opts),
+        });
+        const itemsHtml = (res.items || []).map((it) => {
+          const actLbl = it.action === 'created_pending'
+            ? `Creada propuesta #${it.proposal_id} (pendiente)`
+            : (it.action === 'skipped_duplicate_pending'
+              ? `Omitida sin duplicar (ya pendiente en #${it.proposal_id})`
+              : (it.action === 'skipped_already_applied'
+                ? `Omitida sin duplicar (ya aprobada en #${it.proposal_id}; protege correcciones posteriores)`
+                : 'Sin cambios respecto a lo publicado'));
+          return `<li><strong>${esc(it.target_name)}</strong>${it.editorial_ref ? ` [Ref. ${esc(it.editorial_ref)}]` : ''}: ${esc(actLbl)}</li>`;
+        }).join('');
+        reportBox.className = 'banner banner-ok';
+        reportBox.innerHTML = `
+          <strong>Lectura completada (${esc(res.source_file)} · ${res.total_non_empty_rows} filas leídas · ${res.private_columns_omitted} columnas internas omitidas).</strong><br/>
+          Fichas publicadas: <strong>${res.resources_before} → ${res.resources_after}</strong> (0 cambios directos) ·
+          Servicios: <strong>${res.services_before} → ${res.services_after}</strong> ·
+          Propuestas pendientes: <strong>${res.pending_before} → ${res.pending_after}</strong>
+          (nuevas: <strong>${res.created}</strong>, duplicadas omitidas: <strong>${res.skipped_duplicate_pending}</strong>, ya aprobadas omitidas: <strong>${res.skipped_already_applied}</strong>).
+          <ul style="margin:6px 0 0 18px; padding:0;">${itemsHtml}</ul>
+        `;
+        reportBox.classList.remove('hidden');
+        showToast(
+          res.created > 0
+            ? `Se prepararon ${res.created} propuesta(s) pendiente(s) para revisión. La guía pública sigue sin cambios hasta que apruebes.`
+            : `Reimportación limpia: 0 duplicados y 0 propuestas redundantes creadas.`
+        );
+        await loadProposals();
+      } catch (err) {
+        reportBox.className = 'banner banner-warn';
+        reportBox.textContent = err.message;
+        reportBox.classList.remove('hidden');
+        showToast(err.message, true);
+      }
+    }
+
+    document.getElementById('btn-stage-uploaded-xlsx').addEventListener('click', async () => {
+      const xlsxInp = document.getElementById('src-xlsx-file');
+      if (!xlsxInp.files || !xlsxInp.files[0]) {
+        showToast('Selecciona primero un archivo Excel (.xlsx) o usa el botón de muestra local autorizada.', true);
+        return;
+      }
+      const xlsx_base64 = await fileToBase64(xlsxInp.files[0]);
+      const docxInp = document.getElementById('src-docx-file');
+      const docx_base64 = (docxInp.files && docxInp.files[0]) ? await fileToBase64(docxInp.files[0]) : '';
+      await runAssistedSourceStage({
+        xlsx_base64,
+        docx_base64,
+        filename: xlsxInp.files[0].name,
+        sample_scope: 'h2_sample',
+      });
+    });
+
+    document.getElementById('btn-stage-local-sample').addEventListener('click', async () => {
+      await runAssistedSourceStage({
+        use_local_authorized_sample: true,
+        sample_scope: 'h2_sample',
+      });
+    });
+
+    document.getElementById('btn-run-import').addEventListener('click', async () => {
+      const fileInput = document.getElementById('import-file');
+      if (!fileInput.files || !fileInput.files[0]) {
+        showToast('Selecciona primero un archivo JSON para importar.', true);
+        return;
+      }
+      try {
+        const text = await fileInput.files[0].text();
+        const catalog = JSON.parse(text);
+        const replace = document.getElementById('import-replace').checked;
+        const res = await api('/api/admin/import', { method: 'POST', body: JSON.stringify({ catalog, replace }) });
+        showToast(`Catálogo importado correctamente (${res.imported} recursos).`);
+        await Promise.all([loadCatalog(), loadHistory()]);
+      } catch (err) {
+        showToast('Error al importar JSON: ' + err.message, true);
+      }
+    });
+
+    checkAuth();
+  </script>
+</body>
+</html>
