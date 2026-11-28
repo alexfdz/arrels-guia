@@ -5,3 +5,10 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .idea/
+# Cloudflare Worker build output (scripts/deploy_worker.sh)
+node_modules/
+python_modules/
+.venv-workers/
+src/worker_data/
+pylock.toml
+.wrangler/

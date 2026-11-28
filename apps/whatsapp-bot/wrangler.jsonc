@@ -1,0 +1,19 @@
+{
+  // Experimental Cloudflare Python Worker for the bot; deploy with scripts/deploy_worker.sh.
+  "name": "guia-bot-py",
+  "main": "src/worker.py",
+  "compatibility_date": "2026-11-28",
+  "compatibility_flags": ["python_workers"],
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  // Bundle the HTML pages and the guide snapshot; by default only Python modules are uploaded.
+  "rules": [
+    { "type": "Data", "globs": ["**/*.json"], "fallthrough": true },
+    { "type": "Text", "globs": ["**/*.html"], "fallthrough": true }
+  ],
+  // Secrets (LLM_API_KEY, WHATSAPP_*) go in with `npx wrangler secret put`, never here.
+  "vars": {
+    "WEB_CHAT": "1",
+    "LLM_MODEL": "openai/gpt-oss-20b"
+  }
+}
