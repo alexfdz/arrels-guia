@@ -1,12 +1,23 @@
 """OpenAI-compatible model and speech-to-text clients (Groq by default; swap with env vars)."""
 
+import logging
 import os
 from dataclasses import dataclass
 from typing import Any
 
-from openai import OpenAI
+from openai import BadRequestError, OpenAI
 
+log = logging.getLogger(__name__)
 GROQ_BASE_URL = "https://api.groq.com/openai/v1"
+TOOL_REMINDER = (
+    "Solo existe la herramienta buscar_servicios. La respuesta final se escribe como texto JSON "
+    "en el contenido del mensaje, nunca como llamada a una herramienta."
+)
+
+
+def is_unknown_tool_call(error: BadRequestError) -> bool:
+    """Groq rejects a reply in which the model invents a tool (e.g. 'json')."""
+    return "tool call validation failed" in str(error)
 
 
 def required(name: str) -> str:
@@ -43,10 +54,28 @@ class OpenAICompatible:
         self.client = OpenAI(base_url=settings.base_url, api_key=settings.api_key, timeout=40)
 
     def complete(self, messages: list[dict[str, Any]], tools: list[dict]) -> dict[str, Any]:
+        """Ask for the next message; if the model invents a tool, remind it, then forbid tools."""
+        try:
+            return self.create(messages, tools, "auto")
+        except BadRequestError as error:
+            if not is_unknown_tool_call(error):
+                raise
+            log.warning("Model called a tool that does not exist; retrying with a reminder")
+        reminded = [*messages, {"role": "system", "content": TOOL_REMINDER}]
+        try:
+            return self.create(reminded, tools, "auto")
+        except BadRequestError as error:
+            if not is_unknown_tool_call(error):
+                raise
+            log.warning("Model invented a tool again; retrying with tools disabled")
+        return self.create(reminded, tools, "none")
+
+    def create(self, messages: list[dict[str, Any]], tools: list[dict], choice: str) -> dict:
         response = self.client.chat.completions.create(
             model=self.settings.model,
             messages=messages,  # ty: ignore[invalid-argument-type]  # plain dicts are accepted
             tools=tools,  # ty: ignore[invalid-argument-type]  # plain dicts are accepted
+            tool_choice=choice,  # ty: ignore[invalid-argument-type]  # "auto" or "none"
             temperature=0,
         )
         message = response.choices[0].message
