@@ -93,6 +93,37 @@ estimates. The choice now is one of approach within the challenge:
 - **Abandonment risk.** If nobody maintains the prototype afterwards, the value is lost (Q-0007).
 - **Start time:** 9:30 official (F-0057). The demo is at 17:10 and work must be saved at 16:45.
 
+## Costs (projection)
+
+The arrels-whatsapp session's projection (R-0089) is an estimate, not a measurement. All
+arithmetic and assumptions are in R-0089. Figures are EUR a month excluding VAT, assuming one
+bot reply per question:
+
+| Recommended setup | 1,000 q | 2,000 q | 8,000 q | 60,000 q |
+|---|---|---|---|---|
+| Without Meta's exemption | 10.36 | 27.74 | 131.98 | 1,035.45 |
+| With it (Q-0015) | 10.36 | 11.14 | 15.78 | 56.05 |
+
+- **The recommended setup** costs EUR 9.59 a month fixed:
+  - one small EU server for the bot, backoffice, API and database, with backups (F-0084);
+  - Groq paid from day one;
+  - a contract phone line;
+  - static hosting for the web, map and PDF.
+  The free tiers hold only for a pilot of about 1,000 questions a month (F-0068, F-0083).
+- **Where the money goes:** above 1,000 replies a month, WhatsApp is almost the whole bill:
+  88 % at 8,000 questions, 95 % at 60,000 (F-0071). The LLM is about USD 0.80 per 1,000
+  questions (F-0081); voice notes and hosting cost a few euros (F-0082, F-0084).
+- **Levers:**
+  - Meta's exemption (F-0078, F-0085).
+  - Sending professionals and volunteers to the web chat: moving 30 % of questions saves about
+    EUR 40 a month at 8,000.
+  - Keeping one message per reply: a second message would double the WhatsApp line.
+  - A cheaper model saves only a few euros, and answer quality matters more (F-0086).
+- **Foreign SIMs:** if 30 % of replies go abroad, the WhatsApp line changes by −24 % to +13 %
+  depending on the country (F-0078, Q-0016).
+- **Left out:** maintenance, estimated at 2–6 hours a month, which costs more than the bill at
+  low volume.
+
 ## Key resources
 
 R-0005 (registration and agenda), R-0006 (Meetup), R-0001 (event dossier), R-0008 (Arrels' note
@@ -102,7 +133,7 @@ dossier), R-0054 (Soliguia), R-0056…R-0061 (Open Data BCN datasets), R-0072 an
 guide), R-0075 (team Drive folder), R-0076 (Jotform export), R-0077 (2026 print guide), R-0078 (its
 Word manuscript), R-0080…R-0082 (WhatsApp channel: pricing, proposal, prototype), R-0083 (team
 backoffice API), R-0085 (stable URLs), R-0087 and R-0088 (PDF
-generator).
+generator), R-0089…R-0092 (costs and the bot's challenge).
 
 ## Allocation
 
@@ -150,4 +181,6 @@ generator).
 - 2026-11-28 — Bot tested as a Cloudflare Python Worker: too much CPU for the free plan
   (F-0073); usage log moved to D1 in that branch. Backoffice stack recorded (F-0074).
 - 2026-11-28 — PDF generator handoff consolidated (R-0087, R-0088, F-0075…F-0077, Q-0014).
+- 2026-11-28 — Platform costs and pricing consolidated from the arrels-whatsapp session (R-0089…
+  R-0092, F-0078…F-0086, Q-0015…Q-0018).
 - 2026-11-28 — KB translated to English (D-0004).

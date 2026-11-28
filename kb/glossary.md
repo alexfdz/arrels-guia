@@ -44,4 +44,5 @@ English meaning.
 | street count (recuento) | A night-time count, on a single night, of the people sleeping rough; Arrels' count is a minimum figure (F-0025) |
 | street guide "(Sobre)vivir en la calle en Barcelona" | Arrels' guide to direct-access resources; in Catalan "(Sobre)viure al carrer a Barcelona" (F-0017) |
 | street outreach team (equipo de calle) | Professionals and volunteers who visit people where they sleep to build a relationship |
+| WABA | WhatsApp Business Account: the Meta account that owns a business's WhatsApp numbers; an app must be subscribed to it to receive messages (F-0080) |
 | XAPSLL | Xarxa d'Atenció a Persones Sense Llar (network for the care of people experiencing homelessness): Barcelona's network of social organisations and the City Council (Ajuntament de Barcelona); it publishes the annual diagnosis (F-0027) |

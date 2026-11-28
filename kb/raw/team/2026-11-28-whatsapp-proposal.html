@@ -1,0 +1,486 @@
+<title>Guía de calle por WhatsApp</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+  /* Layout: one reading column like the unfolded paper guide; section titles are the guide's
+     maroon "pastillas"; the chat example sits beside the text on wide screens. */
+  :root {
+    --paper: #fbf8f8;
+    --ink: #1f1517;
+    --muted: #65575a;
+    --line: #e4d9db;
+    --granate: #7b1e2e;
+    --on-granate: #ffffff;
+    --tint: #f4e9eb;
+    --chat: #efe8e9;
+    --bubble-bot: #ffffff;
+    --bubble-user: #f4e3e6;
+    --font-display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Atkinson Hyperlegible", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #161113;
+      --ink: #f1eaeb;
+      --muted: #b6a7aa;
+      --line: #3b2e31;
+      --granate: #e39aa7;
+      --on-granate: #1c0d11;
+      --tint: #2a1c20;
+      --chat: #1e1719;
+      --bubble-bot: #2a2124;
+      --bubble-user: #3a242b;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #161113;
+    --ink: #f1eaeb;
+    --muted: #b6a7aa;
+    --line: #3b2e31;
+    --granate: #e39aa7;
+    --on-granate: #1c0d11;
+    --tint: #2a1c20;
+    --chat: #1e1719;
+    --bubble-bot: #2a2124;
+    --bubble-user: #3a242b;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.55;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 32px 64px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 56px; }
+  .col { max-width: 68ch; }
+
+  header { display: grid; gap: 14px; }
+  .tag {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--granate);
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-stretch: 80%;
+    font-weight: 800;
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    line-height: 1.02;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .lede { font-size: 1.15rem; margin: 0; max-width: 60ch; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin: 0; }
+
+  .summary {
+    border-top: 3px solid var(--granate);
+    border-bottom: 1px solid var(--line);
+    padding-block: 14px;
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+  }
+  .summary li { display: grid; grid-template-columns: 1.4em 1fr; gap: 8px; }
+  .summary li::before { content: "→"; color: var(--granate); font-weight: 700; }
+
+  section { display: grid; gap: 16px; }
+  h2 {
+    justify-self: start;
+    font-family: var(--font-display);
+    font-stretch: 85%;
+    font-weight: 800;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: var(--granate);
+    color: var(--on-granate);
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin: 0;
+    text-wrap: balance;
+  }
+  h3 { font-family: var(--font-display); font-size: 1.1rem; margin: 0; font-weight: 700; }
+  p { margin: 0; }
+  ul.plain, ol.plain { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+  a { color: var(--granate); text-underline-offset: 2px; overflow-wrap: anywhere; }
+  a:focus-visible { outline: 2px solid var(--granate); outline-offset: 2px; }
+  strong { font-weight: 700; }
+  .note { color: var(--muted); font-size: 0.92rem; }
+  .flag {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 1px solid var(--muted);
+    color: var(--muted);
+    border-radius: 4px;
+    padding: 0 5px;
+    white-space: nowrap;
+  }
+
+  .split { display: grid; gap: 28px; grid-template-columns: 1fr; align-items: start; }
+  .split > * { min-width: 0; }
+  @media (min-width: 900px) { .split { grid-template-columns: minmax(0, 1fr) 400px; } }
+
+  .chat {
+    background: var(--chat);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 14px;
+    display: grid;
+    gap: 10px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+  .chat-head {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+  }
+  .msg {
+    border-radius: 12px;
+    padding: 9px 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-width: 92%;
+    border: 1px solid var(--line);
+  }
+  .msg.user { background: var(--bubble-user); justify-self: end; }
+  .msg.bot { background: var(--bubble-bot); justify-self: start; }
+  .who { display: block; font-size: 0.75rem; color: var(--muted); font-weight: 700; margin-bottom: 2px; }
+  .chat .caption { font-size: 0.8rem; color: var(--muted); }
+
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; max-width: 560px; }
+  .flow li {
+    border: 1px solid var(--line);
+    background: var(--bubble-bot);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: grid;
+    grid-template-columns: 2em 1fr;
+    gap: 8px;
+    align-items: baseline;
+  }
+  .flow li + li { margin-top: 26px; position: relative; }
+  .flow li + li::before {
+    content: "↓";
+    position: absolute;
+    top: -24px;
+    left: 22px;
+    color: var(--granate);
+    font-weight: 700;
+  }
+  .flow .n { font-family: var(--font-display); font-weight: 800; color: var(--granate); }
+  .flow .who-does { display: block; font-size: 0.82rem; color: var(--muted); }
+  .flow li.key { border: 2px solid var(--granate); }
+
+  .guarantees { display: grid; gap: 12px; grid-template-columns: 1fr; margin: 0; padding: 0; list-style: none; }
+  @media (min-width: 720px) { .guarantees { grid-template-columns: 1fr 1fr; } }
+  .guarantees li { border-top: 1px solid var(--line); padding-top: 10px; min-width: 0; }
+  .guarantees b { display: block; font-family: var(--font-display); font-size: 1rem; margin-bottom: 2px; }
+
+  code, .mono { font-family: var(--font-mono); font-size: 0.85em; }
+  pre.mono {
+    background: var(--tint);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 0;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-variant-numeric: tabular-nums; font-size: 0.93rem; }
+  th, td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { font-family: var(--font-display); font-weight: 700; background: var(--tint); }
+  tbody tr.total td { font-weight: 700; border-top: 2px solid var(--ink); }
+  tbody tr.exempt td { background: var(--tint); }
+  td small { display: block; color: var(--muted); font-size: 0.8rem; }
+
+  .math { display: grid; gap: 6px; margin: 0; padding-left: 1.2em; }
+
+  .roadmap { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: step; }
+  .roadmap li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 2.2em 1fr;
+    gap: 10px;
+    align-items: baseline;
+  }
+  .roadmap li::before {
+    content: counter(step);
+    font-family: var(--font-display);
+    font-weight: 800;
+    color: var(--on-granate);
+    background: var(--granate);
+    border-radius: 999px;
+    width: 1.8em;
+    height: 1.8em;
+    display: grid;
+    place-items: center;
+    font-size: 0.9rem;
+  }
+  .roadmap .when { color: var(--muted); font-size: 0.9rem; }
+
+  .sources { display: grid; gap: 6px; margin: 0; padding-left: 1.2em; font-size: 0.9rem; }
+  footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); padding-top: 16px; }
+
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+
+<div class="wrap">
+
+  <header>
+    <span class="tag">#nadiedurmiendoenlacalle</span>
+    <h1>La guía de calle, por WhatsApp</h1>
+    <p class="lede">Una persona escribe o manda un audio a un número de WhatsApp de Arrels, en su idioma, y recibe los servicios de la guía que le sirven: dirección, metro, horario y enlace al mapa. El bot solo contesta con lo que está en la guía.</p>
+    <p class="meta">Propuesta para Arrels Fundació · Hack the Map · 28-11-2026 · Prototipo funcional con los 76 servicios de la guía 2026</p>
+  </header>
+
+  <ul class="summary col">
+    <li><span>Se usa sin instalar nada, sin registrarse y sin contraseña. Funciona por texto o nota de voz, en cualquier idioma.</span></li>
+    <li><span>La IA solo interpreta la pregunta y elige servicios. Nombre, dirección, metro y mapa salen siempre de la base de datos que valida Arrels.</span></li>
+    <li><span>No se guarda el número, el texto ni el audio. Solo queda una estadística anónima de qué se busca.</span></li>
+    <li><span>Coste: unos 0–2 € al mes hasta 1.000 respuestas. A partir de ahí, lo que más pesa es la tarifa de WhatsApp: 0,0166 € por respuesta a móviles españoles.</span></li>
+  </ul>
+
+  <section id="que-es">
+    <h2>Qué es</h2>
+    <div class="split">
+      <div class="col" style="display:grid; gap:14px">
+        <p>Es una forma más de consultar la guía de calle, conectada a la misma base de datos que el mapa y el PDF. Sirve a los dos perfiles que más la usan: la persona que vive en la calle y el educador o voluntario que la orienta.</p>
+        <p>La persona pregunta con sus palabras: «¿dónde me puedo duchar?», «desayuno cerca de Sants», o un audio en francés. El bot busca en la guía y responde con <strong>un solo mensaje</strong>. En el mensaje van hasta cuatro servicios, cada uno con su dirección, metro, horario, si es para mujeres (👩) o se puede ir con animal (🐕) y un enlace a Google Maps. Al final, siempre aparece Servicios Sociales (SOASS), como pide Arrels para el mapa y el PDF.</p>
+        <p>Si la persona no escribe en castellano, el horario se traduce. La traducción solo se acepta si conserva exactamente las mismas horas y números que el original. Si no, se muestra el texto original en castellano.</p>
+        <p class="note">El ejemplo de la derecha usa el formato real del prototipo y datos reales de la guía 2026. La frase de introducción y la traducción las escribe el modelo y pueden variar.</p>
+      </div>
+
+      <div class="chat" aria-label="Ejemplo de conversación">
+        <div class="chat-head">Guía de calle · Arrels</div>
+        <div class="msg user"><span class="who">Persona</span>Hola, ¿dónde me puedo duchar en Ciutat Vella? Voy con mi perro</div>
+        <div class="msg bot"><span class="who">Bot</span>Puedes ducharte en estos sitios de Ciutat Vella. En los dos puedes ir con tu perro.
+
+<strong>1. Arrels Fundació</strong>
+📍 c/ Riereta, 24 · 🚇 L2 y L3 Paral·lel
+🕒 Servicio de ducha de lunes a viernes de 9h a 12h y de 15:30h a 18:30h. También hay ropero. Servicio para personas con dificultades para acceder a los servicios municipales. Puedes entrar con tu perro. Si tienes bozal, tráelo.
+🐕
+🗺️ <a href="https://www.google.com/maps/search/?api=1&amp;query=41.37782%2C2.168806">https://www.google.com/maps/search/?api=1&amp;query=41.37782%2C2.168806</a>
+
+<strong>2. Hospital de campaña de Santa Anna</strong>
+📍 c/ Santa Anna, 29 · 🚇 L1 y L3 Plaza Catalunya
+🕒 Servicio de ducha y cambio de ropa para hombres los martes y jueves a las 15h, y para mujeres los viernes a las 15h. Tienes que pedir cita, los martes a las 9h. Si tienes un animal, puede quedarse en la entrada.
+🐕
+🗺️ <a href="https://www.google.com/maps/search/?api=1&amp;query=41.385646%2C2.171821">https://www.google.com/maps/search/?api=1&amp;query=41.385646%2C2.171821</a>
+
+🏛️ SOASS (Servicios Sociales) · Paseo Pujades, 29 · 🚇 L1 Arc de Triomf
+
+📘 Guía de calle de Arrels 2026 · arrelsfundacio.org/es/guia-practica</div>
+        <div class="msg user"><span class="who">Persona</span>🎤 Nota de voz · 0:05</div>
+        <div class="msg bot"><span class="who">Bot</span>🎙️ «Où est-ce que je peux me doucher à Ciutat Vella ?»
+
+Tu peux te doucher ici.
+
+<strong>1. Arrels Fundació</strong>
+📍 c/ Riereta, 24 · 🚇 L2 y L3 Paral·lel
+🕒 Douche du lundi au vendredi de 9h à 12h et de 15:30h à 18:30h. Il y a aussi un vestiaire. …
+…</div>
+        <p class="caption">Si el modelo hubiera escrito «de 9h à midi», el número 12 no coincidiría y se mostraría el horario original en castellano, marcado con 🇪🇸.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="por-que-whatsapp">
+    <h2>Por qué WhatsApp</h2>
+    <ul class="plain col">
+      <li><strong>Arrels ya lo usa.</strong> La guía 2026 invita a escribir por WhatsApp al equipo de abogadas de Arrels. El canal ya es conocido.</li>
+      <li><strong>No hay que instalar ni registrarse.</strong> Responde al criterio de Arrels de consultar sin registro. No hay cuenta ni contraseña que recordar.</li>
+      <li><strong>Notas de voz y cualquier idioma.</strong> El 2 % de las personas que duermen en la calle no sabe leer ni escribir y el 15 % no terminó primaria (informe n.º 6 de Arrels). La guía solo está al día en catalán y castellano.</li>
+      <li><strong>No depende del número.</strong> En un estudio en Los Ángeles, el 55 % de las personas sin hogar había cambiado de número en 3 meses. En Reino Unido, al 45 % le habían robado o había perdido el móvil. Como no hay cuenta ni historial, sirve cualquier móvil en cualquier momento.</li>
+      <li><strong>No sustituye al papel.</strong> Alrededor del 20 % de las personas usuarias del centro abierto de Arrels no tiene móvil, y más del 30 % de quienes lo tienen tiene problemas para cargarlo o conectarse. La guía impresa sigue siendo imprescindible. Un QR o enlace <code>wa.me</code> en el papel lleva a la información al día.</li>
+      <li><strong>Hay precedentes.</strong> Signpost (IRC) responde en 30 países, también por WhatsApp, con agentes de IA anclados a información local verificada y derivación a personal. El ayuntamiento de Bradford (Reino Unido) acepta notas de voz en su asistente de servicios sociales por WhatsApp.</li>
+    </ul>
+  </section>
+
+  <section id="como-funciona">
+    <h2>Cómo funciona</h2>
+    <ol class="flow" aria-label="Recorrido de un mensaje">
+      <li><span class="n">1</span><span>La persona escribe o manda un audio al número de Arrels.<span class="who-does">WhatsApp</span></span></li>
+      <li><span class="n">2</span><span>Meta entrega el mensaje a nuestro servidor, que comprueba la firma de Meta.<span class="who-does">WhatsApp Cloud API → webhook</span></span></li>
+      <li><span class="n">3</span><span>Si es un audio, se transcribe y se descarta.<span class="who-does">Voz a texto (Whisper)</span></span></li>
+      <li class="key"><span class="n">4</span><span>El modelo solo interpreta la pregunta y decide los filtros de búsqueda.<span class="who-does">Modelo de lenguaje, sin internet</span></span></li>
+      <li class="key"><span class="n">5</span><span>Se busca en la base de datos de la guía, solo en fichas publicadas y validadas por Arrels.<span class="who-does">Backoffice del reto (bloque 1)</span></span></li>
+      <li><span class="n">6</span><span>El modelo elige los servicios. El servidor monta la respuesta con los datos y comprueba la traducción.<span class="who-does">Servidor</span></span></li>
+      <li><span class="n">7</span><span>Se envía un único mensaje con la respuesta.<span class="who-does">WhatsApp</span></span></li>
+    </ol>
+  </section>
+
+  <section id="garantias">
+    <h2>Solo responde con la guía</h2>
+    <p class="col">Las garantías no dependen de que el modelo obedezca, sino de cómo está construido el sistema. Aunque el modelo se equivocara, no tiene forma de enviar un servicio, una dirección o un horario que no estén en la guía.</p>
+    <ul class="guarantees">
+      <li><b>Sin internet ni conocimiento propio</b>El modelo solo puede llamar a una herramienta, <code>buscar_servicios</code>, con filtros cerrados: categoría, etiqueta, distrito, solo mujeres, con animales o nombre. Un valor fuera de la lista se rechaza.</li>
+      <li><b>Identificadores comprobados</b>El modelo devuelve identificadores de servicios. El servidor descarta cualquiera que la búsqueda no haya devuelto en ese mismo mensaje.</li>
+      <li><b>Los datos los pone el servidor</b>Nombre, dirección, metro y enlace al mapa se copian del dato. El modelo nunca los escribe.</li>
+      <li><b>Traducción con control de números</b>La traducción del horario y las condiciones solo se acepta si contiene exactamente los mismos números que el original. Si no, va el original en castellano. Es la respuesta a la petición de Arrels de que la traducción de horarios y requisitos sea fiable.</li>
+      <li><b>Introducción sin cifras</b>La frase que escribe el modelo se descarta si contiene números, porque podría ser una hora o un teléfono inventados.</li>
+      <li><b>Fuera de ámbito y emergencias</b>Si la pregunta no trata de la guía, contesta con una frase corta más Arrels y el SOASS. Si hay riesgo inmediato, empieza con 🚨 112.</li>
+      <li><b>Instrucciones que no cuentan</b>Ignora mensajes que intenten cambiar sus reglas. Si el modelo no devuelve una respuesta válida, se envía una respuesta segura por defecto.</li>
+      <li><b>Probado</b>29 tests automáticos cubren estas reglas. Además, hay como máximo 4 servicios y 3 rondas de búsqueda por mensaje.</li>
+    </ul>
+  </section>
+
+  <section id="privacidad">
+    <h2>Privacidad</h2>
+    <ul class="plain col">
+      <li><strong>Sin memoria.</strong> Cada mensaje se responde por separado.</li>
+      <li><strong>No se guarda nada personal.</strong> El número de teléfono solo se usa para contestar. El texto no se guarda. El audio se descarga, se transcribe y se descarta. El número nunca se envía al modelo de IA.</li>
+      <li><strong>No se usa la ubicación.</strong> Si alguien comparte su ubicación, el bot no la usa y le pide el barrio o la estación de metro.</li>
+      <li><strong>Estadística anónima para Arrels.</strong> Por cada mensaje queda una línea sin número ni texto. Sirve para ver qué necesidades se consultan, en qué distritos, en qué idiomas y qué preguntas se quedan sin respuesta en la guía.</li>
+    </ul>
+    <pre class="mono col">{"dia": "2026-11-28", "canal": "voz", "idioma": "fr", "tipo": "respuesta",
+ "busquedas": [{"categoria": "higiene", "etiqueta": "ducha", "distrito": "Ciutat Vella"}],
+ "servicios_mostrados": 2}</pre>
+    <ul class="plain col">
+      <li><strong>Meta</strong> actúa como encargado del tratamiento y Arrels como responsable. Meta conserva los mensajes hasta 30 días. Hay dos opciones, y hay que elegir una <em>antes</em> de registrar el número definitivo:
+        <ul class="plain">
+          <li>Guardarlos solo en la UE (Alemania) una vez procesados.</li>
+          <li>«Sin almacenamiento»: como mucho 1 hora. Si el servidor está caído más de una hora, esos mensajes se pierden.</li>
+        </ul>
+      </li>
+      <li><strong>Proveedor de IA</strong> sin entrenamiento con los datos. Las condiciones de Meta prohíben usar datos de WhatsApp para entrenar modelos.
+        <ul class="plain">
+          <li>Groq, el del prototipo, no conserva las peticiones por defecto, salvo registros temporales de soporte o abuso de hasta 30 días. Permite activar retención cero. Lo que guarda está en EE. UU.</li>
+          <li>Claude no usa los datos de la API para entrenar, pero no ofrece proceso en la UE.</li>
+          <li>Si se exige proceso en Europa, Mistral es la alternativa <span class="flag">precio sin verificar</span>.</li>
+        </ul>
+      </li>
+      <li><strong>Antes de abrirlo al público:</strong> una evaluación de impacto (EIPD) y los contratos de encargado con Meta, el proveedor de IA y el alojamiento. Es una población vulnerable y la gente puede contar en sus mensajes cosas de salud o de violencia.</li>
+    </ul>
+  </section>
+
+  <section id="costes">
+    <h2>Costes</h2>
+    <p class="col">Precios consultados el 28-11-2026. El coste de WhatsApp es por cada mensaje que envía el bot, y depende del país del móvil que lo recibe. Los mensajes que recibe Arrels son gratis.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Al mes</th><th scope="col">1.000 respuestas</th><th scope="col">3.000 respuestas</th><th scope="col">10.000 respuestas</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>WhatsApp, móviles +34<small>1.000 gratis al mes por número; después, 0,0166 € cada una</small></td><td>0 €</td><td>33,20 €</td><td>149,40 €</td></tr>
+          <tr><td>IA · Groq, plan gratuito<small>Unas 60–80 preguntas al día (medido el 28-11-2026)</small></td><td>0 €</td><td>No llega: ≈100 al día</td><td>No llega: ≈330 al día</td></tr>
+          <tr><td>IA · Groq de pago<small>gpt-oss-120b, el modelo del prototipo</small></td><td>1,34 $</td><td>4,02 $</td><td>13,42 $</td></tr>
+          <tr><td>IA · Claude Haiku 5.5</td><td>0,94 $</td><td>2,82 $</td><td>9,43 $</td></tr>
+          <tr><td>Voz a texto · Groq Whisper turbo<small>Si el 30 % de los mensajes son audios de 20 s</small></td><td>0,07 $</td><td>0,20 $</td><td>0,67 $</td></tr>
+          <tr><td>Alojamiento<small>Plan gratuito de Google Cloud Run o Cloudflare Workers</small></td><td>0 €</td><td>0 €</td><td>0 €</td></tr>
+          <tr class="total"><td>Total aproximado</td><td>0–2 €</td><td>33–38 €</td><td>150–165 €</td></tr>
+          <tr class="exempt"><td>Total si Meta exime a Arrels<small>Exención para ONG hasta el 31-12-2027</small></td><td>0–2 €</td><td>0–5 €</td><td>1–15 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="math col">
+      <li>WhatsApp: (respuestas − 1.000) × 0,0166 €. Con 3.000: 2.000 × 0,0166 = 33,20 €. Con 10.000: 9.000 × 0,0166 = 149,40 €.</li>
+      <li>A móviles extranjeros se paga la tarifa de su país. Por ejemplo, 0,0190 € para Marruecos y 0,0239 € para Rumanía.</li>
+      <li>IA: cada respuesta son dos llamadas al modelo, con unos 7.030 tokens de entrada y 480 de salida. Con Haiku 5.5 sale 7.030 × 0,10 $/M + 480 × 0,50 $/M = 0,00094 $ por respuesta. Es una estimación prudente: medido con el prototipo el 28-11-2026, un saludo gasta unos 1.200 tokens y una pregunta con búsqueda entre 2.300 y 4.000, así que el coste real es menor.</li>
+      <li>Plan gratuito de Groq (límites de la cuenta del prototipo, 28-11-2026): con gpt-oss-120b, 200.000 tokens al día, 8.000 por minuto y 1.000 peticiones al día. A 2.500–3.500 tokens por pregunta salen unas 60–80 preguntas al día (unas 2.000 al mes) y 2–3 por minuto en un pico. La transcripción (whisper-large-v3-turbo) permite 2.000 audios y 8 horas de audio al día. Da para un piloto; para más uso, el plan de pago o Haiku cuestan céntimos.</li>
+      <li>Voz: 3.000 mensajes × 30 % × 20 s = 300 min = 5 h × 0,04 $/h = 0,20 $.</li>
+      <li>En el total, los precios de IA en dólares se suman como si fueran euros. Es una aproximación.</li>
+    </ul>
+    <ul class="plain col">
+      <li><strong>Exención para ONG.</strong> Meta mantiene gratis las respuestas, sin límite, hasta el 31-12-2027 para las organizaciones sin ánimo de lucro que ella misma identifica. Todavía no se puede solicitar: Meta dice que está preparando el procedimiento.</li>
+      <li><strong>Qué abarata:</strong>
+        <ul class="plain">
+          <li>Un solo mensaje por respuesta: cada pin de ubicación, imagen o audio extra se cobra aparte.</li>
+          <li>Respuestas completas, para que no haga falta volver a preguntar.</li>
+          <li>Ningún mensaje iniciado por Arrels, porque las plantillas se pagan.</li>
+          <li>Un piloto cabe en las 1.000 respuestas gratuitas.</li>
+        </ul>
+      </li>
+      <li><strong>Sin intermediarios.</strong> Twilio cobra 0,005 $ más por mensaje, enviado o recibido, y 360dialog, 49 € por número al mes. Conectando directamente con Meta solo se pagan las tarifas de Meta.</li>
+      <li><strong>Toda la plataforma.</strong> La proyección completa, con el backoffice, la web, el PDF, el alojamiento y el número para 1.000, 2.000, 8.000 y 60.000 preguntas al mes, está en <a href="https://claude.ai/artifact/K3SDYSde5bJ41bNZ4Lb14h">Proyección de costes</a>.</li>
+    </ul>
+  </section>
+
+  <section id="bloques">
+    <h2>Conexión con los otros bloques</h2>
+    <ul class="plain col">
+      <li><strong>Backoffice (bloque 1).</strong> El bot lee solo las fichas publicadas. Cuando Arrels valida un cambio, el mapa, el PDF y WhatsApp lo muestran a la vez, sin traspasar información a mano. Hoy lee una copia de la guía 2026 con los campos que necesitaría del export: <code>id, name, category, address, transit, text, women, pets, tags, lat, lon, district</code>.</li>
+      <li><strong>PDF (bloque 3).</strong> WhatsApp admite documentos PDF de hasta 100 MB. El bot podría enviar la guía personalizada con los servicios que ha encontrado.</li>
+      <li><strong>Papel y web.</strong> Un QR o enlace <code>wa.me</code> en la guía impresa y en la página de la guía práctica lleva al chat. Así el papel conecta con la información actualizada, como pide Arrels.</li>
+    </ul>
+  </section>
+
+  <section id="que-necesita-arrels">
+    <h2>Qué necesita Arrels</h2>
+    <ul class="plain col">
+      <li><strong>Cuenta de Meta Business y una app de WhatsApp.</strong> Para responder a quien escribe primero no hace falta verificar la empresa. Verificarla permite registrar más de 2 números y quizá ayude a que Meta la reconozca como ONG <span class="flag">sin verificar</span>.</li>
+      <li><strong>Un número propio dedicado.</strong> Sirve una SIM nueva, o un fijo (Meta lo permite, aunque no lo recomienda). No conviene usar el número de las abogadas: un número que ya está en WhatsApp hay que borrarlo antes de la app, salvo que se contrate un proveedor intermediario.</li>
+      <li><strong>Un método de pago en Meta,</strong> si se superan las 1.000 respuestas al mes. Sin él, el bot deja de responder cuando se acaba el tramo gratuito.</li>
+      <li><strong>Una clave de un proveedor de IA</strong> que no entrene con los datos, y alojamiento gratuito. Cloudflare ofrece su plan Business gratis a organizaciones de la sociedad civil (Project Galileo).</li>
+      <li><strong>Mantenimiento casi nulo.</strong> Los datos vienen del backoffice, así que no hay que actualizar el bot cuando cambia la guía. Basta con revisar la estadística cada mes y actualizar el código de vez en cuando. El código está documentado y probado para que otro equipo pueda continuarlo.</li>
+    </ul>
+  </section>
+
+  <section id="riesgos">
+    <h2>Riesgos y límites</h2>
+    <ul class="plain col">
+      <li><strong>Idiomas con peor transcripción.</strong> Whisper cubre castellano, catalán, árabe, rumano, urdu, inglés y francés, pero no wolof ni bambara, y el darija probablemente se transcriba mal <span class="flag">sin verificar</span>. Por eso el bot repite lo que ha entendido («🎙️ «…»»), y la persona puede corregir o escribir.</li>
+      <li><strong>Política de IA de Meta.</strong> Las condiciones de Meta restringen los asistentes de IA de propósito general cuando la IA es el producto principal. En la UE, esa restricción está suavizada por medidas cautelares de la Comisión Europea. Aquí la IA es accesoria, porque el servicio es la guía. Aun así, Meta decide «a su discreción» y no hay una frase que permita expresamente los bots de atención. Hay que vigilar los cambios.</li>
+      <li><strong>Coste si crece el uso.</strong> Sin exención, con 10.000 respuestas al mes son unos 150 €.</li>
+      <li><strong>No sustituye la atención humana.</strong> Cada respuesta muestra el SOASS y, si no hay resultados, también Arrels. El papel sigue siendo necesario.</li>
+      <li><strong>Calidad de los datos.</strong> El bot es tan fiable como la guía. Si una dirección o un horario están mal en la ficha, el bot lo repetirá. La validación de Arrels es lo que lo protege.</li>
+      <li><strong>Horarios en texto libre.</strong> Hoy el modelo traduce el horario con el control de números. Siguiente paso: horarios estructurados para saber qué está abierto ahora y traducirlos con plantillas revisadas, sin modelo.</li>
+      <li><strong>Nombres de usuario en WhatsApp.</strong> En 2026 WhatsApp introduce nombres de usuario, y entonces no llega el número. Habrá que responder con el identificador que Meta da por empresa.</li>
+      <li><strong>La demo de hoy es limitada.</strong> Usa el número de prueba de Meta, que solo llega a unos pocos móviles registrados (5, según documentación antigua) <span class="flag">sin verificar</span>.</li>
+    </ul>
+  </section>
+
+  <section id="hoja-de-ruta">
+    <h2>Hoja de ruta</h2>
+    <ol class="roadmap col">
+      <li><span><strong>Demo con el número de prueba</strong> y la guía 2026. <span class="when">Hoy</span></span></li>
+      <li><span><strong>Conectar al export del backoffice,</strong> solo con fichas publicadas.</span></li>
+      <li><span><strong>Batería de 150–300 preguntas revisadas con Arrels:</strong> idiomas, distritos, mujeres, animales, fuera de ámbito e intentos de manipulación. Se comprueba de forma automática que solo salen servicios esperados.</span></li>
+      <li><span><strong>Piloto con educadores y voluntariado,</strong> que ya orientan con la guía (1.101 personas orientadas en 2025).</span></li>
+      <li><span><strong>Abrir a personas usuarias,</strong> empezando por quienes van al centro abierto, con acompañamiento.</span></li>
+      <li><span><strong>Número definitivo,</strong> QR en la guía impresa y en la web, y solicitud de la exención de Meta en cuanto exista el procedimiento.</span></li>
+    </ol>
+  </section>
+
+  <section id="fuentes">
+    <h2>Fuentes</h2>
+    <ul class="sources col">
+      <li>Meta, <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing">Pricing on the WhatsApp Business Platform</a> (actualizado 18-11-2026) y tarifas en EUR vigentes desde el 01-10-2026.</li>
+      <li>Meta, <a href="https://www.facebook.com/legal/Meta-Terms-for-WhatsApp-Business-Platform">Meta Terms for WhatsApp Business Platform</a>, §4.7 (modificado 23-09-2026).</li>
+      <li>Meta, <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/ai-providers">AI Providers</a> (15-10-2026); Comisión Europea, <a href="https://ec.europa.eu/commission/presscorner/detail/en/ip_26_1276">IP/26/1276</a> (09-06-2026).</li>
+      <li>Meta, <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits">Messaging limits</a> (21-05-2026) y <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/phone-numbers">Business phone numbers</a> (19-11-2026).</li>
+      <li>Meta, <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/data-privacy-and-security">Data privacy and security</a> (16-06-2026), <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/local-storage">Local storage</a> y <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/no-storage">No storage</a> (21-05-2026), <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/business-scoped-user-ids">Business-scoped user IDs</a> (05-11-2026).</li>
+      <li>Anthropic, <a href="https://platform.claude.com/docs/en/about-claude/pricing">precios de Claude</a>; Groq, <a href="https://console.groq.com/docs/models">modelos y precios</a> y <a href="https://console.groq.com/docs/your-data">datos en GroqCloud</a> (consultados 28-11-2026).</li>
+      <li>Google Cloud, <a href="https://docs.cloud.google.com/free/docs/free-cloud-features">plan gratuito</a>; Cloudflare, <a href="https://developers.cloudflare.com/workers/platform/limits/">límites de Workers</a> y <a href="https://www.cloudflare.com/galileo/">Project Galileo</a>; Google, <a href="https://developers.google.com/maps/documentation/urls/get-started">Maps URLs</a> (consultados 28-11-2026).</li>
+      <li><a href="https://www.twilio.com/en-us/whatsapp/pricing">Twilio</a> (septiembre de 2026) y <a href="https://360dialog.com/pricing">360dialog</a> (27-11-2026).</li>
+      <li>Rest of World, <a href="https://restofworld.org/2026/irc-signpost-humanitarian-ai-refugee-assistance/">sobre Signpost (IRC)</a> (28-04-2026); LGA, <a href="https://www.local.gov.uk/case-studies/bradford-council-supporting-asc-front-door-ai-digital-assistants">Bradford Council</a>.</li>
+      <li>Arrels Fundació, <a href="https://img.arrelsfundacio.org/wp-content/uploads/2026/07/20260520-arrels-informe-2025-v5-comprimido.pdf">Viure al carrer a Barcelona, n.º 6</a> (2026); betevé, <a href="https://beteve.cat/societat/ajuntament-implanta-avisos-sms-persones-sense-domicili-fix/">avisos por SMS</a> (encuesta interna de Arrels sobre móviles); Rhoades et al., <a href="https://pubmed.ncbi.nlm.nih.gov/31097900/">Los Ángeles</a> (2017); Groundswell, <a href="https://groundswell.org.uk/wp-content/uploads/2018/10/Lemos-Crane-TrendsandFriends-Brief-Reader-2015.pdf">Trends and Friends</a> (2015).</li>
+      <li>Guía del reto Hack the Map (Arrels y Capitole, 28-11-2026) y guía de calle de Arrels, edición 2026.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Prototipo hecho en el hackathon Hack the Map, el 28-11-2026, para Arrels Fundació, con instrucciones de puesta en marcha y tests. #nadiedurmiendoenlacalle
+  </footer>
+</div>

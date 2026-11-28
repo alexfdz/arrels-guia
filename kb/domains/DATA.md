@@ -127,6 +127,11 @@ already reads it on every message and says the hours are unverified when it is d
 - The channel inherits the phone limits above (F-0033, F-0050).
 - The user's number is personal data that passes through Meta. Inference: store no
   conversations, only aggregate counts (F-0062, D-0002).
+- Meta's terms bar AI-first providers and training on WhatsApp data (F-0079). Inference: a
+  closed-domain bot about the guide uses AI incidentally.
+- Setting it up with Meta has traps: publish the app, subscribe it to the WhatsApp Business
+  Account, and choose the storage option before registering the number (F-0080).
+- The full cost picture is in the project page's Costs section (R-0089).
 
 **The PDF generator** (R-0087, R-0088, F-0075, F-0076): one call turns a JSON snapshot of the
 guide into the printable PDF, with filters and the mandatory Social Services always included.
@@ -190,6 +195,10 @@ WhatsApp with an agent limited to its content (I-0012).
 **R-0087 · PDF generator handoff** and **R-0088 · its repository** — the contract of the
 printable-guide generator: request schema, filters, mandatory Social Services, errors and
 limits (F-0075…F-0077).
+
+**R-0089 · Cost projection**, **R-0090 · cost research notes**, **R-0091 · cost note** and
+**R-0092 · bot challenge results** — what the platform would cost and how well the bot answers
+(F-0078…F-0086).
 
 **R-0083 · Team backoffice API** — the live single source of truth the other outputs read
 (F-0070); access in `sources.md`.
@@ -268,3 +277,4 @@ model and maintenance (F-0049).
 | 2026-11-28 | Added the team's backoffice API (R-0083, F-0070). |
 | 2026-11-28 | Verified the WhatsApp rates for Spain and the prototype's live link to the backoffice (R-0084, F-0071, F-0072). |
 | 2026-11-28 | Added the PDF generator and its vocabulary gap with the backoffice (R-0087, R-0088, F-0075…F-0077, Q-0014); reformatted the WhatsApp paragraph. |
+| 2026-11-28 | Added Meta's terms and set-up traps, and pointed to the cost projection (R-0089…R-0092, F-0078…F-0086). |
