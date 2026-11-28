@@ -85,7 +85,7 @@ of 2026-11-13), R-0009 (street guide), R-0013 (hostile architecture map), R-0018
 2026), R-0034 (Social Services facilities, Open Data BCN), R-0053 (data and tools
 dossier), R-0054 (Soliguia), R-0056…R-0061 (Open Data BCN datasets), R-0072 and R-0079 (challenge
 guide), R-0075 (team Drive folder), R-0076 (Jotform export), R-0077 (2026 print guide), R-0078 (its
-Word manuscript).
+Word manuscript), R-0080…R-0082 (WhatsApp channel: pricing, proposal, prototype).
 
 ## Allocation
 
@@ -120,4 +120,6 @@ Word manuscript).
 - 2026-11-28 — Repo made private (D-0003, supersedes D-0001); privacy red line D-0002 accepted. Datasets downloaded and normalised to GeoJSON (F-0052…F-0055).
 - 2026-11-28 — Challenge presented at 10:10 (R-0072, F-0056…F-0062). Team Drive folder registered
   with the challenge materials (R-0075…R-0079, F-0063…F-0067).
+- 2026-11-28 — WhatsApp channel proposal registered from the arrels-whatsapp session (I-0012,
+  R-0080…R-0082, F-0068, F-0069).
 - 2026-11-28 — KB translated to English (D-0004).

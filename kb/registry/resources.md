@@ -95,6 +95,9 @@ Web sources: `date` is the publication or last-update date when visible, `—` w
 | R-0077 | Guia de carrer_br.pdf — *(Sobre)vivir en la calle en Barcelona. Mapa práctico de recursos*, edición 2026 (print version) | Arrels Fundació | 2026-11-28 | doc | hack-the-map-2026, ARRELS, DATA | — | <https://drive.google.com/file/d/1F0YOk-dlXJEOBZ9Ty9wAMYOnKRdWqEzL/view>; local copy in `raw/web/drive/2026-11-28/` (gitignored) |
 | R-0078 | ES_GuiaCarrer_2026.docx (Word manuscript of the 2026 print guide, with layout notes) | Arrels Fundació | 2026-11-28 | doc | hack-the-map-2026, ARRELS, DATA | — | <https://drive.google.com/file/d/1ILq_Tl6zKGK2P-2TupCIkjL4PoyccQ2J/view>; local copy in `raw/web/drive/2026-11-28/` (gitignored) |
 | R-0079 | EN Hack-the-Map_Arrels-Challenge_Street-Guide_EN.pdf (English version of the challenge guide R-0072, without the event-day page) | Capitole Consulting / Arrels Fundació | 2026-11-28 | doc | hack-the-map-2026 | — | <https://drive.google.com/file/d/1tTF5u3ICGWEpdVitCWx5XBP5JvGEKrs1/view>; local copy in `raw/web/drive/2026-11-28/` (gitignored) |
+| R-0080 | WhatsApp Business Platform pricing (Meta for Developers) | Meta | 2026-11-28 | web | DATA, hack-the-map-2026 | — | <https://developers.facebook.com/docs/whatsapp/pricing>; read 2026-11-28; the page shows no "last updated" date; per-country rates are in the linked rate cards |
+| R-0081 | Proposal: consult the street guide over WhatsApp with an LLM agent limited to the guide | Claude (arrels-whatsapp session) for M-0001 | 2026-11-28 | doc | hack-the-map-2026, DATA | — | <https://claude.ai/artifact/V7XvYtBjGJn3zA811rAmco> (private claude.ai artifact) |
+| R-0082 | arrels-whatsapp prototype (Python): the WhatsApp channel of R-0081 | Claude (arrels-whatsapp session) for M-0001 | 2026-11-28 | repo | hack-the-map-2026, DATA | — | `~/projects/personal/arrels-whatsapp` on the owner's Mac (local git repo, no remote) |
 
 ## Relations
 

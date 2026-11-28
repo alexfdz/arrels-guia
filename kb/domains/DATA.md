@@ -109,6 +109,14 @@ verification; a lightweight website that works offline; geolocation computed on 
 printable output from the same database (I-0009). The challenge names five user profiles, from the
 person living on the street to the Arrels staff who maintain the guide (F-0060).
 
+**A WhatsApp channel** (I-0012; proposal R-0081, prototype R-0082): Arrels already gives
+service users a WhatsApp line to its lawyers (F-0069). For an NGO that only answers inbound questions, the
+cost is low: incoming messages are free, and so are the first 1,000 replies a month per number;
+after that replies are charged, writing first or outside the 24-hour window needs paid templates,
+and the nonprofit exemption cannot be requested yet (F-0068). The channel inherits the phone
+limits above (F-0033, F-0050), and the user's number is personal data that passes through Meta;
+inference: store no conversations, only aggregate counts (F-0062, D-0002).
+
 ## What is decided here
 
 | | |
@@ -145,6 +153,11 @@ connected blocks and the full circuit the demo must show (F-0056, F-0061, F-0062
 
 **R-0077 · 2026 print guide** and **R-0078 · its Word manuscript** — the print output to generate
 and the manual process it replaces (F-0066, F-0067).
+
+**R-0080 · WhatsApp pricing** — the cost model of a WhatsApp channel (F-0068).
+
+**R-0081 · WhatsApp channel proposal** and **R-0082 · its prototype** — consulting the guide over
+WhatsApp with an agent limited to its content (I-0012).
 
 **R-0003 · Dossier: basic services and guide** — the detailed source: structure of the guide,
 quality, digitisation effort and comparison with other sources.
@@ -216,3 +229,4 @@ model and maintenance (F-0049).
 | 2026-11-28 | Added data quality findings F-0052…F-0055 from the local GeoJSON conversion. |
 | 2026-11-28 | Translated to English; domain code renamed from DATOS to DATA (D-0004). |
 | 2026-11-28 | Added the challenge's seed data from the team Drive folder (R-0072, R-0075…R-0079, F-0063…F-0067); removed Q-0002 and Q-0012, now answered. |
+| 2026-11-28 | Added the WhatsApp channel proposal with its cost and precedent (I-0012, R-0080…R-0082, F-0068, F-0069). |
