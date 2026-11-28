@@ -88,7 +88,9 @@ async def receive(request: Request, background: BackgroundTasks) -> dict[str, bo
     log.info("Webhook call with %d user message(s)", len(messages))
     for message in messages:
         if message.message_id in recent_ids:
+            log.info("Skipping a %s message Meta already delivered", message.kind)
             continue
+        log.info("Answering a %s message", message.kind)
         recent_ids.append(message.message_id)
         background.add_task(handle, message)
     return {"ok": True}
