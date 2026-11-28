@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de calle · chat</title>
+<style>
+  :root { --bg: #efeae2; --me: #d9fdd3; --bot: #ffffff; --bar: #8a1c2b; --ink: #111b21; --muted: #667781; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.4 system-ui, sans-serif; background: var(--bg); color: var(--ink);
+         display: flex; flex-direction: column; height: 100dvh; }
+  header { background: var(--bar); color: #fff; padding: 12px 16px; }
+  header b { display: block; font-size: 17px; }
+  header span { font-size: 13px; opacity: .85; }
+  #log { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .msg { max-width: 85%; padding: 8px 10px; border-radius: 8px; white-space: pre-wrap;
+         overflow-wrap: anywhere; box-shadow: 0 1px 1px rgba(0,0,0,.1); }
+  .me { align-self: flex-end; background: var(--me); }
+  .bot { align-self: flex-start; background: var(--bot); }
+  .typing { color: var(--muted); font-style: italic; }
+  form { display: flex; gap: 8px; padding: 8px 12px; background: #f0f2f5; }
+  input { flex: 1; padding: 10px 14px; border: 0; border-radius: 20px; font-size: 16px; }
+  button { border: 0; border-radius: 50%; width: 44px; height: 44px; font-size: 20px;
+           background: var(--bar); color: #fff; cursor: pointer; }
+  button.rec { background: #c0392b; }
+  a { color: #027eb5; }
+</style>
+</head>
+<body>
+<header><b>Guía de calle · Arrels</b><span>Escribe o graba un audio, en tu idioma</span></header>
+<div id="log" aria-live="polite"></div>
+<form id="f">
+  <input id="q" autocomplete="off" placeholder="¿Qué necesitas? (comer, ducha, descansar…)" aria-label="Pregunta">
+  <button type="button" id="mic" aria-label="Grabar audio">🎙️</button>
+  <button type="submit" aria-label="Enviar">➤</button>
+</form>
+<script>
+const log = document.getElementById("log");
+const escapeHtml = (s) => s.replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const format = (s) => escapeHtml(s)
+  .replace(/\*([^*\n]+)\*/g, "<b>$1</b>")
+  .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+function bubble(text, who, cls = "") {
+  const div = document.createElement("div");
+  div.className = `msg ${who} ${cls}`;
+  div.innerHTML = format(text);
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+  return div;
+}
+async function send(body) {
+  const wait = bubble("escribiendo…", "bot", "typing");
+  try {
+    const res = await fetch("chat/ask", { method: "POST", body });
+    const data = await res.json();
+    wait.remove();
+    if (data.heard) bubble(`🎙️ «${data.heard}»`, "me");
+    bubble(data.reply ?? "⚠️ Error", "bot");
+  } catch (err) {
+    wait.remove();
+    bubble(`⚠️ No he podido responder (${err})`, "bot");
+  }
+}
+document.getElementById("f").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const q = document.getElementById("q");
+  if (!q.value.trim()) return;
+  bubble(q.value, "me");
+  const body = new FormData();
+  body.append("question", q.value);
+  q.value = "";
+  send(body);
+});
+let recorder = null;
+document.getElementById("mic").addEventListener("click", async (e) => {
+  const button = e.currentTarget;
+  if (recorder) { recorder.stop(); return; }
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  const chunks = [];
+  recorder = new MediaRecorder(stream);
+  recorder.ondataavailable = (ev) => chunks.push(ev.data);
+  recorder.onstop = () => {
+    stream.getTracks().forEach((t) => t.stop());
+    button.classList.remove("rec");
+    recorder = null;
+    const body = new FormData();
+    body.append("audio", new Blob(chunks, { type: "audio/webm" }), "voice.webm");
+    send(body);
+  };
+  recorder.start();
+  button.classList.add("rec");
+});
+bubble("Hola 👋 Te ayudo a encontrar servicios de la guía de calle de Arrels: comer, ducharte, descansar, guardar tus cosas, ropa, salud… ¿Qué necesitas y en qué zona?", "bot");
+</script>
+</body>
+</html>
