@@ -4,7 +4,7 @@ Usage:
     python3 deploy.py [--route SERVICE=https://<name>.trycloudflare.com ...]
 
 Needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, read from the environment, this
-folder's .env, or the file named by CF_ENV_FILE (default: the arrels-whatsapp .env).
+folder's .env, or the file named by CF_ENV_FILE (default: apps/whatsapp-bot/.env).
 The per-service update secrets are generated on first run and kept in this folder's .env.
 """
 
@@ -20,7 +20,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 LOCAL_ENV = HERE / ".env"
-DEFAULT_CF_ENV = Path.home() / "projects/personal/arrels-whatsapp/.env"
+DEFAULT_CF_ENV = HERE.parent.parent / "apps" / "whatsapp-bot" / ".env"
 API = "https://api.cloudflare.com/client/v4"
 SERVICES = ("backoffice", "whatsapp-bot")
 KV_TITLE = "arrels-edge-routes"

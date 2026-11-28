@@ -148,14 +148,14 @@ doesn't apply.
     Worker (F-0073).
 - **Owner:** M-0001 (personal Cloudflare account, free plan).
 - **Access:**
-  - Deploying: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the gitignored `.env` of
-    `~/projects/personal/arrels-whatsapp`. The token has full permissions on the account.
-  - Re-pointing a route: one update secret per service, in the gitignored `.env` of
-    `~/projects/personal/arrels-edge`. The backend owner has the backoffice one.
+  - Deploying: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the gitignored
+    `apps/whatsapp-bot/.env`. The token has full permissions on the account.
+  - Re-pointing a route: one update secret per service, in the gitignored
+    `infra/edge/.env`. The backend owner has the backoffice one.
 - **Use:**
 
   ```bash
-  cd ~/projects/personal/arrels-edge
+  cd infra/edge   # from the monorepo root
   ./set-route.sh backoffice https://<name>.trycloudflare.com   # after a tunnel restart
   ./run-tunnel.sh whatsapp-bot 8000                           # start the bot's tunnel + register it
   python3 deploy.py                                           # redeploy the Workers (idempotent)

@@ -1,0 +1,39 @@
+# Hooks for the whole monorepo (prek reads only this root file).
+repos:
+  - repo: local
+    hooks:
+      - id: kb-check
+        name: KB integrity (duplicate IDs, dangling references, tasks)
+        entry: python3 kb/scripts/kb_check.py
+        language: system
+        pass_filenames: false
+        files: '^kb/(.*\.md|scripts/kb_(check|tasks)\.py)$'
+      - id: no-local-files
+        name: Private *.local.md files stay untracked
+        entry: "*.local.md holds credentials or personal data; never commit it (keep it gitignored)"
+        language: fail
+        files: '\.local\.md$'
+      - id: bot-ruff-format
+        name: whatsapp-bot ruff format
+        entry: uv run --directory apps/whatsapp-bot ruff format
+        language: system
+        pass_filenames: false
+        files: '^apps/whatsapp-bot/.*\.py$'
+      - id: bot-ruff-check
+        name: whatsapp-bot ruff check
+        entry: uv run --directory apps/whatsapp-bot ruff check --fix
+        language: system
+        pass_filenames: false
+        files: '^apps/whatsapp-bot/.*\.py$'
+      - id: bot-ty
+        name: whatsapp-bot ty check
+        entry: uv run --directory apps/whatsapp-bot ty check
+        language: system
+        pass_filenames: false
+        files: '^apps/whatsapp-bot/.*\.py$'
+      - id: bot-pytest
+        name: whatsapp-bot pytest
+        entry: uv run --directory apps/whatsapp-bot pytest
+        language: system
+        pass_filenames: false
+        files: '^apps/whatsapp-bot/.*\.py$'

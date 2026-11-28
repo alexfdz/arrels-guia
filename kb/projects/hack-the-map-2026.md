@@ -189,4 +189,6 @@ generator), R-0089…R-0092 (costs and the bot's challenge).
   exactly (F-0087).
 - 2026-11-28 — Backoffice stable URL re-pointed to the backend owner's canonical tunnel; the
   API now has general notices (F-0088).
+- 2026-11-28 — Repository turned into the monorepo `arrels-guia` with the backoffice, the bot
+  and the edge infrastructure; the upload with contact data purged from history (D-0007).
 - 2026-11-28 — KB translated to English (D-0004).

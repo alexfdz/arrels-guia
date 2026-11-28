@@ -1,4 +1,4 @@
-# arrels-edge
+# edge
 
 Stable URLs for the Hack the Map services that run behind Cloudflare quick tunnels, whose
 `*.trycloudflare.com` address changes every time the tunnel restarts.
@@ -53,7 +53,7 @@ python3 deploy.py --route backoffice=https://<a>.trycloudflare.com \
   subdomain (`arrels`), the KV namespace and the two Workers, and writes the update
   secrets to `.env`. That file is gitignored and never committed.
 - It reads `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from the environment, from
-  `.env`, or from `CF_ENV_FILE` (default `~/projects/personal/arrels-whatsapp/.env`).
+  `.env`, or from `CF_ENV_FILE` (default `apps/whatsapp-bot/.env` in this monorepo).
 
 ## Limits
 

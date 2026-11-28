@@ -61,6 +61,8 @@ Actors are roles and teams, never people: a task stays the same when the person 
   neighbourhood or district.
 - **KB in English** (D-0004): since 2026-11-28 all subject content is written in English; the
   existing content was translated the same day.
+- **Monorepo** (D-0007): the KB, the backoffice (R-0093), the WhatsApp bot (R-0082) and the
+  edge infrastructure (R-0085) live together in `alexfdz/arrels-guia`.
 - **The team's pieces** (2026-11-28): the backoffice API (R-0083, F-0070), the WhatsApp bot
   (R-0082) and the PDF generator (R-0088, F-0075), all on stable URLs or local servers
   (D-0006). Gap: the PDF generator and the backoffice use different vocabularies (F-0077).
@@ -69,4 +71,4 @@ Actors are roles and teams, never people: a task stays the same when the person 
 
 - Hackathon: <https://www.capitole-consulting.com/blog/inscripcion-eventos/hack-the-map-hackathon-solidario/>
 - Fundació Arrels: <https://www.arrelsfundacio.org/es/>
-- Repository: <https://github.com/alexfdz/arrels-kb>
+- Repository: <https://github.com/alexfdz/arrels-guia> (monorepo; this KB is `kb/`, D-0007)

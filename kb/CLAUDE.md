@@ -7,8 +7,10 @@ practical guide, data), about the reality and challenges of people living on the
 Barcelona, and about the open data and tools a team could build on — so it can support
 decision-making and task management during the hackathon. Read by both humans and AI agents.
 
-> **Privacy — this repo is private** ([github.com/alexfdz/arrels-kb](https://github.com/alexfdz/arrels-kb),
-> D-0003), but write as if it were public: it may be shared with the team or published again,
+> **Where it lives:** `kb/` of the monorepo [github.com/alexfdz/arrels-guia](https://github.com/alexfdz/arrels-guia),
+> next to `apps/` and `infra/` (D-0007). Paths in this KB are relative to `kb/`.
+>
+> **Privacy — the repo is private** (D-0003), but write as if it were public: it may be shared with the team or published again,
 > and it deals with a vulnerable population, so (see [`kb-framework.md`](kb-framework.md) §10, §13):
 > - **Never** record data about identifiable people living on the street: no names, photos,
 >   personal stories that identify someone, or the place where a specific person sleeps — even
