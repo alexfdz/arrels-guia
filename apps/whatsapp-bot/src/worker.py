@@ -6,8 +6,9 @@ so the app itself is unchanged:
 - Worker vars and secrets are not in os.environ. They are copied there on the first request,
   before guia_bot.app is imported, because the app reads its settings at import time.
 - Only Python files are uploaded by default. wrangler.jsonc bundles the HTML pages and the
-  guide snapshot as modules, and the snapshot is copied to the in-memory /tmp so the app can
-  append its anonymous stats next to it. Those stats are lost when the isolate ends.
+  guide snapshot as modules, and the snapshot is copied to the in-memory /tmp.
+- The filesystem doesn't persist, so with a D1 binding named DB the anonymous usage log goes
+  to D1 (guia_bot.d1_stats) instead of stats.jsonl.
 
 Measured on 2026-11-28: importing the app on the first request costs about 2 s of CPU, mostly
 the openai SDK and FastAPI's pydantic models. That fails on the Workers Free plan (10 ms of CPU
@@ -17,12 +18,13 @@ openai SDK uses randomness at import, and Workers forbids that while starting up
 
 import os
 import shutil
+from functools import partial
 from pathlib import Path
 from typing import Any
 
 from workers import asgi
 
-from guia_bot import fetch_transport
+from guia_bot import d1_stats, fetch_transport, stats
 
 CONFIG_KEYS = (
     "LLM_API_KEY",
@@ -60,6 +62,9 @@ def guide_app(env: Any) -> Any:
         # Imported only now: the app reads os.environ at import time (see the module docstring).
         from guia_bot.app import app  # noqa: PLC0415
 
+        db = getattr(env, "DB", None)
+        if db is not None:
+            stats.record = partial(d1_stats.record, db)
         loaded["app"] = app
     return loaded["app"]
 

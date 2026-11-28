@@ -2,7 +2,8 @@
   // Experimental Cloudflare Python Worker for the bot; deploy with scripts/deploy_worker.sh.
   "name": "guia-bot-py",
   "main": "src/worker.py",
-  "compatibility_date": "2026-11-28",
+  // Not newer than what the pinned wrangler's local runtime supports (2026-11-26).
+  "compatibility_date": "2026-11-20",
   "compatibility_flags": ["python_workers"],
   "workers_dev": true,
   "observability": { "enabled": true },
@@ -10,6 +11,14 @@
   "rules": [
     { "type": "Data", "globs": ["**/*.json"], "fallthrough": true },
     { "type": "Text", "globs": ["**/*.html"], "fallthrough": true }
+  ],
+  // Anonymous usage log (guia_bot.d1_stats). Schema: npx wrangler d1 migrations apply guia-bot-stats
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "guia-bot-stats",
+      "database_id": "1f246cdb-28e4-4b8f-8162-8fe2a7fd2482"
+    }
   ],
   // Secrets (LLM_API_KEY, WHATSAPP_*) go in with `npx wrangler secret put`, never here.
   "vars": {

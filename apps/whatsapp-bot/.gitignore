@@ -12,3 +12,4 @@ python_modules/
 src/worker_data/
 pylock.toml
 .wrangler/
+.dev.vars

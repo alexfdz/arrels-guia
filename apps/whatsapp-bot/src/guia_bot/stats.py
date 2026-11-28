@@ -25,9 +25,9 @@ def filters_only(search: dict) -> dict:
     return kept
 
 
-def record(path: Path, turn: Turn, channel: str) -> None:
-    """Append one line with the day, channel, language, kind and search filters only."""
-    entry = {
+def entry(turn: Turn, channel: str) -> dict:
+    """The day, channel, language, kind and search filters of one answered message, nothing else."""
+    return {
         "dia": date.today().isoformat(),
         "canal": channel,
         "idioma": turn.language,
@@ -35,6 +35,10 @@ def record(path: Path, turn: Turn, channel: str) -> None:
         "busquedas": [filters_only(s) for s in turn.searches],
         "servicios_mostrados": turn.services_shown,
     }
+
+
+def record(path: Path, turn: Turn, channel: str) -> None:
+    """Append one line with the day, channel, language, kind and search filters only."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as log:
-        log.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        log.write(json.dumps(entry(turn, channel), ensure_ascii=False) + "\n")
