@@ -1,0 +1,5 @@
+node_modules/
+.wrangler/
+.dev.vars
+# Copied in by scripts/deploy.sh: the guide snapshot is never committed.
+src/generated/

@@ -1,0 +1,26 @@
+{
+  "name": "guia-bot-ts",
+  "private": true,
+  "description": "The WhatsApp street-guide bot as a TypeScript Cloudflare Worker",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "vitest run",
+    "check": "tsc --noEmit && oxlint --deny-warnings && oxfmt --check && vitest run",
+    "deploy": "bash scripts/deploy.sh"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261120.1",
+    "oxfmt": "0.79.0",
+    "oxlint": "1.94.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.1",
+    "wrangler": "4.166.0"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

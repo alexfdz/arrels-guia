@@ -1,0 +1,26 @@
+{
+  // TypeScript Worker for the street-guide bot; deploy with `npm run deploy` (scripts/deploy.sh).
+  "name": "guia-bot-ts",
+  "main": "src/index.ts",
+  // Not newer than what the pinned wrangler's local runtime supports (2026-11-26).
+  "compatibility_date": "2026-11-20",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  // The two HTML pages are bundled as text; the guide snapshot is a JSON module.
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
+  // Anonymous usage log (src/stats.ts); schema in migrations/.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "guia-bot-stats",
+      "database_id": "1f246cdb-28e4-4b8f-8162-8fe2a7fd2482",
+    },
+  ],
+  // Secrets (LLM_API_KEY, WHATSAPP_*) go in with `npx wrangler secret put`, never here.
+  "vars": {
+    "WEB_CHAT": "1",
+    // Mandatory: never the 120b model, whose free-tier quota the live bot uses.
+    "LLM_MODEL": "openai/gpt-oss-20b",
+    "GUIA_API_URL": "https://glass-value-orleans-infections.trycloudflare.com",
+  },
+}
