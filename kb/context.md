@@ -51,9 +51,10 @@ Actors are roles and teams, never people: a task stays the same when the person 
   dossiers (R-0001…R-0004 y R-0053) con sus fuentes, hallazgos (F-), preguntas (Q-) e ideas (I-).
   Hallazgo clave para el reto: Soliguia ya es el directorio de recursos sociales de Cataluña
   (F-0043), así que el valor está en complementarlo, no en duplicarlo.
-- **Hoy, 2026-11-28.** Arrels presenta el reto a las 10:00; el enunciado no es público
-  (F-0004). Las preguntas para ese momento son Q-0001…Q-0012 y los candidatos y criterios de
-  elección están en el [proyecto](projects/hack-the-map-2026.md).
+- **Hoy, 2026-11-28.** El reto fue presentado a las 10:10 (F-0057): transformar la gestión
+  de la guía de calle → 3 bloques (backoffice, visualización digital, PDF imprimible).
+  Registrado en F-0056…F-0062 y R-0072. Las preguntas respondidas: Q-0001, Q-0003, Q-0005,
+  Q-0006, Q-0012. Pendiente: decidir el enfoque y registrar la propuesta elegida (D-####).
 - **Línea roja de privacidad** D-0002 aceptada: nunca mostrar dónde duerme una persona; solo
   agregados por barrio o distrito.
 

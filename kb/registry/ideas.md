@@ -1,6 +1,6 @@
 # Ideas registry
 
-> Last updated: 2026-11-27
+> Last updated: 2026-11-28
 
 Goals, ideas to try and proposals: what someone wants to achieve before anyone decides it
 (`kb-framework.md` §6). An idea is neither a decision nor a task. When it is decided, the row links
@@ -14,7 +14,7 @@ Status: `open` · `in-progress` · `done` · `dropped`
 | ID | Idea | Type | Author | Date | Status | Domains | Origin | Note |
 |----|------|------|--------|------|--------|---------|--------|------|
 | I-0001 | Mapa de recursos de acceso directo con "abierto ahora", filtros (mujeres, animales, consumo activo, sin cita), fecha de verificación visible y versión imprimible | idea | Claude (investigación) | 2026-11-27 | open | hack-the-map-2026, DATOS | R-0003, R-0004 | Requiere permiso de Arrels para reutilizar la guía (F-0021) |
-| I-0002 | Sanear y mejorar el mapa colaborativo de arquitectura hostil: KML→GeoJSON, deduplicación, puntos erróneos, formulario de alta que funcione en iOS y Android, vista por barrio y municipio | idea | Claude (investigación) | 2026-11-27 | open | hack-the-map-2026, DATOS | R-0001 | Datos públicos y sin personas (F-0038) |
+| I-0002 | Sanear y mejorar el mapa colaborativo de arquitectura hostil: KML→GeoJSON, deduplicación, puntos erróneos, formulario de alta que funcione en iOS y Android, vista por barrio y municipio | idea | Claude (investigación) | 2026-11-27 | open | hack-the-map-2026, DATOS | R-0001 | Datos públicos, pero las descripciones y fotos nombran o muestran a personas: quitarlas (F-0052) |
 | I-0003 | Herramienta para el recuento del 2026-12-10: asignación de zonas a parejas, seguimiento de cobertura y registro agregado por tramo o barrio, sin ubicaciones individuales | idea | Claude (investigación) | 2026-11-27 | open | hack-the-map-2026, ARRELS | R-0001, R-0004 | Arriesgado poner en producción algo hecho en un día para 500 voluntarios |
 | I-0004 | Mapa de "desiertos de servicios": cruzar las cifras agregadas por distrito con la ubicación de los servicios de acceso directo para apoyar la incidencia | idea | Claude (investigación) | 2026-11-27 | open | hack-the-map-2026, CALLE, DATOS | R-0002 | Solo agregados por distrito o barrio (D-0002) |
 | I-0005 | "Primeros días en la calle": ruta de qué hacer primero (comer, ducharse, guardar papeles, padrón, tarjeta sanitaria) en lenguaje claro y multilingüe | idea | Claude (investigación) | 2026-11-27 | open | hack-the-map-2026, CALLE | R-0004 | Responde a F-0029 y F-0037 |

@@ -61,7 +61,9 @@ probablemente, con el que integrarse en lugar de competir (Q-0011).
 | Servicios para personas sin hogar | Equipamientos de servicios sociales (R-0034), 34 "Sensellar" | Centre Obert Arrels ausente |
 | — | RESES (R-0063) | Contiene direcciones de pisos: **no mapear** (D-0002) |
 
-Trampas de formato y frescura en F-0045. Sin datos abiertos: consignas, lavanderías, roperos,
+Trampas de formato y frescura en F-0045 y F-0055; las coordenadas de la Generalitat, en F-0054.
+Copia local normalizada a GeoJSON (2026-11-28) en `raw/web/datasets/2026-11-28/geojson/`, fuera
+de git: un fichero por dataset con un README de recuentos. Sin datos abiertos: consignas, lavanderías, roperos,
 carga de móvil y farmacias de guardia (F-0046). OpenStreetMap sirve como mapa base y para
 fuentes, no como directorio social, y su licencia obliga a compartir igual (F-0048).
 
@@ -129,8 +131,9 @@ numerado, iconos de metro, leyenda para mujeres y animales, plano con chinchetas
 
 **R-0012 · Aviso legal** — la restricción de licencia (F-0021).
 
-**R-0013 · KML de arquitectura hostil** — el único dataset geográfico de Arrels que es público y
-no contiene personas; útil para un prototipo inmediato (I-0002).
+**R-0013 · KML de arquitectura hostil** — el único dataset geográfico de Arrels que es público;
+útil para un prototipo inmediato (I-0002) solo sin descripciones ni fotos, que nombran o muestran
+a personas (F-0052), y tras limpiarlo (F-0053).
 
 **R-0015 · Instrucciones del mapeo** — documenta la fricción actual: Android, edición manual,
 color por año como control de versiones (F-0038).
@@ -183,3 +186,4 @@ modelo de datos y el mantenimiento (F-0049).
 | 2026-11-27 | Page created from the research dossiers R-0003 and R-0004. |
 | 2026-11-27 | Added Soliguia, open data, OSM, analogous tools and design lessons from R-0053. |
 | 2026-11-28 | D-0002 accepted. |
+| 2026-11-28 | Added data quality findings F-0052…F-0055 from the local GeoJSON conversion. |

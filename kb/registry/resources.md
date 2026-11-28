@@ -1,6 +1,6 @@
 # Resource registry
 
-> Last updated: 2026-11-27
+> Last updated: 2026-11-28
 
 Every doc, deck, thread, meeting, dataset or reference gets a row here. **A file without a row is
 invisible.** Facts and tags only — interpretation lives on the domain page (`kb-framework.md`
@@ -86,6 +86,10 @@ Web sources: `date` is the publication or last-update date when visible, `—` w
 | R-0069 | Cartografía de los servicios para personas sin hogar en Barcelona (Ar@cne) | Viana, Fransualdo | 2024-01-01 | doc | DATOS, CALLE | — | <https://revistes.ub.edu/index.php/aracne/article/download/43742/41306> |
 | R-0070 | Un tiers de l'offre sociale ferme l'été : la solidarité en vacances | Carenews (Solinum) | 2026-09-08 | web | DATOS | — | <https://www.carenews.com/solinum/news/un-tiers-de-l-offre-sociale-ferme-l-ete-la-solidarite-en-vacances> |
 | R-0071 | Open Referral — Human Services Data Specification (HSDS) | Open Referral | — | web | DATOS | — | <https://docs.openreferral.org/en/latest/> |
+
+| R-0072 | Guía completa Hack the Map (PDF oficial del reto, versión con jornada) | Capitole Consulting / Arrels Fundació | 2026-11-28 | document | hack-the-map-2026, ARRELS, DATOS | — | Recibido en el evento (copia local en `raw/web/`, fuera de git) |
+| R-0073 | Formulario Jotform de recogida de información de la guía de calle | Arrels Fundació | 2026-11-28 | dataset | ARRELS, DATOS | — | <https://form.jotform.com/213323119446349> |
+| R-0074 | Guía ON de la Comunitat de Sant'Egidio (Barcelona, 2026) | Comunitat de Sant'Egidio | 2026-11-28 | document | DATOS | — | <https://www.santegidio.org/downloads/Guia-ON-Barcelona-2026.pdf> |
 
 ## Relations
 

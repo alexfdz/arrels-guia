@@ -1,6 +1,6 @@
 # ARRELS — Fundació Arrels
 
-> Last updated: 2026-11-27
+> Last updated: 2026-11-28
 > Domain code: `ARRELS` · Registry tag: `ARRELS`
 
 ## Orientation
@@ -66,7 +66,9 @@ tras la demo.
 ### Q-0008 — ¿Se puede reutilizar el mapa de arquitectura hostil?
 
 Es público y exportable, pero no tiene licencia declarada, y las fotos enlazadas deberían
-revisarse por si aparecen personas antes de reutilizarlas (F-0038).
+revisarse por si aparecen personas antes de reutilizarlas (F-0038). Además, algunas descripciones
+cuentan dónde duerme una persona concreta (F-0052): convendría avisar a Arrels para que las
+limpie en el mapa público.
 
 ### Q-0009 — ¿Cómo se organiza hoy el recuento?
 
@@ -120,3 +122,4 @@ que conviene alinear el relato de impacto de cualquier prototipo (F-0015, F-0016
 | Date | Change |
 |------|--------|
 | 2026-11-27 | Page created from the research dossiers R-0002 and R-0003; added Q-0011 (Soliguia). |
+| 2026-11-28 | Q-0008: hostile-architecture descriptions name people (F-0052). |
