@@ -1,0 +1,75 @@
+# Guía de calle por WhatsApp
+
+Prototipo del hackathon Hack the Map (2026-11-28) para Arrels Fundació. Permite consultar la guía
+de calle escribiendo o mandando un audio a un número de WhatsApp, en cualquier idioma. El bot
+responde **solo con servicios de la guía**: nombre, dirección, metro, horario y enlace a Google
+Maps.
+
+## Cómo responde
+
+1. WhatsApp entrega el mensaje al webhook (`/webhook`). Si es un audio, se transcribe.
+2. El modelo de lenguaje interpreta la pregunta y llama a una única herramienta,
+   `buscar_servicios`, con filtros cerrados: categoría, etiqueta, distrito, mujeres, animales
+   o nombre. No tiene acceso a internet ni a nada más.
+3. El modelo devuelve los IDs de los servicios elegidos y, si la persona no escribe en
+   castellano, el texto del horario traducido.
+4. El servidor monta la respuesta a partir de los datos:
+   - Nombre, dirección, metro y enlace al mapa salen siempre de los datos.
+   - Un ID que la búsqueda no haya devuelto se descarta.
+   - Una traducción que no conserve exactamente los mismos números (horas, días, teléfonos) se
+     sustituye por el texto original en castellano.
+5. Se envía **un único mensaje** por pregunta, porque cada respuesta de WhatsApp puede tener
+   coste.
+
+## Privacidad
+
+- No hay memoria: cada mensaje se responde de forma independiente.
+- No se guarda el número de teléfono, el texto ni el audio. El número solo se usa para
+  responder.
+- Solo se registra una estadística anónima en `data/stats.jsonl`: el día, el canal (texto o
+  voz), el idioma, el tipo de respuesta y los filtros de búsqueda.
+- Si alguien comparte su ubicación, no se usa: el bot le pide el barrio o la estación de metro.
+
+## Datos
+
+Mientras no exista la base de datos del backoffice, `scripts/extract_guide.py` convierte el
+`.docx` de la guía 2026 en `data/guia.json` (76 servicios, 13 avisos) y geocodifica las
+direcciones con Nominatim. `data/` está fuera de git porque la guía tiene todos los derechos
+reservados.
+
+```bash
+uv run python -I scripts/extract_guide.py <ruta>/es-guia-carrer-2026.docx data/guia.json
+```
+
+Para pasar a la base de datos real, basta con que el backoffice exporte los servicios
+**publicados** con los mismos campos: `id`, `name`, `category`, `address`, `transit`, `text`,
+`women`, `pets`, `tags`, `lat`, `lon` y `district`.
+
+## Puesta en marcha
+
+1. `cp .env.example .env` y rellenar las claves. Por defecto se usa Groq (plan gratuito); sirve
+   cualquier proveedor compatible con OpenAI cambiando `LLM_BASE_URL` y `LLM_MODEL`.
+2. Probar sin WhatsApp:
+
+   ```bash
+   uv run --env-file .env guia-bot "¿Dónde puedo desayunar con mi perro?"
+   ```
+
+3. Arrancar el servidor y publicarlo con un túnel:
+
+   ```bash
+   uv run --env-file .env uvicorn guia_bot.app:app --port 8000
+   cloudflared tunnel --url http://localhost:8000
+   ```
+
+4. En Meta, ir a WhatsApp → Configuration → Webhook y poner como Callback URL
+   `https://<túnel>/webhook`, con el mismo `WHATSAPP_VERIFY_TOKEN`. Después, suscribirse al
+   campo `messages`.
+
+## Desarrollo
+
+```bash
+uv run pytest && uv run ruff check . && uv run ty check
+```
+
+Los hooks de `prek` ejecutan todo esto antes de cada commit.
