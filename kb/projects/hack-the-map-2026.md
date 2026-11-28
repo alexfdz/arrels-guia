@@ -1,107 +1,123 @@
-# hack-the-map-2026 — Hack the Map, hackathon solidario con Arrels
+# hack-the-map-2026 — Hack the Map, solidarity hackathon with Arrels
 
 > Last updated: 2026-11-28
-> **status:** active · **domains:** ARRELS, CALLE, DATOS · **period:** 2026-11-27 → 2026-11-28
+> **status:** active · **domains:** ARRELS, STREET, DATA · **period:** 2026-11-27 → 2026-11-28
 
 ## Why this project exists
 
-Capitole Consulting y Python Barcelona organizan un hackathon de un día para resolver un reto real
-de Fundació Arrels (F-0001). El objetivo del equipo es llegar con el contexto ya consolidado
-—quién es Arrels, qué vive la gente en la calle, qué datos y herramientas existen— para dedicar
-las ~5,5 horas netas (F-0003) a construir un prototipo útil, que Arrels pueda sostener y que no
-ponga en riesgo a nadie (D-0002).
+Capitole Consulting and Python Barcelona are organising a one-day hackathon to solve a real
+challenge from Fundació Arrels (F-0001). The team's goal is to arrive with the context already
+consolidated — who Arrels is, what people go through on the street, what data and tools exist — so
+as to devote the ~5.5 net hours (F-0003) to building a useful prototype that Arrels can sustain and
+that puts no one at risk (D-0002).
 
-## Reto (confirmado 2026-11-28)
+## Challenge (confirmed 2026-11-28)
 
-Transformar la gestión y actualización de la guía de calle para que, desde una única fuente de
-información, se pueda mantener la guía digital actualizada y generar automáticamente versiones
-imprimibles adaptadas a cada persona (F-0056). Tres bloques conectados:
+Transform the management and updating of the street guide so that, from a single source of
+information, the digital guide can be kept up to date and printable versions adapted to each person
+can be generated automatically (F-0056). Three connected blocks:
 
-1. **Backoffice** — base de datos centralizada que sustituye el flujo Jotform → Excel → WordPress.
-   Dos vías de entrada (Arrels internamente + formulario externo para entidades). Revisión y
-   validación antes de publicar (F-0059).
-2. **Visualización digital** — mapa interactivo de Barcelona con filtros por tipología de servicio
-   y distrito; fichas con horarios, condiciones de acceso, info de mujeres y animales; Servicios
-   Sociales siempre visibles; botón de descarga.
-3. **Generación de guía en papel** — PDF personalizable (guía completa o selección filtrada) con
-   mapa y fecha de generación, sin intervención manual.
+1. **Backoffice** — a centralised database that replaces the Jotform → Excel → WordPress flow.
+   Two input channels (Arrels internally + an external form for organisations). Review and
+   validation before publishing (F-0059).
+2. **Digital visualisation** — an interactive map of Barcelona with filters by service type and
+   district; records with opening hours, access conditions, information on women and animals; Social
+   Services always visible; a download button.
+3. **Paper guide generation** — a customisable PDF (the full guide or a filtered selection) with a
+   map and the generation date, with no manual intervention.
 
 ## Current state (2026-11-27)
 
-Investigación consolidada en la KB (R-0001…R-0004, R-0053). El enunciado del reto no es público: Arrels
-lo presenta mañana a las 10:00 (F-0004). Lo que sabemos apunta a algo en torno a mapas y
-servicios básicos: el nombre del evento, la nota de Arrels del 2026-11-13 sobre el acceso a
-servicios básicos (R-0008) y los "mapas" que Arrels ya mantiene (F-0013, F-0038).
+Research consolidated in the KB (R-0001…R-0004, R-0053). The challenge statement is not public: Arrels
+presents it tomorrow at 10:00 (F-0004). What we know points to something around maps and
+basic services: the name of the event, Arrels' note of 2026-11-13 on access to
+basic services (R-0008) and the "maps" Arrels already maintains (F-0013, F-0038).
 
-**El reto es la guía de calle** (confirmado; F-0056). Los candidatos previos eran
-estimaciones. La elección ahora es de enfoque dentro del reto:
+**The challenge is the street guide** (confirmed; F-0056). The earlier candidates were
+estimates. The choice now is one of approach within the challenge:
 
-**Lectura de candidatos** (inferencia; ver ideas I-0001…I-0008):
+**Reading of the candidates** (inference; see ideas I-0001…I-0008):
 
-| Candidato | A favor | En contra |
+| Candidate | For | Against |
 |---|---|---|
-| Mapa de recursos de acceso directo (I-0001, I-0004, I-0006) | Guía recién actualizada; dificultades medidas (F-0029); reivindicación central de Arrels (F-0016); datos abiertos de WC, agua, refugios y comedores (F-0044) | Licencia reservada (F-0021); Soliguia ya existe (F-0043): complementar, no duplicar |
-| Herramientas de datos para Arrels (I-0009, I-0010, I-0011) | Hojas imprimibles por barrio, ETL con discrepancias entre fuentes, "abierto ahora"; viables en un día con Python | Menos vistoso en una demo |
-| Mapa de arquitectura hostil (I-0002) | Único "mapa" de Arrels; datos públicos con problemas concretos (F-0038, F-0053) | Menor impacto directo en la vida diaria; descripciones y fotos con personas (F-0052) |
-| Recuento del 2026-12-10 (I-0003) | Urgente y logístico (F-0039) | Riesgo de producción para 500 voluntarios |
+| Map of direct-access resources (I-0001, I-0004, I-0006) | Guide recently updated; measured difficulties (F-0029); Arrels' central demand (F-0016); open data on toilets, water, shelters and soup kitchens (F-0044) | All-rights-reserved licence (F-0021); Soliguia already exists (F-0043): complement, don't duplicate |
+| Data tools for Arrels (I-0009, I-0010, I-0011) | Printable sheets by neighbourhood, ETL with discrepancies between sources, "open now"; feasible in one day with Python | Less eye-catching in a demo |
+| Hostile architecture map (I-0002) | Arrels' only "map"; public data with concrete problems (F-0038, F-0053) | Less direct impact on daily life; descriptions and photos showing people (F-0052) |
+| Street count of 2026-12-10 (I-0003) | Urgent and logistical (F-0039) | Production risk for 500 volunteers |
 
-**Criterios para elegir** cuando se conozca el reto (de R-0001 §6 y R-0004 §7):
+**Criteria for choosing** once the challenge is known (from R-0001 §6 and R-0004 §7):
 
-1. Resuelve un flujo concreto de Arrels y se puede demostrar en pocos minutos.
-2. Se puede mantener con poca carga técnica (estático, ficheros versionados, SaaS que ya usan).
-3. Nunca expone dónde duerme una persona (D-0002).
-4. Funciona para quien tiene un móvil básico, poca batería o ningún móvil: versión imprimible,
-   texto corto, iconos, CA/ES y más lenguas (F-0033, F-0040).
-5. Muestra la fecha de verificación de cada dato (F-0020, F-0022).
-6. No duplica lo que ya mantiene otro (Soliguia, Open Data BCN): lo consume o lo complementa
-   (F-0043, F-0049).
+1. It solves a concrete Arrels workflow and can be demonstrated in a few minutes.
+2. It can be maintained with little technical burden (static, versioned files, SaaS they already use).
+3. It never exposes where a person sleeps (D-0002).
+4. It works for people with a basic phone, low battery or no phone at all: printable version,
+   short text, icons, CA/ES and more languages (F-0033, F-0040).
+5. It shows the verification date of each piece of data (F-0020, F-0022).
+6. It doesn't duplicate what someone else already maintains (Soliguia, Open Data BCN): it consumes
+   or complements it (F-0043, F-0049).
 
 ## Depends on
 
-- F-0001…F-0005: logística, formato y lo que falta por saber del evento.
-- Q-0001…Q-0004: reto, datos, evaluación y licencia; se resuelven el día del evento.
-- Q-0005, Q-0008: permiso de Arrels para reutilizar la guía y el mapa de arquitectura hostil.
-- Q-0011, Q-0012: relación de Arrels con Soliguia y usuario principal del prototipo.
-- D-0002: línea roja de privacidad (aceptada).
+- F-0001…F-0005: logistics, format and what is still unknown about the event.
+- F-0056…F-0062: the challenge, its agenda, mentors and jury, today's guide process, users, MVP
+  requirements and cross-cutting criteria (Q-0001, Q-0006 and Q-0012 answered).
+- F-0063…F-0067: the challenge materials in the team Drive folder: the Jotform export as seed data
+  and the print guide as target output (Q-0002 answered).
+- Q-0003, Q-0004: prizes and continuity; code ownership and licence.
+- Q-0005, Q-0008: Arrels' permission to reuse the street guide as open data and the hostile
+  architecture map.
+- Q-0011, Q-0013: Arrels' relationship with Soliguia; Arrels' visual identity document.
+- D-0002: privacy red line (accepted).
 
 ## Open
 
-- **Riesgo de datos personales.** Si Arrels comparte datos del Localizador o del recuento, deben
-  llegar agregados; no se suben a este repo aunque sea privado (D-0003).
-- **Riesgo de abandono.** Si nadie mantiene el prototipo después, el valor se pierde (Q-0007).
-- **Hora de inicio:** 9:30 oficial (F-0057). La demo es a las 17:10 y hay que guardar el trabajo a las 16:45.
+- **Personal data risk.** If Arrels shares data from the Localizador or the street count, it must
+  arrive aggregated; it is not uploaded to this repo even though the repo is private (D-0003).
+- **Personal data in the seed data.** The Jotform export has contact names and emails and the
+  caller's name (F-0065): drop them before the data reaches a prototype, a demo or git.
+- **Abandonment risk.** If nobody maintains the prototype afterwards, the value is lost (Q-0007).
+- **Start time:** 9:30 official (F-0057). The demo is at 17:10 and work must be saved at 16:45.
 
 ## Key resources
 
-R-0005 (inscripción y agenda), R-0006 (Meetup), R-0001 (dossier del evento), R-0008 (nota de
-Arrels del 2026-11-13), R-0009 (guía), R-0013 (mapa de arquitectura hostil), R-0018 (recuento
-2026), R-0034 (equipamientos de servicios sociales, Open Data BCN), R-0053 (dossier de datos y
-herramientas), R-0054 (Soliguia), R-0056…R-0061 (datasets de Open Data BCN).
+R-0005 (registration and agenda), R-0006 (Meetup), R-0001 (event dossier), R-0008 (Arrels' note
+of 2026-11-13), R-0009 (street guide), R-0013 (hostile architecture map), R-0018 (street count
+2026), R-0034 (Social Services facilities, Open Data BCN), R-0053 (data and tools
+dossier), R-0054 (Soliguia), R-0056…R-0061 (Open Data BCN datasets), R-0072 and R-0079 (challenge
+guide), R-0075 (team Drive folder), R-0076 (Jotform export), R-0077 (2026 print guide), R-0078 (its
+Word manuscript).
 
 ## Allocation
 
 | Person | % | Period |
 |---|---|---|
-| M-0001 | 100 % | 2026-11-28 |
+| M-0001 | 100% | 2026-11-28 |
 
 ## Tasks
 
-- [ ] Llevar portátil y cargador y llegar a C/ Balmes 89, 7.ª planta, a las 9:20 | plazo: 2026-11-28 | complejidad: low | owner: @equipo | tags: logistica | fuente: hallazgo F-0005
-- [x] Llevar a la presentación del reto la lista de preguntas Q-0001…Q-0012 | plazo: 2026-11-28 | complejidad: low | owner: @equipo | espera: @arrels | tags: reto | fuente: hallazgo F-0004
-- [x] Descargar antes del evento los datasets de Open Data BCN y Generalitat (WC, fuentes, duchas, comedores, refugios, wifi, equipamientos) y normalizar UTF-16 y formato ASIA | plazo: 2026-11-28 | complejidad: medium | owner: @equipo | tags: prototipo, datos | fuente: hallazgo F-0045
-  - Contexto (2026-11-28): → hecha.
-  - Contexto: Overpass estaba saturado durante la investigación y los CSV municipales van en UTF-16 con una fila por atributo (R-0053 §6). Descargas fuera del repo, en `raw/web/`.
-  - Contexto (2026-11-28): → hecha. 9 datasets descargados y normalizados a GeoJSON en `raw/web/datasets/2026-11-28/geojson/` (README con recuentos); problemas de datos en F-0054 y F-0055 (sesión del 2026-11-28).
-- [ ] Preparar un esqueleto de mapa web (Leaflet o MapLibre) que cargue GeoJSON y funcione en móvil | plazo: 2026-11-28 | complejidad: medium | owner: @equipo | tags: prototipo | fuente: idea I-0001
-- [x] Convertir el KML de arquitectura hostil a GeoJSON con un diagnóstico de calidad (duplicados, fuera de rango, sin nombre) | plazo: 2026-11-28 | complejidad: medium | owner: @equipo | tags: prototipo, datos | fuente: idea I-0002
-  - Contexto: datos públicos (F-0038); revisar las fotos antes de reutilizarlas (Q-0008). Fuera del repo hasta conocer la licencia.
-  - Contexto (2026-11-28): → hecha. 1.607 puntos en `raw/web/datasets/2026-11-28/geojson/arquitectura-hostil.geojson` con informe de calidad (F-0053); sin descripciones ni fotos porque nombran o muestran a personas (F-0052) (sesión del 2026-11-28).
-- [ ] Tras la presentación, registrar el enunciado del reto (R-####, F-####) y la propuesta elegida (D-####) | plazo: 2026-11-28 | complejidad: low | owner: @equipo | tags: kb | fuente: hallazgo F-0004
-- [ ] Tras el evento, escribir la retro en `lessons-learned/` y cerrar el proyecto | plazo: 2026-11-30 | complejidad: low | owner: @equipo | tags: kb | fuente: hallazgo F-0001
+- [x] Bring laptop and charger and arrive at C/ Balmes 89, 7th floor, at 9:20 | plazo: 2026-11-28 | complejidad: low | owner: @team | tags: logistics | fuente: hallazgo F-0005
+  - Contexto (2026-11-28): → hecha. Team at the event (session of 2026-11-28).
+- [x] Bring the list of questions Q-0001…Q-0012 to the challenge presentation | plazo: 2026-11-28 | complejidad: low | owner: @team | espera: @arrels | tags: challenge | fuente: hallazgo F-0004
+  - Contexto (2026-11-28): → hecha. Challenge presented at 10:10 (F-0056, R-0072); Q-0001, Q-0006 and Q-0012 answered (session of 2026-11-28).
+- [x] Before the event, download the Open Data BCN and Generalitat datasets (toilets, drinking fountains, showers, soup kitchens, shelters, wifi, facilities) and normalise the UTF-16 encoding and the ASIA format | plazo: 2026-11-28 | complejidad: medium | owner: @team | tags: prototype, data | fuente: hallazgo F-0045
+  - Contexto: Overpass was overloaded during the research and the municipal CSVs are in UTF-16 with one row per attribute (R-0053 §6). Downloads go outside the repo, in `raw/web/`.
+  - Contexto (2026-11-28): → hecha. 9 datasets downloaded and normalised to GeoJSON in `raw/web/datasets/2026-11-28/geojson/` (README with counts); data problems in F-0054 and F-0055 (session of 2026-11-28).
+- [ ] Reshape the Jotform export into resource → service records (latest submission per entity, direct-access flag per category, personal fields dropped) as the prototype's seed data | plazo: 2026-11-28 | complejidad: medium | owner: @team | tags: data, prototype | fuente: hallazgo F-0064
+  - Contexto (2026-11-28): columns must be mapped by position because some names collide; only 16 rows have coordinates, so addresses need geocoding (F-0064, F-0065) (session of 2026-11-28).
+- [ ] Prepare a web map skeleton (Leaflet or MapLibre) that loads GeoJSON and works on mobile | plazo: 2026-11-28 | complejidad: medium | owner: @team | tags: prototype | fuente: idea I-0001
+- [x] Convert the hostile architecture KML to GeoJSON with a quality diagnosis (duplicates, out of range, unnamed) | plazo: 2026-11-28 | complejidad: medium | owner: @team | tags: prototype, data | fuente: idea I-0002
+  - Contexto: public data (F-0038); review the photos before reusing them (Q-0008). Kept outside the repo until the licence is known.
+  - Contexto (2026-11-28): → hecha. 1,607 points in `raw/web/datasets/2026-11-28/geojson/arquitectura-hostil.geojson` with a quality report (F-0053); without descriptions or photos, because they name or show people (F-0052) (session of 2026-11-28).
+- [/] After the presentation, record the challenge statement (R-####, F-####) and the chosen proposal (D-####) | plazo: 2026-11-28 | complejidad: low | owner: @team | tags: kb | fuente: hallazgo F-0004
+  - Contexto (2026-11-28): → en marcha. Statement recorded (R-0072, F-0056…F-0062); the chosen proposal (D-####) is still missing (session of 2026-11-28).
+- [ ] After the event, write the retro in `lessons-learned/` and close the project | plazo: 2026-11-30 | complejidad: low | owner: @team | tags: kb | fuente: hallazgo F-0001
 
 ## Log
 
-- 2026-11-27 — KB creada y publicada (D-0001); investigación del hackathon, Arrels, retos y
-  guía consolidada. Añadido el dossier de datos abiertos y herramientas (R-0053): Soliguia ya
-  cubre Cataluña (F-0043).
-- 2026-11-28 — Repo privado (D-0003, sustituye a D-0001); aceptada la línea roja D-0002. Datasets descargados y normalizados a GeoJSON (F-0052…F-0055).
+- 2026-11-27 — KB created and published (D-0001); research on the hackathon, Arrels, the challenges
+  of homelessness and the street guide consolidated. Added the open data and tools dossier (R-0053):
+  Soliguia already covers Catalonia (F-0043).
+- 2026-11-28 — Repo made private (D-0003, supersedes D-0001); privacy red line D-0002 accepted. Datasets downloaded and normalised to GeoJSON (F-0052…F-0055).
+- 2026-11-28 — Challenge presented at 10:10 (R-0072, F-0056…F-0062). Team Drive folder registered
+  with the challenge materials (R-0075…R-0079, F-0063…F-0067).
+- 2026-11-28 — KB translated to English (D-0004).

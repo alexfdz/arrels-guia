@@ -1,6 +1,6 @@
 # Sources & access
 
-> Last updated: 2026-10-26
+> Last updated: 2026-11-28
 > How to reach every source this KB draws on: what it is, who controls it, the tool and account
 > used to get in, a minimal usage example, and the hard-won gotchas. The resource registry
 > ([`registry/resources.md`](registry/resources.md), `R-####`) is the catalog of *what exists*;
@@ -70,4 +70,38 @@ doesn't apply.
 
 ## Sources
 
-*None yet.*
+### Google Drive — team folder "arrels"
+
+- **What:** the hackathon team's shared folder (R-0075). Its subfolder `resources` holds the
+  challenge materials: the challenge guide in Spanish and English (R-0072, R-0079), the Jotform
+  export (R-0076), the 2026 print guide (R-0077), its Word manuscript (R-0078) and the Arrels logo.
+- **Owner:** M-0001 (personal Google account). Shared by name with three people as editors; no
+  "anyone with the link" access (verified 2026-11-28).
+- **Access:**
+  - Teammates: the Drive web UI with their own Google account.
+  - Agents on the owner's Mac: the `gws` CLI through the owner's wrapper
+    `~/projects/personal/kb/scripts/gws_personal.sh`, which pins the personal account's config. It
+    is already authenticated; no secret lives in this repo.
+- **Use:** run from a gitignored download folder, because `--output` only accepts paths inside
+  the current directory:
+
+  ```bash
+  G=~/projects/personal/kb/scripts/gws_personal.sh
+  mkdir -p raw/web/drive/$(date +%F) && cd raw/web/drive/$(date +%F)
+  $G drive files list --params "{\"q\":\"'1yfuf6NZSeNiKYYaCEWapeALbrImiW1cV' in parents and trashed=false\",\"fields\":\"files(id,name,mimeType,modifiedTime)\"}" 2>/dev/null
+  $G drive files get --params '{"fileId":"<ID>","alt":"media"}' --output <name>
+  ```
+
+- **Rules:**
+  - Read-only for agents: `files list/get/export` and Sheets `get` inside this folder. Nothing
+    else in the owner's Drive or Gmail.
+  - Never create, edit, delete or reshare.
+  - Downloads go to `raw/web/drive/<date>/`, which is gitignored. The Jotform export contains
+    personal data (F-0065) and never enters git or a demo.
+- **Gotchas:**
+  - Never run bare `gws`: its default config is a different (work) account. Always use the
+    wrapper (verified 2026-11-28).
+  - The first output line is `Using keyring backend: keyring`; send stderr to `/dev/null` before
+    parsing JSON (verified 2026-11-28).
+  - If it fails with `invalid_grant` or asks to log in, the owner must log in again from a normal
+    terminal. Agents must not try to log in.

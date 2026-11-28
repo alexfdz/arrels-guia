@@ -6,22 +6,22 @@
 
 ## What it is
 
-Base de conocimiento para preparar y acompañar la participación en **Hack the Map**, el
-hackathon solidario que organiza Capitole Consulting con **Fundació Arrels**, la fundación de
-Barcelona que acompaña a personas que viven en la calle. Reúne lo que sabemos del hackathon, de
-Arrels, de la realidad de las personas sin hogar en Barcelona y de los datos y herramientas sobre
-los que construir, para decidir qué hacer y llevar las tareas.
+Knowledge base to prepare for and support participation in **Hack the Map**, the solidarity
+hackathon that Capitole Consulting organises with **Fundació Arrels**, the Barcelona foundation
+that accompanies people living on the street. It brings together what we know about the
+hackathon, about Arrels, about the reality of people experiencing homelessness in Barcelona and
+about the data and tools to build on, in order to decide what to do and keep track of the tasks.
 
 ## Governance / authority
 
-Para decisiones y opiniones en conflicto (no para hechos, que se resuelven con evidencia —
-`kb-framework.md` §8), el orden de autoridad es:
+For conflicting decisions and opinions (not for facts, which are settled with evidence —
+`kb-framework.md` §8), the order of authority is:
 
-1. **Bases y normas del hackathon** (Capitole Consulting, organizador).
-2. **Necesidades y criterios de Arrels** como entidad destinataria del reto: lo que Arrels dice
-   que necesita prevalece sobre lo que el equipo cree que necesita.
-3. **Decisiones del equipo** participante.
-4. Posiciones individuales.
+1. **The hackathon's terms and rules** (Capitole Consulting, organiser).
+2. **Arrels' needs and criteria** as the organisation the challenge is for: what Arrels says it
+   needs prevails over what the team believes it needs.
+3. **Decisions of the participating team**.
+4. Individual positions.
 
 ## Actors
 
@@ -32,34 +32,38 @@ Actors are roles and teams, never people: a task stays the same when the person 
 
 | Actor | Kind | What it is | Now |
 |---|---|---|---|
-| `@equipo` | team | El equipo que participa en el hackathon y mantiene esta KB | M-0001 |
-| `@capitole` | fuera | Capitole Consulting como organizador del hackathon | — |
-| `@arrels` | fuera | Fundació Arrels como entidad destinataria del reto | — |
+| `@team` | team | The team taking part in the hackathon and maintaining this KB | M-0001 |
+| `@capitole` | fuera | Capitole Consulting as organiser of the hackathon | — |
+| `@arrels` | fuera | Fundació Arrels as the organisation the challenge is for | — |
 
 ## Areas and projects
 
-- [ARRELS](domains/ARRELS.md) — Fundació Arrels: servicios, cifras, herramientas e incidencia.
-- [CALLE](domains/CALLE.md) — la realidad y las barreras de las personas que viven en la calle.
-- [DATOS](domains/DATOS.md) — datos abiertos, la guía como dataset, herramientas análogas y
-  lecciones de diseño.
-- [hack-the-map-2026](projects/hack-the-map-2026.md) — el hackathon del 2026-11-28 (active).
+- [ARRELS](domains/ARRELS.md) — Fundació Arrels: services, figures, tools and advocacy.
+- [STREET](domains/STREET.md) — the reality and the barriers faced by people living on the street.
+- [DATA](domains/DATA.md) — open data, the street guide as a dataset, similar tools and design
+  lessons.
+- [hack-the-map-2026](projects/hack-the-map-2026.md) — the hackathon of 2026-11-28 (active).
 
 ## Current state
 
-- **2026-11-27.** KB instanciada y publicada (D-0001, sustituida por D-0003: repo privado desde
-  el 2026-11-28). Consolidada la investigación en cinco
-  dossiers (R-0001…R-0004 y R-0053) con sus fuentes, hallazgos (F-), preguntas (Q-) e ideas (I-).
-  Hallazgo clave para el reto: Soliguia ya es el directorio de recursos sociales de Cataluña
-  (F-0043), así que el valor está en complementarlo, no en duplicarlo.
-- **Hoy, 2026-11-28.** El reto fue presentado a las 10:10 (F-0057): transformar la gestión
-  de la guía de calle → 3 bloques (backoffice, visualización digital, PDF imprimible).
-  Registrado en F-0056…F-0062 y R-0072. Las preguntas respondidas: Q-0001, Q-0003, Q-0005,
-  Q-0006, Q-0012. Pendiente: decidir el enfoque y registrar la propuesta elegida (D-####).
-- **Línea roja de privacidad** D-0002 aceptada: nunca mostrar dónde duerme una persona; solo
-  agregados por barrio o distrito.
+- **2026-11-27.** KB instantiated and published (D-0001, superseded by D-0003: private repo since
+  2026-11-28). Research consolidated into five dossiers (R-0001…R-0004 and R-0053) with their
+  sources, findings (F-), questions (Q-) and ideas (I-). Key finding for the challenge: Soliguia
+  is already the directory of social resources for Catalonia (F-0043), so the value lies in
+  complementing it, not duplicating it.
+- **Today, 2026-11-28.** The challenge was presented at 10:10 (F-0057): transform the management
+  of the street guide → 3 blocks (backoffice, digital visualisation, printable PDF). Recorded in
+  F-0056…F-0062 and R-0072. Answered: Q-0001, Q-0006, Q-0012; partly answered and still open:
+  Q-0003 (prizes, continuity) and Q-0005 (open-data licence). The team's Drive folder (R-0075)
+  holds the challenge materials, including the Jotform export that can seed the backoffice
+  (R-0076, F-0063…F-0065). Pending: decide the approach and record the chosen proposal (D-####).
+- **Privacy red line** D-0002 accepted: never show where a person sleeps; only aggregates by
+  neighbourhood or district.
+- **KB in English** (D-0004): since 2026-11-28 all subject content is written in English; the
+  existing content was translated the same day.
 
 ## Links
 
 - Hackathon: <https://www.capitole-consulting.com/blog/inscripcion-eventos/hack-the-map-hackathon-solidario/>
 - Fundació Arrels: <https://www.arrelsfundacio.org/es/>
-- Repositorio: <https://github.com/alexfdz/arrels-kb>
+- Repository: <https://github.com/alexfdz/arrels-kb>

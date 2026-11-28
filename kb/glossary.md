@@ -1,44 +1,44 @@
 # Glossary
 
-> Last updated: 2026-11-27
+> Last updated: 2026-11-28
 
 Terms specific to this subject. Use them consistently. A new term or acronym is added here before
-it is used elsewhere in the KB. Catalan official names are kept as they are, with their Spanish
-meaning.
+it is used elsewhere in the KB. Catalan and Spanish official names are kept as they are, with their
+English meaning.
 
 ## Controlled vocabulary
 
 | Avoid | Prefer | Note |
 |-------|--------|------|
-| indigente, mendigo, vagabundo | persona que vive en la calle · persona sin hogar | Arrels habla de "personas que viven en la calle" y de "personas sin hogar" (R-0009, R-0019) |
-| sintecho (como sustantivo) | persona sin techo (categoría ETHOS 1) | Solo cuando se refiere a la categoría ETHOS |
-| censo (para el conteo nocturno) | recuento | Arrels usó "censo" en 2016–2019 y "recuento" desde 2021 (R-0028, R-0017) |
-| ubicación de personas | agregado por barrio o distrito | Línea roja de privacidad (D-0002) |
+| "the homeless", "vagrant", "beggar", "indigent" (in Spanish sources: indigente, mendigo, vagabundo) | person living on the street · person experiencing homelessness | Arrels speaks of "personas que viven en la calle" [people living on the street] and "personas sin hogar" [people experiencing homelessness] (R-0009, R-0019) |
+| "roofless" or "sintecho" (as a noun) | roofless person (persona sin techo, ETHOS category 1) | Only when it refers to the ETHOS category |
+| census (for the night-time count) | street count (recuento) | Arrels used "censo" [census] in 2016–2019 and "recuento" [count] since 2021 (R-0028, R-0017) |
+| locations of people | aggregate by neighbourhood or district | Privacy red line (D-0002) |
 
 ## Terms
 
 | Term | Definition |
 |------|------------|
-| Acceso directo | Servicio al que una persona puede ir por su cuenta, sin derivación. Es el criterio de inclusión de la guía de Arrels (F-0017) |
-| Aporofobia | Rechazo u hostilidad hacia las personas pobres; Arrels la mide en su monográfico de victimización (F-0030) |
-| Arquitectura hostil | Elementos urbanos que impiden descansar o estar (bancos individuales, pinchos, barrotes). Arrels la mapea con voluntariado (F-0038) |
-| Arrels Localizador | App y formulario de Arrels para que la ciudadanía avise de personas que duermen en la calle; datos de uso interno (F-0013) |
-| Baja exigencia | Recurso con pocos requisitos de entrada (se admiten animales, pertenencias o consumo), p. ej. el Pis Zero (F-0011) |
-| Centro abierto | Espacio de Arrels en C/ Riereta 24 con acogida, orientación y servicios básicos, 365 días al año (F-0011) |
-| Consigna | Servicio para guardar bolsas y documentos. No hay consigna pública de larga duración en Barcelona (F-0012) |
-| Derivación | Acceso a un servicio a través de un trabajador o trabajadora social; lo contrario de acceso directo |
-| Equipo de calle | Profesionales y voluntariado que visitan a las personas donde duermen para crear vínculo |
-| ETHOS | Tipología europea de sinhogarismo de FEANTSA: sin techo, sin vivienda, vivienda insegura, vivienda inadecuada (R-0040) |
-| Guía "(Sobre)vivir en la calle en Barcelona" | Guía de Arrels de recursos de acceso directo; en catalán "(Sobre)viure al carrer a Barcelona" (F-0017) |
-| Housing First | Modelo que da primero una vivienda individual estable, sin condiciones previas, con apoyo social (F-0011) |
-| IMV | Ingreso Mínimo Vital, prestación estatal |
-| Llar Pere Barnés | Residencia de Arrels para personas con salud frágil, abierta en 2007 (F-0011) |
-| Padrón sin domicilio fijo | Empadronamiento de quien no tiene vivienda; da acceso a tarjeta sanitaria y prestaciones (F-0032) |
-| Pis Zero | Recurso nocturno de baja exigencia de Arrels, abierto en 2017 (F-0011) |
-| PyBCN | Python Barcelona, comunidad y asociación coorganizadora del hackathon (F-0001) |
-| Recuento | Conteo nocturno, en una sola noche, de las personas que duermen al raso; el de Arrels es una cifra de mínimos (F-0025) |
-| RGC | Renda Garantida de Ciutadania, prestación de la Generalitat |
-| SAIER | Servei d'Atenció a Immigrants, Emigrants i Refugiats: puerta de entrada municipal para personas extracomunitarias con menos de dos años en España |
-| SASSEP | Servei d'Atenció Social al Sensellarisme a l'Espai Públic: equipos de calle municipales; su estimación mensual es la cifra oficial de calle (F-0027) |
-| SOASS | Servei d'Orientació i Atenció Social al Sensellarisme (Pg. Pujades 29); la guía de Arrels lo llama también SIS (F-0020) |
-| XAPSLL | Xarxa d'Atenció a Persones Sense Llar: red de Barcelona de entidades y Ajuntament; publica la diagnosis anual (F-0027) |
+| aporophobia (aporofobia) | Rejection of or hostility towards poor people; Arrels measures it in its monograph on victimisation (F-0030) |
+| Arrels Localizador | Arrels' app and form for members of the public to report people sleeping on the street; the data is for internal use (F-0013) |
+| belongings storage (consigna) | Service for storing bags and documents. There is no long-term public belongings storage in Barcelona (F-0012) |
+| direct access (acceso directo) | A service a person can go to on their own, without a referral. It is the inclusion criterion for Arrels' street guide (F-0017) |
+| ETHOS | FEANTSA's European typology of homelessness: roofless, houseless, insecure housing, inadequate housing (R-0040) |
+| hostile architecture (arquitectura hostil) | Urban elements that prevent people from resting or staying (individual seats, spikes, bars). Arrels maps it with volunteers (F-0038) |
+| Housing First | Model that first provides a stable individual home, with no preconditions, together with social support (F-0011) |
+| IMV | Ingreso Mínimo Vital (minimum living income), a state benefit |
+| Llar Pere Barnés | Arrels' residence for people in fragile health, opened in 2007 (F-0011) |
+| low-threshold (baja exigencia) | A resource with few entry requirements (animals, belongings or substance use are accepted), e.g. Pis Zero (F-0011) |
+| municipal register without a fixed address (padrón sin domicilio fijo) | Registering in the padrón for someone who has no home; it gives access to a health card and benefits (F-0032) |
+| open centre (centro abierto) | Arrels' space at C/ Riereta 24 with reception, guidance and basic services, 365 days a year (F-0011) |
+| Pis Zero | Arrels' low-threshold night-time resource, opened in 2017 (F-0011) |
+| PyBCN | Python Barcelona, the community and association co-organising the hackathon (F-0001) |
+| referral (derivación) | Access to a service through a social worker; the opposite of direct access |
+| RGC | Renda Garantida de Ciutadania (guaranteed citizenship income), a Generalitat benefit |
+| SAIER | Servei d'Atenció a Immigrants, Emigrants i Refugiats (service for immigrants, emigrants and refugees): the municipal entry point for people from outside the EU who have been in Spain for less than two years |
+| SASSEP | Servei d'Atenció Social al Sensellarisme a l'Espai Públic (social care service for homelessness in public space): the municipal street outreach teams; its monthly estimate is the official figure for people on the street (F-0027) |
+| SOASS | Servei d'Orientació i Atenció Social al Sensellarisme (homelessness guidance and social care service; Pg. Pujades 29); Arrels' street guide also calls it SIS (F-0020) |
+| street count (recuento) | A night-time count, on a single night, of the people sleeping rough; Arrels' count is a minimum figure (F-0025) |
+| street guide "(Sobre)vivir en la calle en Barcelona" | Arrels' guide to direct-access resources; in Catalan "(Sobre)viure al carrer a Barcelona" (F-0017) |
+| street outreach team (equipo de calle) | Professionals and volunteers who visit people where they sleep to build a relationship |
+| XAPSLL | Xarxa d'Atenció a Persones Sense Llar (network for the care of people experiencing homelessness): Barcelona's network of social organisations and the City Council (Ajuntament de Barcelona); it publishes the annual diagnosis (F-0027) |

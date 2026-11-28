@@ -5,7 +5,7 @@ Capitole Consulting with **[Fundació Arrels](https://www.arrelsfundacio.org/es/
 foundation that accompanies people who live on the street. It consolidates research on the
 hackathon, on Arrels and its practical guide, on the challenges faced by people living on the
 street in Barcelona and by the foundation, and on the open data and tools a team could build on.
-Content is in Spanish; structure follows the
+Content is in English; structure follows the
 [knowledge-base-template](https://github.com/alexfdz/knowledge-base-template).
 
 > Start at [`CLAUDE.md`](CLAUDE.md) (routing) and [`context.md`](context.md) (current state).

@@ -5,117 +5,122 @@
 
 ## Orientation
 
-Arrels Fundació es la entidad destinataria del reto de Hack the Map: una fundación privada de
-Barcelona que acompaña a personas que viven en la calle desde 1987 (F-0007). Trabaja en tres
-líneas: atender, sensibilizar y denunciar. Este dominio recoge cómo es la organización, qué
-servicios presta, qué herramientas y datos tiene y qué pide a las administraciones. La realidad
-de las personas en la calle está en [CALLE](CALLE.md); los datos y herramientas sobre los que
-construir, en [DATOS](DATOS.md).
+Arrels Fundació is the organisation the Hack the Map challenge is for: a private Barcelona
+foundation that has accompanied people living on the street since 1987 (F-0007). It works along
+three lines: providing care, raising awareness and speaking out. This domain covers what the
+organisation is like, which services it provides, which tools and data it has and what it asks of
+public administrations. The reality of people living on the street is in [STREET](STREET.md); the
+data and tools to build on, in [DATA](DATA.md).
 
-El centro de gravedad ahora: Arrels produce datos que la administración no tiene (recuento,
-encuesta anual, registro de muertes, mapa de arquitectura hostil, guía de recursos), pero los
-mantiene en herramientas sueltas y casi todo a mano (F-0013). Ahí es donde un hackathon puede
-aportar algo que Arrels pueda sostener después.
+The centre of gravity now: Arrels produces data that the administration does not have (street
+count, annual survey, register of deaths, hostile architecture map, street guide), but keeps it in
+disconnected tools and almost entirely by hand (F-0013). That is where a hackathon can contribute
+something Arrels can sustain afterwards.
 
 ## How it works
 
-- **Escala (2025).** 3.338 personas atendidas, 686 visitadas en calle, 2.697 en el centro
-  abierto, 264 alojadas; 102 trabajadores y 355 voluntarios (F-0009). Toma la **memoria anual**
-  como cifra canónica: las notas y resúmenes publican cifras provisionales distintas.
-- **Dinero.** 6,29 M€ de ingresos en 2025, 69 % privado; dependencia pública del Ajuntament y la
-  Generalitat, con quienes mantiene conflictos de incidencia (F-0010, F-0034).
-- **Servicios.** Escalera de baja exigencia: equipo de calle → centro abierto (ducha, ropero,
-  consigna, correspondencia, orientación) → Pis Zero → Llar Pere Barnés → pisos y Housing First
-  (F-0011). La consigna es la mayor de la ciudad y tiene lista de espera (F-0012).
-- **Guía de recursos.** Arrels edita desde 2019 la guía de recursos de acceso directo, que usa
-  también como "fotografía" de la oferta de la ciudad (F-0017, F-0022). Detalle como dataset en
-  [DATOS](DATOS.md).
-- **Datos propios.** Recuento nocturno bienal o anual (F-0025, F-0039), encuesta anual de calle
-  (F-0028), informe de muertes (F-0031), monográficos de aporofobia y salud (F-0030), mapa de
-  arquitectura hostil (F-0038) y avisos del Localizador, que son de uso interno (F-0013).
-- **Voluntariado masivo puntual.** Cada recuento necesita 500–600 voluntarios formados en pocos
-  días, con móvil e internet (F-0039).
-- **Redes e incidencia.** XAPSLL, FEANTSA, Housing First (F-0014); promotora de la ley catalana
-  de sinhogarismo (F-0015); reivindicaciones municipales concretas (F-0016).
-- **Liderazgo.** Directora y presidencia del patronato en F-0008.
+- **Scale (2025).** 3,338 people assisted, 686 visited on the street, 2,697 at the open centre,
+  264 housed; 102 staff and 355 volunteers (F-0009). Take the **annual report** as the canonical
+  figure: press notes and summaries publish different provisional figures.
+- **Money.** €6.29M of income in 2025, 69% private; dependence on public funding from the City
+  Council (Ajuntament de Barcelona) and the Generalitat, with which it has advocacy disputes
+  (F-0010, F-0034).
+- **Services.** Low-threshold ladder: street team → open centre (shower, clothing bank, belongings
+  storage, mail, guidance) → Pis Zero → Llar Pere Barnés → flats and Housing First (F-0011). Its
+  belongings storage is the largest in the city and has a waiting list (F-0012).
+- **Street guide.** Since 2019 Arrels has published the guide to direct-access resources, which it
+  also uses as a "snapshot" of what the city offers (F-0017, F-0022). Upkeep is manual and yearly:
+  phone calls and a Jotform form → Excel → review by two staff → Word for the print map → WordPress
+  for the web guide (F-0059). The hackathon challenge is to automate that circuit (F-0056). Detail
+  as a dataset in [DATA](DATA.md).
+- **Own data.** Biennial or annual night-time street count (F-0025, F-0039), annual street survey
+  (F-0028), deaths report (F-0031), monographs on aporophobia and health (F-0030), hostile
+  architecture map (F-0038) and alerts from the Localizador, which are for internal use (F-0013).
+- **Large one-off volunteer turnout.** Each street count needs 500–600 volunteers trained within a
+  few days, with a mobile phone and internet (F-0039).
+- **Networks and advocacy.** XAPSLL, FEANTSA, Housing First (F-0014); promoter of the Catalan
+  homelessness law (F-0015); specific municipal demands (F-0016).
+- **Leadership.** Director and chair of the board of trustees in F-0008.
 
 ## What is decided here
 
-Nada todavía.
+Nothing yet.
 
 ## Open questions
 
-### Q-0005 — ¿Permite Arrels reutilizar su guía como datos abiertos?
+### Q-0005 — Does Arrels allow its guide to be reused as open data?
 
-El aviso legal reserva todos los derechos (F-0021). Cualquier mapa público construido sobre la
-guía necesita su autorización escrita. Si no la da, el prototipo puede usar datos municipales
-abiertos (R-0034) y mostrar la guía solo como enlace.
+The legal notice reserves all rights (F-0021). For the hackathon, Arrels hands over the guide's
+data itself as challenge material (R-0072, R-0076), so the prototype can use it. Publishing it as
+open data, or reusing it outside Arrels' own tool, still needs Arrels' written authorisation.
 
-### Q-0006 — ¿Cómo se mantiene la guía?
+### Q-0007 — Who would maintain whatever comes out of the hackathon?
 
-No hay política de actualización publicada. Las páginas muestran fechas distintas por categoría
-y las versiones ES, CA y EN no coinciden (F-0018, F-0020). Saber quién la mantiene y cómo decide
-si una solución de "guía viva" (I-0006) encaja en su forma de trabajar.
+Arrels has no visible product team; the app was built by a supplier (BaseTIS) and the rest are
+free SaaS tools (F-0013). Anything that cannot be maintained with a low technical burden will
+probably die after the demo. The challenge itself asks for free or open-source technology that
+Arrels can run without technical staff, plus documentation so others can continue (F-0062).
 
-### Q-0007 — ¿Quién mantendría lo que salga del hackathon?
+### Q-0008 — Can the hostile architecture map be reused?
 
-Arrels no tiene equipo de producto visible; la app la hizo un proveedor (BaseTIS) y el resto son
-SaaS gratuitos (F-0013). Lo que no se pueda mantener con poca carga técnica probablemente muera
-tras la demo.
+It is public and exportable, but has no declared licence, and the linked photos should be
+reviewed in case people appear in them before they are reused (F-0038). In addition, some
+descriptions say where a specific person sleeps (F-0052): it would be worth telling Arrels so that
+it can clean them up on the public map.
 
-### Q-0008 — ¿Se puede reutilizar el mapa de arquitectura hostil?
+### Q-0009 — How is the street count organised today?
 
-Es público y exportable, pero no tiene licencia declarada, y las fotos enlazadas deberían
-revisarse por si aparecen personas antes de reutilizarlas (F-0038). Además, algunas descripciones
-cuentan dónde duerme una persona concreta (F-0052): convendría avisar a Arrels para que las
-limpie en el mapa público.
+Volunteers go in pairs with a "zone map"; it is not recorded whether the map is digital or how the
+data are collected (F-0039). It is an opportunity (I-0003) twelve days after the hackathon.
 
-### Q-0009 — ¿Cómo se organiza hoy el recuento?
+### Q-0011 — Does Arrels feed Soliguia?
 
-Los voluntarios van en parejas con un "mapa de zona"; no consta si el mapa es digital ni cómo se
-recogen los datos (F-0039). Es una oportunidad (I-0003) a doce días del hackathon.
-
-### Q-0011 — ¿Arrels alimenta Soliguia?
-
-Soliguia ya cubre Cataluña con revisión periódica (F-0043). Si Arrels ya publica allí sus
-servicios, cualquier mapa del hackathon debería apoyarse en ese trabajo; si no, puede ser una
-recomendación tan útil como el prototipo.
+Soliguia already covers Catalonia with periodic review (F-0043). If Arrels already publishes its
+services there, any hackathon map should build on that work; if not, that may be a recommendation
+as useful as the prototype.
 
 ## What each resource means here
 
-**R-0002 · Dossier: perfil organizativo** — la fuente de detalle de este dominio: historia,
-servicios, series 2022–2025, gobernanza, investigación y herramientas, con 74 fuentes.
+**R-0002 · Dossier: organisational profile** — the detailed source for this domain: history,
+services, 2022–2025 series, governance, research and tools, with 74 sources.
 
-**R-0022 · Memoria 2025** — la cifra canónica de actividad y economía de 2025 (F-0009, F-0010).
+**R-0022 · Memoria 2025** — the canonical figures for 2025 activity and finances (F-0009, F-0010).
 
-**R-0008 · Nota sobre el acceso a servicios básicos (2026-11-13)** — aquí cuenta como el
-posicionamiento público más reciente de Arrels cuatro días después de anunciarse el hackathon:
-presenta la guía 2026 y pide servicios básicos por distrito. Es probablemente el marco con el
-que Arrels llega al reto.
+**R-0008 · Note on access to basic services (2026-11-13)** — here it counts as Arrels' most recent
+public position, four days after the hackathon was announced: it presents the 2026 guide and calls
+for basic services in every district. It is probably the framing Arrels brings to the challenge.
 
-**R-0009 · Guía práctica (web)** — el producto informativo de Arrels más cercano a un "mapa";
-aquí interesa como servicio que Arrels mantiene, no como dataset.
+**R-0009 · Street guide (web)** — Arrels' information product closest to a "map"; here it matters
+as a service Arrels maintains, not as a dataset.
 
-**R-0013 · Mapa colaborativo de arquitectura hostil** — el único producto que Arrels llama
-literalmente "mapa" y que sigue activo (cuarta edición en 2026); herramienta de sensibilización
-con escuelas y voluntariado (F-0038).
+**R-0013 · Collaborative hostile architecture map** — the only product Arrels literally calls a
+"map" that is still active (fourth edition in 2026); an awareness-raising tool used with schools
+and volunteers (F-0038).
 
-**R-0016 · App Arrels Localizador** — canal ciudadano de aviso que activa al equipo de calle. Sus
-datos son ubicaciones de personas y Arrels los declara de uso interno: no son material para un
-mapa público (D-0002).
+**R-0016 · Arrels Localizador app** — a channel for the public to send alerts, which activates the
+street team. Its data are locations of people and Arrels declares them for internal use: they are
+not material for a public map (D-0002).
 
-**R-0018 · Convocatoria del recuento 2026** — la próxima operación masiva de Arrels, doce días
-después del hackathon (F-0039).
+**R-0018 · 2026 street count call for volunteers** — Arrels' next mass operation, twelve days after
+the hackathon (F-0039).
 
-**R-0012 · Aviso legal** — fija que nada de la web de Arrels se puede reutilizar sin permiso.
+**R-0012 · Aviso legal** — establishes that nothing on Arrels' website may be reused without
+permission.
 
-**R-0025 · Qué proponemos** y **R-0026 · Ley de sinhogarismo** — las reivindicaciones con las
-que conviene alinear el relato de impacto de cualquier prototipo (F-0015, F-0016).
+**R-0072 · Challenge guide** — what Arrels asks of the hackathon and how it maintains the guide
+today (F-0056, F-0059).
+
+**R-0076 · Jotform export**, **R-0077 · 2026 print guide** and **R-0078 · Word manuscript** — the
+three stages of today's manual circuit; detail in [DATA](DATA.md).
+
+**R-0025 · Qué proponemos** and **R-0026 · Homelessness law** — the demands that the impact story
+of any prototype should align with (F-0015, F-0016).
 
 ## Tasks
 
-- [ ] Preguntar a Arrels por el permiso de reutilización de la guía y por quién mantendría el prototipo | plazo: 2026-11-28 | complejidad: low | owner: @equipo | espera: @arrels | tags: datos, licencia | fuente: hallazgo F-0021
-  - Contexto: sin autorización escrita no se puede publicar un mapa basado en la guía (Q-0005, Q-0007).
+- [ ] Ask Arrels about permission to reuse the guide and about who would maintain the prototype | plazo: 2026-11-28 | complejidad: low | owner: @team | espera: @arrels | tags: data, licence | fuente: hallazgo F-0021
+  - Contexto: without written authorisation, a map based on the guide cannot be published (Q-0005, Q-0007).
+  - Contexto (2026-11-28): the challenge provides the guide's data for the prototype (R-0072, R-0076); still open: the open-data licence and who maintains the result after the event (session of 2026-11-28).
 
 ## Changelog
 
@@ -123,3 +128,5 @@ que conviene alinear el relato de impacto de cualquier prototipo (F-0015, F-0016
 |------|--------|
 | 2026-11-27 | Page created from the research dossiers R-0002 and R-0003; added Q-0011 (Soliguia). |
 | 2026-11-28 | Q-0008: hostile-architecture descriptions name people (F-0052). |
+| 2026-11-28 | Translated to English (D-0004). |
+| 2026-11-28 | Guide upkeep and challenge materials (F-0059, R-0072, R-0076…R-0078); removed Q-0006, now answered. |

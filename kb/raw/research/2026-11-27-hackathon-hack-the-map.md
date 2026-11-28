@@ -1,265 +1,266 @@
-# Hack the Map — Hackatón solidario (Capitole × Python Barcelona × Arrels Fundació)
+# Hack the Map — Solidarity Hackathon (Capitole × Python Barcelona × Arrels Fundació)
 
-> Dossier de investigación para la base de conocimiento. Fecha de consulta de todas las fuentes: **27/11/2026** (víspera del evento).
-> Convenciones: cada dato lleva su fuente como `[Sn]` (las URL están en la sección 8 y como enlaces al final del documento). Lo que no dice ninguna fuente y es deducción propia va marcado **Inferencia:**. "No consta" significa que el dato no aparece en las fuentes revisadas (se indica dónde se buscó).
-
----
-
-## 1. Resumen
-
-- **Qué es:** un hackatón solidario de un día para resolver "un reto real" de Arrels Fundació, que organizan Capitole y la comunidad Python Barcelona (PyBCN) [S1][S3].
-- **Cuándo y dónde:** sábado 28/11/2026, de 9:30 a 19:00, de forma presencial en las oficinas de Capitole (C/ Balmes 89, 7.ª planta, 08008 Barcelona) [S1][S3]. La propia página de Capitole da dos horas de inicio distintas (9:30 y 9:20) [S1].
-- **Participación:** gratuita y con plazas limitadas; incluye desayuno y comida. Está abierta a perfiles de desarrollo, datos, diseño y producto, y no hace falta saber programar. Los equipos son de 4 personas como máximo, y quien vaya sin equipo recibe uno [S1].
-- **Formato:** Arrels presenta el reto a las 10:00, se trabaja unas 5,5 h en dos bloques, cada equipo hace la demo de su **prototipo** ante Arrels y un jurado a las 17:00 y a las 18:00 se anuncia "la propuesta finalista" [S1].
-- **Lo que no se ha publicado:** el enunciado concreto del reto, los datos o APIs que se facilitarán, los criterios de evaluación, la composición del jurado, los premios, la licencia o propiedad intelectual del código y el seguimiento posterior. No figura en ninguna fuente pública revisada [S1][S3][S4][S6].
-- **Inferencia:** el "mapa" con más probabilidades es el **mapa colaborativo de arquitectura hostil** de Arrels. Es un Google My Maps creado en 2018, con unos 1.680 puntos exportables en KML y problemas de calidad de datos y de herramienta que están documentados [S19][S22][S24]. Otras opciones plausibles son la guía de recursos "(Sobre)viure al carrer", actualizada el 13/11/2026 [S25][S26], o las herramientas del recuento nocturno del 10/12/2026 [S17].
-- **Capitole:** consultora tecnológica fundada en Barcelona en 2015, del grupo Smart4Engineering. Tiene más de 1.500 profesionales (oct. 2026) y prevé más de 1.800 desde el 1/1/2027 tras integrar Profile [S11][S12]. No se ha encontrado ningún hackatón solidario previo ni ninguna fundación o programa de RSC público suyo [S34].
+> Research dossier for the knowledge base. Date of retrieval of all sources: **27/11/2026** (eve of the event).
+> Conventions: each data point carries its source as `[Sn]` (URLs are in section 8 and as links at the end of the document). Information not stated in any source, but inferred, is marked **Inference:**. "Not recorded" means the data does not appear in the reviewed sources (where it was searched is indicated).
+> Translated from Spanish on 2026-11-28 (D-0004).
 
 ---
 
-## 2. Datos del evento
+## 1. Summary
 
-| Campo | Valor | Fuente |
+- **What it is:** a one-day solidarity hackathon to solve "a real challenge" from Arrels Fundació, organised by Capitole and the Python Barcelona community (PyBCN) [S1][S3].
+- **When and where:** Saturday 28/11/2026, from 9:30 to 19:00, in person at Capitole's offices (C/ Balmes 89, 7th floor, 08008 Barcelona) [S1][S3]. Capitole's own page gives two different start times (9:30 and 9:20) [S1].
+- **Participation:** free and with limited places; includes breakfast and lunch. Open to development, data, design and product profiles, and no programming knowledge is required. Teams have a maximum of 4 people, and those attending without a team are assigned one [S1].
+- **Format:** Arrels presents the challenge at 10:00, work takes place over approximately 5.5 hours in two blocks, each team gives a demo of their **prototype** to Arrels and a jury at 17:00, and at 18:00 "la propuesta finalista" [the winning proposal] is announced [S1].
+- **What has not been published:** the specific challenge brief, the data or APIs that will be provided, the evaluation criteria, the jury composition, the prizes, the licence or intellectual property of the code, and any follow-up plans. This does not appear in any public source reviewed [S1][S3][S4][S6].
+- **Inference:** the most probable "map" is Arrels' **collaborative hostile architecture map**. It is a Google My Maps created in 2018, with around 1,680 exportable points in KML, with documented data-quality and tool issues [S19][S22][S24]. Other plausible options are the street guide "(Sobre)viure al carrer", updated on 13/11/2026 [S25][S26], or tools for the overnight street count on 10/12/2026 [S17].
+- **Capitole:** a technology consultancy founded in Barcelona in 2015, part of the Smart4Engineering group. It has more than 1,500 professionals (Oct. 2026) and expects more than 1,800 from 01/01/2027 after integrating Profile [S11][S12]. No previous solidarity hackathon or public foundation or CSR programme has been found [S34].
+
+---
+
+## 2. Event data
+
+| Field | Value | Source |
 |---|---|---|
-| Nombre | "Hack the Map: Hackatón Solidario" (en Meetup: "Hackathon: Hack the Map") | [S1][S3] |
-| Organiza | Capitole (sede, inscripción y marketing) junto con la comunidad Python Barcelona. En Meetup se presenta como un encuentro conjunto de PyBCN, Arrels Fundació y Capitole | [S1][S3] |
-| Entidad beneficiaria / dueña del reto | Arrels Fundació (Barcelona), que trabaja con personas que viven en la calle | [S1][S3][S31] |
-| Logos en la imagen oficial | Capitole, python barcelona y arrels fundació | [S2] |
-| Patrocinadores | No consta, aparte de los tres logos. Revisados [S1], [S2], [S3], [S4] y [S6] | — |
-| Fecha | Sábado 28 de noviembre. [S1] no indica el año, pero se publicó el 09/11/2026. Meetup indica `2026-11-28T09:30+01:00` | [S1][S3] |
-| Horario | 9:30–19:00 en la cabecera, la imagen y Meetup. La FAQ de [S1] dice "de 9:20h a 19h" (ver contradicciones) | [S1][S2][S3] |
-| Duración | 1 día (unas 9,5 h). Tiempo neto de desarrollo: unas 5,5 h (10:30–13:30 y 14:30–17:00). *Cálculo propio a partir de la agenda* | [S1] |
-| Modalidad | Presencial (Meetup: `eventType: PHYSICAL`, `isOnline: false`) | [S1][S3] |
-| Lugar | Oficinas de Capitole, C/ Balmes 89, 7.ª planta, Eixample, 08008 Barcelona | [S1][S3][S4] |
-| Público | "Cualquier persona con ganas de aportar": desarrollo, datos, diseño o producto. "No hace falta saber programar" | [S1] |
-| Perfiles del formulario | Backend, Frontend, Datos, Diseño UX/UI, Producto, Otro | [S1] |
-| Equipos | Máximo 4 personas. Si vais en equipo, cada miembro se inscribe por separado con el mismo nombre de equipo exacto. A quien vaya solo se le asigna equipo. Los equipos se forman a las 10:00 | [S1] |
-| Inscripción | Obligatoria y previa, mediante el formulario de [S1]: nombre, apellido, email, empresa, perfil, si viene con equipo, nombre del equipo, intereses y aceptación de la política de privacidad. Sin registro confirmado no se garantiza el acceso | [S1] |
-| Plazo de inscripción | No consta. El 27/11/2026 el formulario seguía visible y Meetup mostraba `rsvpState: JOIN_OPEN` | [S1][S3] |
-| Coste | Gratuito. Incluye desayuno y comida, y al cierre hay "picoteo" | [S1][S3] |
-| Aforo | "Plazas limitadas", sin cifra. En Meetup, el límite de RSVP es 50 y había 12 confirmados el 27/11/2026 (Meetup no es el registro oficial) | [S1][S3] |
-| Qué llevar | Portátil y cargador. La organización pone wifi, enchufes y comida | [S1] |
-| Cancelaciones | Avisar al canal genérico de marketing de Capitole (marketing@capitole-consulting.com) para liberar la plaza | [S1] |
-| Datos personales | Al inscribirse se acepta la política de privacidad de Capitole y el tratamiento de datos para gestionar la inscripción. Recibir comunicaciones futuras es opcional | [S1] |
-| Idioma | No consta. La página está en castellano y el anuncio de Meetup es bilingüe (castellano e inglés) | [S1][S3] |
-| Código de conducta | No consta ninguno específico del evento. PyBCN tiene un código de conducta general para su comunidad y sus eventos | [S9] |
-| Publicación de la página | Publicada el 09/11/2026 y modificada el 12/11/2026 (metadatos JSON-LD). El evento de Meetup se creó el 16/11/2026 | [S1][S3] |
+| Name | "Hack the Map: Hackatón Solidario" (on Meetup: "Hackathon: Hack the Map") | [S1][S3] |
+| Organises | Capitole (venue, registration and marketing) together with the Python Barcelona community. On Meetup it is presented as a joint event of PyBCN, Arrels Fundació and Capitole | [S1][S3] |
+| Beneficiary organisation / challenge owner | Arrels Fundació (Barcelona), which works with people living on the street | [S1][S3][S31] |
+| Logos in the official image | Capitole, python barcelona and arrels fundació | [S2] |
+| Sponsors | Not recorded, beyond the three logos. Reviewed [S1], [S2], [S3], [S4] and [S6] | — |
+| Date | Saturday 28 November. [S1] does not state the year, but was published on 09/11/2026. Meetup shows `2026-11-28T09:30+01:00` | [S1][S3] |
+| Schedule | 9:30–19:00 in the header, the image and Meetup. The FAQ on [S1] says "de 9:20h a 19h" [from 9:20 to 19:00] (see contradictions) | [S1][S2][S3] |
+| Duration | 1 day (around 9.5 hours). Net development time: around 5.5 hours (10:30–13:30 and 14:30–17:00). *Own calculation based on the schedule* | [S1] |
+| Format | In person (Meetup: `eventType: PHYSICAL`, `isOnline: false`) | [S1][S3] |
+| Venue | Capitole offices, C/ Balmes 89, 7th floor, Eixample, 08008 Barcelona | [S1][S3][S4] |
+| Audience | "Anyone who wants to contribute": development, data, design or product. "No programming knowledge required" | [S1] |
+| Registration form profiles | Backend, Frontend, Data, UX/UI Design, Product, Other | [S1] |
+| Teams | Maximum 4 people. If attending as a team, each member registers separately with the exact same team name. Those attending alone are assigned a team. Teams are formed at 10:00 | [S1] |
+| Registration | Mandatory and in advance, via the form on [S1]: first name, surname, email, company, profile, whether attending with a team, team name, interests and acceptance of the privacy policy. Access is not guaranteed without confirmed registration | [S1] |
+| Registration deadline | Not recorded. On 27/11/2026 the form was still visible and Meetup showed `rsvpState: JOIN_OPEN` | [S1][S3] |
+| Cost | Free. Includes breakfast and lunch, and there are snacks at the close | [S1][S3] |
+| Capacity | "Limited places", with no figure given. On Meetup, the RSVP limit is 50 and there were 12 confirmed on 27/11/2026 (Meetup is not the official registration) | [S1][S3] |
+| What to bring | Laptop and charger. The organisers provide wifi, power sockets and food | [S1] |
+| Cancellations | Notify Capitole's general marketing channel (marketing@capitole-consulting.com) to release the place | [S1] |
+| Personal data | By registering, participants accept Capitole's privacy policy and the processing of their data to manage registration. Receiving future communications is optional | [S1] |
+| Language | Not recorded. The page is in Spanish and the Meetup announcement is bilingual (Spanish and English) | [S1][S3] |
+| Code of conduct | No code specific to this event has been found. PyBCN has a general code of conduct for its community and events | [S9] |
+| Page publication | Published on 09/11/2026 and modified on 12/11/2026 (JSON-LD metadata). The Meetup event was created on 16/11/2026 | [S1][S3] |
 
-### Agenda oficial [S1]
+### Official schedule [S1]
 
-| Hora | Bloque | Contenido (parafraseado) |
+| Time | Block | Content (paraphrased) |
 |---|---|---|
-| 9:30 | Desayuno y bienvenida | Recogida de acreditación y café |
-| 10:00 | Presentación del reto | Arrels explica el reto y se forman los equipos |
-| 10:30 | Manos a la obra | Trabajo en equipos mixtos de desarrollo, datos, diseño y producto |
-| 13:30 | Comida | Pausa |
-| 14:30 | Segunda vuelta | "Recta final" para terminar el prototipo y preparar la demo |
-| 17:00 | Demos | Cada equipo presenta su prototipo a Arrels y al jurado |
-| 18:00 | Cierre y networking | Anuncio de "la propuesta finalista", picoteo y networking hasta las 19:00 |
+| 9:30 | Breakfast and welcome | Badge collection and coffee |
+| 10:00 | Challenge presentation | Arrels presents the challenge and teams are formed |
+| 10:30 | Hands on | Work in mixed teams of development, data, design and product |
+| 13:30 | Lunch | Break |
+| 14:30 | Second round | "Recta final" [final stretch] to finish the prototype and prepare the demo |
+| 17:00 | Demos | Each team presents its prototype to Arrels and the jury |
+| 18:00 | Closing and networking | Announcement of "la propuesta finalista" [the winning proposal], snacks and networking until 19:00 |
 
-### Contradicciones y anomalías entre fuentes
+### Contradictions and anomalies between sources
 
-1. **Hora de inicio:** la cabecera, la agenda, la imagen y Meetup dicen 9:30, pero la FAQ de la misma página dice 9:20 [S1][S2][S3]. *Inferencia:* la de la FAQ es probablemente una errata, porque las demás fuentes coinciden en 9:30.
-2. **Coste:** Capitole dice que es "completamente gratuita" y Meetup no tiene tarifa (`feeSettings: null`), pero el agregador HackBarna lo etiqueta como "Paid" [S1][S3][S4]. *Inferencia:* es un error del agregador.
-3. **Modal de confirmación:** el HTML de [S1] incluye un mensaje de "¡Gracias por registrarte!" con la fecha "Miércoles 17 de Junio a las 9:00 CEST". *Inferencia:* son restos de una plantilla de otro evento y no afectan a la fecha real.
-4. **Presencia de Capitole en Portugal:** en oct. 2026 Capitole dice tener presencia en España, Portugal, Bélgica y Luxemburgo [S13]. En nov. 2026 habla solo de España, Bélgica y Luxemburgo [S11][S14], aunque su página de contacto sigue listando una oficina en Lisboa [S16].
-5. **Organizador principal:** [S1] lo presenta como evento de Capitole "de la mano de" PyBCN, mientras que Meetup lo presenta como un encuentro a partes iguales de PyBCN, Arrels y Capitole [S3]. Es una diferencia de matiz, no una contradicción.
-
----
-
-## 3. El reto
-
-### Lo que dicen las fuentes
-
-- **Objetivo:** "resolver un reto real de Arrels Fundació" en un día [S1]. La meta-descripción de la página lo resume como crear "un prototipo para personas sin hogar" [S1]. Una publicación de Capitole en LinkedIn habla de "hackear un reto real de una entidad social" en equipo [S6].
-- **Cuándo se conoce:** Arrels lo presenta el mismo día a las 10:00 [S1]. No se ha encontrado ningún enunciado publicado antes.
-- **Entregable esperado:** un **prototipo** que se presenta en una **demo** a Arrels y al jurado [S1]. No se especifica si debe ser una aplicación, una web, un análisis de datos o un diseño.
-- **Perfiles buscados:** desarrollo (backend y frontend), datos, diseño UX/UI y producto [S1][S3]. Los intereses que ofrece el formulario coinciden con las áreas de práctica de Capitole: Infra & Cybersecurity, Industry 4.0 & Engineering, Methods & Transformation, Software Development, QA y Data & AI [S1].
-- **El "mapa":** el nombre ("Hack the Map") y la estética de la imagen (curvas de nivel y cuadrícula con coordenadas) evocan un mapa [S2]. Ninguna fuente dice qué mapa es.
-
-### Lo que no consta (y dónde se buscó)
-
-- **Enunciado concreto del problema:** no consta. Revisados [S1] (incluidos el HTML completo, los metadatos, los campos ocultos del formulario y la FAQ), [S3], [S4], [S5], [S6] y la búsqueda interna de Arrels ("hackathon", "hackató" y "capitole"), que no dio resultados relevantes [S33].
-- **Datos, datasets o APIs facilitados:** no consta en las mismas fuentes.
-- **Restricciones técnicas o stack sugerido:** no consta. Solo se menciona a la "comunidad Python de Barcelona" [S1]. *Inferencia:* Python será habitual, pero nada indica que sea obligatorio.
-
-### Contexto de Arrels: los "mapas" que ya existen (hechos)
-
-Estos datos describen herramientas reales de Arrels. **Que alguna sea el objeto del reto no está confirmado** (ver sección 6).
-
-**A. Mapa colaborativo de arquitectura hostil**
-- Es un mapa de Google My Maps en el que voluntarios y estudiantes suben fotos y ubicaciones de elementos urbanos hostiles: bancos individuales, pinchos, barrotes, etc. [S19][S20][S23].
-- Se creó en 2018 y puede contener información antigua. Las instrucciones de 2023 piden marcar los puntos nuevos con un color por año, editar los existentes y borrar los que ya no existen [S21][S22].
-- **Fricciones documentadas:** subir puntos requiere un móvil Android ("Iphone no és compatible") y toda la edición es manual: color, foto y texto [S22].
-- **Crecimiento:** 334 elementos nuevos en el primer mapeo colaborativo de feb. 2023 (540 puntos en total) [S21]; casi 950 puntos en ene. 2025 [S20]; 1.200 elementos solo en Barcelona en feb. 2026 [S19]. La cuarta edición (24/02–03/03/2026) contó con más de 500 estudiantes de 16 centros [S19].
-- **Dataset (consulta propia el 27/11/2026):** el mapa se puede exportar en KML y se titula "Arquitectura hostil contra les persones sense llar" [S24]. Tiene 1.678 placemarks: 1.672 puntos y 6 líneas. Hay una capa "Elements hostils" con 1.327 puntos, otra "2026" con 333, capas vacías sin nombre y capas residuales de rutas ("Indicaciones de…") [S24]. 1.134 puntos tienen fotos enlazadas (`gx_media_links`) y 1.443 tienen descripción [S24]. 25 puntos quedan fuera de Cataluña, lo que apunta a coordenadas erróneas, y 7 no tienen nombre [S24].
-- El mapa de 2023 enlazaba a otro identificador de My Maps distinto del actual [S21], así que ha habido al menos dos versiones.
-
-**B. Guía y mapa de recursos "(Sobre)viure al carrer a Barcelona"**
-- Es una guía práctica de los recursos públicos y privados a los que una persona que vive en la calle puede ir directamente, sin derivación de un trabajador social [S26][S27].
-- La edición de 2020 se publicó como mapa en PDF, con 42 servicios en 36 recursos [S27].
-- El 13/11/2026 (cuatro días después de publicarse el hackatón) Arrels presentó la actualización: 40 recursos y 76 servicios básicos. Arrels constata que cada vez es más difícil acceder a ellos, sobre todo a los espacios para descansar de día [S25].
-- Hoy la guía es una sección web por categorías: descansar, alimentarse, higiene, guardar pertenencias, buscar trabajo, derechos, recursos para mujeres, animales y agresiones [S26].
-
-**C. Recuento nocturno de personas que duermen en la calle**
-- **Recuento de 2025:** el 03/12/2025 más de 600 voluntarios contaron 1.982 personas durmiendo al raso en Barcelona, un 43,2 % más que en 2023, con desglose por distritos y barrios [S18].
-- **Próximo recuento:** el jueves 10/12/2026, con 500 voluntarios. Cada pareja recibirá "un mapa amb la zona delimitada" para recorrer [S17].
-
-**D. App "Arrels Localitzador"**
-- Es una app para que la ciudadanía avise de personas que duermen en la calle. Pide ubicación, número de personas, sexo, si tienen animales y observaciones. Arrels dice que los datos son de uso interno y sirven para activar al equipo de calle [S28].
-- La desarrolló Basetis (paquete `com.basetis.arrelsApp`). Salió el 30/06/2015, se actualizó por última vez el 13/08/2026 y tiene más de 10.000 descargas [S29][S30].
+1. **Start time:** the header, the schedule, the image and Meetup all say 9:30, but the FAQ on the same page says 9:20 [S1][S2][S3]. *Inference:* the FAQ time is probably a typo, since all other sources agree on 9:30.
+2. **Cost:** Capitole says it is "completely free" and Meetup has no fee (`feeSettings: null`), but the HackBarna aggregator labels it as "Paid" [S1][S3][S4]. *Inference:* this is an error on the aggregator's part.
+3. **Confirmation modal:** the HTML on [S1] includes a "Thank you for registering!" message with the date "Wednesday 17 June at 9:00 CEST". *Inference:* these are remnants of a template from another event and do not affect the real date.
+4. **Capitole's presence in Portugal:** in Oct. 2026 Capitole states it has a presence in Spain, Portugal, Belgium and Luxembourg [S13]. In Nov. 2026 it mentions only Spain, Belgium and Luxembourg [S11][S14], although its contact page still lists an office in Lisbon [S16].
+5. **Lead organiser:** [S1] presents it as a Capitole event "in partnership with" PyBCN, while Meetup presents it as an equal joint event of PyBCN, Arrels and Capitole [S3]. This is a difference of emphasis, not a contradiction.
 
 ---
 
-## 4. Formato, evaluación y premios
+## 3. The challenge
 
-| Aspecto | Qué consta | Fuente |
+### What the sources say
+
+- **Objective:** "solve a real challenge from Arrels Fundació" in a single day [S1]. The page's meta description summarises it as creating "a prototype for people experiencing homelessness" [S1]. A Capitole post on LinkedIn speaks of "hacking a real challenge from a social organisation" as a team [S6].
+- **When it is revealed:** Arrels presents it on the day itself at 10:00 [S1]. No pre-published brief has been found.
+- **Expected deliverable:** a **prototype** presented in a **demo** to Arrels and the jury [S1]. It is not specified whether this should be an application, a website, a data analysis or a design.
+- **Profiles sought:** development (backend and frontend), data, UX/UI design and product [S1][S3]. The interests offered by the form correspond to Capitole's practice areas: Infra & Cybersecurity, Industry 4.0 & Engineering, Methods & Transformation, Software Development, QA and Data & AI [S1].
+- **The "map":** the name ("Hack the Map") and the aesthetic of the image (contour lines and a grid with coordinates) evoke a map [S2]. No source states which map it is.
+
+### What is not recorded (and where it was searched)
+
+- **Specific problem brief:** not recorded. Reviewed [S1] (including the full HTML, metadata, hidden form fields and FAQ), [S3], [S4], [S5], [S6] and Arrels' internal search ("hackathon", "hackató" and "capitole"), which returned no relevant results [S33].
+- **Data, datasets or APIs to be provided:** not recorded in the same sources.
+- **Technical restrictions or suggested stack:** not recorded. Only the "Python community of Barcelona" is mentioned [S1]. *Inference:* Python will be common, but nothing indicates it is mandatory.
+
+### Arrels context: the "maps" that already exist (facts)
+
+These data describe real Arrels tools. **That any of them is the subject of the challenge is not confirmed** (see section 6).
+
+**A. Collaborative hostile architecture map**
+- This is a Google My Maps where volunteers and students upload photos and locations of hostile urban elements: single-seat benches, spikes, bars, etc. [S19][S20][S23].
+- It was created in 2018 and may contain outdated information. The 2023 instructions ask participants to mark new points with a colour per year, edit existing ones and delete those that no longer exist [S21][S22].
+- **Documented friction:** uploading points requires an Android phone ("Iphone no és compatible" [iPhone is not compatible]) and all editing is manual: colour, photo and text [S22].
+- **Growth:** 334 new elements in the first collaborative mapping of Feb. 2023 (540 points in total) [S21]; nearly 950 points in Jan. 2025 [S20]; 1,200 elements in Barcelona alone in Feb. 2026 [S19]. The fourth edition (24/02–03/03/2026) involved more than 500 students from 16 schools [S19].
+- **Dataset (own review on 27/11/2026):** the map can be exported in KML and is titled "Arquitectura hostil contra les persones sense llar" [S24]. It has 1,678 placemarks: 1,672 points and 6 lines. There is a layer "Elements hostils" with 1,327 points, another "2026" with 333, empty unnamed layers and residual route layers ("Indicaciones de…") [S24]. 1,134 points have linked photos (`gx_media_links`) and 1,443 have a description [S24]. 25 points fall outside Catalonia, indicating erroneous coordinates, and 7 have no name [S24].
+- The 2023 map linked to a different My Maps identifier from the current one [S21], so there have been at least two versions.
+
+**B. Street guide and resource map "(Sobre)viure al carrer a Barcelona"**
+- This is a practical guide to the public and private resources that a person living on the street can access directly, without a referral from a social worker [S26][S27].
+- The 2020 edition was published as a PDF map, with 42 services across 36 resources [S27].
+- On 13/11/2026 (four days after the hackathon was announced) Arrels presented the update: 40 resources and 76 basic services. Arrels notes that access to these is becoming increasingly difficult, especially spaces for daytime rest [S25].
+- Today the guide is a web section by category: rest, food, hygiene, belongings storage, job seeking, rights, resources for women, animals and assaults [S26].
+
+**C. Overnight street count of people sleeping rough**
+- **2025 street count:** on 03/12/2025 more than 600 volunteers counted 1,982 people sleeping rough in Barcelona, 43.2% more than in 2023, with a breakdown by district and neighbourhood [S18].
+- **Next street count:** Thursday 10/12/2026, with 500 volunteers. Each pair will receive "un mapa amb la zona delimitada" [a map with the assigned area] to cover [S17].
+
+**D. "Arrels Localitzador" app**
+- This is an app for members of the public to report people sleeping on the street. It asks for location, number of people, sex, whether they have animals and observations. Arrels states that the data are for internal use and serve to activate the street outreach team [S28].
+- It was developed by Basetis (package `com.basetis.arrelsApp`). It launched on 30/06/2015, was last updated on 13/08/2026 and has more than 10,000 downloads [S29][S30].
+
+---
+
+## 4. Format, evaluation and prizes
+
+| Aspect | What is recorded | Source |
 |---|---|---|
-| Formato | Presencial, un día, con equipos de hasta 4 personas, de perfiles mixtos y formados en el momento | [S1] |
-| Presentación final | Demo del prototipo ante Arrels y "al jurado" a las 17:00 | [S1] |
-| Fallo | A las 18:00 se anuncia "la propuesta finalista" (en singular) | [S1] |
-| Criterios de evaluación | No consta | revisados [S1][S3][S4][S6] |
-| Composición del jurado | No consta | ídem |
-| Premios | No consta. La publicación de LinkedIn no menciona premios | [S1][S6] |
-| Qué pasa después | No consta si Arrels adoptará, desplegará o mantendrá el proyecto ganador | ídem |
-| Propiedad intelectual y licencia | No consta. No hay bases legales publicadas, y [S1] solo enlaza a la política de privacidad | [S1] |
-| Código de conducta | No consta uno específico del evento. PyBCN tiene uno para "eventos o interacciones" de su comunidad | [S9] |
-| Mentores | No consta | revisados [S1][S3] |
-| Charlas | No consta ninguna, aparte de la presentación del reto por Arrels a las 10:00 | [S1] |
+| Format | In person, one day, with teams of up to 4 people, mixed profiles, formed on the day | [S1] |
+| Final presentation | Demo of the prototype to Arrels and "the jury" at 17:00 | [S1] |
+| Result announcement | At 18:00 "la propuesta finalista" [the winning proposal] is announced (in the singular) | [S1] |
+| Evaluation criteria | Not recorded | reviewed [S1][S3][S4][S6] |
+| Jury composition | Not recorded | idem |
+| Prizes | Not recorded. The LinkedIn post does not mention prizes | [S1][S6] |
+| What happens next | Not recorded whether Arrels will adopt, deploy or maintain the winning project | idem |
+| Intellectual property and licence | Not recorded. No legal terms have been published, and [S1] only links to the privacy policy | [S1] |
+| Code of conduct | None specific to this event. PyBCN has one for "events or interactions" within its community | [S9] |
+| Mentors | Not recorded | reviewed [S1][S3] |
+| Talks | None recorded, beyond Arrels' challenge presentation at 10:00 | [S1] |
 
-*Inferencia:* que se hable de "la propuesta finalista" en singular sugiere que se elige una sola solución, quizá para que Arrels la estudie o la continúe, más que un podio con premios. No está confirmado.
-
----
-
-## 5. Capitole Consulting (perfil breve) y ediciones/iniciativas previas
-
-### Perfil (hechos)
-
-- **Qué es:** una consultora tecnológica fundada en Barcelona en 2015. Su sociedad es Capitole Consulting, S.L. [S11][S12].
-- **Grupo:** forma parte del grupo internacional Smart4Engineering [S11][S15].
-- **Tamaño:** supera los 1.500 profesionales (06/10/2026), con un 96 % de crecimiento orgánico [S12]. Tras integrar Profile, efectiva el 01/01/2027, operará con más de 1.800 profesionales [S11]. Para 2027 prevé más de 500 contrataciones, 200 de ellas en Data & IA [S11].
-- **Prácticas:** Software Development, Quality Assurance, Data & IA, Infraestructura y Ciberseguridad, Engineering, y Methods & Transformation [S11][S12].
-- **Oficinas:** Barcelona (C/ Balmes 89, la sede del evento), Madrid, A Coruña, Lisboa, Luxemburgo y Auderghem (Bélgica) [S16]. Las notas de prensa difieren sobre si tiene presencia en Portugal (ver contradicciones) [S11][S13][S14].
-- **Dirección:** Olivier Pichou es su CEO y fundador [S11][S12].
-- **Operaciones recientes:**
-  - compra de Thiga Spain, con más de 35 especialistas en producto digital (06/10/2026) [S12];
-  - integración de Profile, anunciada el 02/11/2026 [S11];
-  - lanzamiento de **Capitole Lab**, su unidad de I+D en IA, ingeniería de software y diseño de producto (01/10/2026) [S13], que se incorpora a DFactory Barcelona (23/11/2026) [S14].
-- **Actividad con la comunidad técnica:** organiza Tech Talks y eventos técnicos como "Ciberseguridad y hacking ético" o "Apache Iceberg" [S10][S35]. Su página de noticias dice estar abierta a coorganizar eventos y colaborar con la comunidad tech [S10].
-
-### RSC, fundación e iniciativas solidarias
-
-- **No consta** ninguna fundación, memoria de RSC ni programa de voluntariado público de Capitole. Dónde se buscó:
-  - la búsqueda interna de su web (ES) con "solidario", "solidaria", "voluntariado", "fundación", "ONG", "RSC", "sostenibilidad", "hackatón" y "python", sin resultados [S34];
-  - los sitemaps de eventos y noticias [S35];
-  - la página "About Us" [S15];
-  - búsquedas web generales.
-- La página de empresa de Capitole en LinkedIn devuelve 403 sin sesión iniciada, así que no se ha podido revisar su histórico de publicaciones [S6].
-
-### Ediciones previas o precedentes
-
-- **Hackatones solidarios previos de Capitole:** no consta ninguno. Revisados los sitemaps de "eventos-externos", "evento", "event" y "news" de su web [S35], su búsqueda interna [S34] y búsquedas web. *Inferencia:* Hack the Map parece la primera edición.
-- **Python Barcelona:** es una asociación sin ánimo de lucro desde 2018 (como grupo existe desde 2007) que organiza meetups mensuales, PyDay BCN y talleres de PyLadies BCN [S7]. En su archivo de eventos figura un precedente de formato hackatón, "Hackató BICxO #1: bicicletes i sensors", de PyLadies BCN (13/12/2024, Canòdrom) [S8]. No se ha encontrado ningún hackatón solidario previo de PyBCN con una ONG.
-- **Arrels y la tecnología:** la colaboración tecnológica previa que consta es la app "Arrels Localitzador", desarrollada por Basetis [S28][S29][S30]. Arrels tiene un canal genérico para colaborar con empresas (empreses@arrelsfundacio.org) [S31]. En su web no aparece ningún hackatón anterior [S33].
+*Inference:* the reference to "la propuesta finalista" in the singular suggests that a single solution is chosen, perhaps for Arrels to study or continue, rather than a podium with prizes. This is not confirmed.
 
 ---
 
-## 6. Inferencias y lecturas
+## 5. Capitole Consulting (brief profile) and previous editions/initiatives
 
-> Todo lo de esta sección es **Inferencia:** construida a partir de los hechos anteriores; nada de ello lo confirma una fuente.
+### Profile (facts)
 
-### ¿Qué "mapa" es probablemente?
+- **What it is:** a technology consultancy founded in Barcelona in 2015. Its legal entity is Capitole Consulting, S.L. [S11][S12].
+- **Group:** part of the international Smart4Engineering group [S11][S15].
+- **Size:** more than 1,500 professionals (06/10/2026), with 96% organic growth [S12]. After integrating Profile, effective from 01/01/2027, it will operate with more than 1,800 professionals [S11]. By 2027 it plans more than 500 hires, 200 of them in Data & AI [S11].
+- **Practices:** Software Development, Quality Assurance, Data & AI, Infrastructure and Cybersecurity, Engineering, and Methods & Transformation [S11][S12].
+- **Offices:** Barcelona (C/ Balmes 89, the event venue), Madrid, A Coruña, Lisbon, Luxembourg and Auderghem (Belgium) [S16]. Press releases differ on whether it has a presence in Portugal (see contradictions) [S11][S13][S14].
+- **Leadership:** Olivier Pichou is its CEO and founder [S11][S12].
+- **Recent operations:**
+  - acquisition of Thiga Spain, with more than 35 digital product specialists (06/10/2026) [S12];
+  - integration of Profile, announced on 02/11/2026 [S11];
+  - launch of **Capitole Lab**, its R&D unit in AI, software engineering and product design (01/10/2026) [S13], which joins DFactory Barcelona (23/11/2026) [S14].
+- **Technical community activity:** organises Tech Talks and technical events such as "Ciberseguridad y hacking ético" and "Apache Iceberg" [S10][S35]. Its news page states it is open to co-organising events and collaborating with the tech community [S10].
 
-Candidatos, de más a menos probable:
+### CSR, foundation and solidarity initiatives
 
-1. **El mapa colaborativo de arquitectura hostil** [S19][S22][S24]. Es el candidato más fuerte por cuatro motivos:
-   - Es el único producto que Arrels llama literalmente "mapa col·laboratiu" y que sigue activo, con una edición en 2026.
-   - Tiene problemas evidentes que se pueden atacar en 5–6 horas:
-     - la subida solo funciona en Android;
-     - la edición en My Maps es manual y el código de color por año hace de "control de versiones";
-     - hay capas basura, puntos sin nombre y coordenadas fuera de Cataluña;
-     - no hay manera de deduplicar puntos ni de marcar elementos que han desaparecido.
-   - Los datos son públicos y exportables en KML, así que se pueden entregar el mismo día sin riesgo para la privacidad, porque no contienen datos de personas.
-   - Encaja con una comunidad Python que trabaja con datos geoespaciales (GeoJSON, geopandas, folium/Leaflet).
-2. **Un mapa interactivo de recursos de "(Sobre)viure al carrer"** [S25][S26][S27]. La guía se actualizó el 13/11/2026 y Arrels denuncia que cada vez es más difícil acceder a los servicios. Un mapa filtrable por necesidad (ducha, consigna, comida, descanso), horario y requisitos sería un prototipo muy demostrable. En contra: los datos son pocos (unos 40 recursos) y es más un problema de contenido que de "hackear".
-3. **Herramientas para el recuento del 10/12/2026** [S17][S18]: asignar zonas a 500 voluntarios, recoger los recuentos desde el móvil y visualizar los datos por barrio. Hay urgencia, porque es doce días después del hackatón. En contra: es arriesgado desplegar algo hecho en un día para una operación crítica con 500 personas.
-4. **Visualización de los avisos del Localitzador** [S28]. Es poco probable que se compartan esos datos con participantes externos, porque incluyen ubicación y características de personas vulnerables y Arrels los declara de uso interno.
+- **Not recorded:** no foundation, CSR report or public volunteering programme from Capitole. Where it was searched:
+  - its website's internal search (ES) for "solidario", "solidaria", "voluntariado", "fundación", "ONG", "RSC", "sostenibilidad", "hackatón" and "python", with no results [S34];
+  - the events and news sitemaps [S35];
+  - the "About Us" page [S15];
+  - general web searches.
+- Capitole's LinkedIn company page returns 403 without a logged-in session, so its post history could not be reviewed [S6].
 
-### ¿Cómo será probablemente un proyecto ganador?
+### Previous editions or precedents
 
-- **Un prototipo funcional y fácil de demostrar en pocos minutos**, más que un MVP completo: el tiempo neto de desarrollo es de unas 5,5 h y lo que se evalúa es una demo [S1].
-- **Que resuelva un flujo concreto de Arrels**: el de sus voluntarios, su equipo de calle o la ciudadanía. Sería, por ejemplo, un formulario de alta de puntos que funcione en iPhone y Android, una limpieza y deduplicación del KML con un mapa público filtrable, o una vista de estadísticas por barrio o municipio para sus campañas de sensibilización.
-- **Barato de mantener**: Arrels es una ONG que hoy usa herramientas gratuitas (Google My Maps, Jotform, Canva [S19][S20]). Una solución estática o sin servidor, con datos abiertos, o una mejora sobre herramientas que ya usan, tendrá más opciones de adoptarse que una plataforma a medida.
-- **Que respete la privacidad y la dignidad**: sin datos que identifiquen a personas sin hogar, en línea con el discurso de Arrels sobre la criminalización y el "#ningúdormintalcarrer" [S23].
-- **Accesible y en catalán y castellano**, porque está pensado para estudiantes, voluntariado y el público general.
-- **Con un relato de impacto claro**, ligado a las reivindicaciones de Arrels: visibilizar la arquitectura hostil, el acceso a servicios básicos o el recuento.
-
-### Cómo prepararse (si el reto es el de la arquitectura hostil)
-
-- Tener a mano el KML público [S24] convertido a GeoJSON, con un diagnóstico de calidad: duplicados, puntos fuera de rango, sin nombre o sin foto.
-- Preparar una plantilla de mapa web (Leaflet o MapLibre) y un formulario de alta móvil compatible con iOS.
+- **Previous solidarity hackathons by Capitole:** none recorded. Reviewed the "eventos-externos", "evento", "event" and "news" sitemaps on its website [S35], its internal search [S34] and web searches. *Inference:* Hack the Map appears to be the first edition.
+- **Python Barcelona:** a non-profit association since 2018 (the group has existed since 2007) that organises monthly meetups, PyDay BCN and PyLadies BCN workshops [S7]. Its events archive includes a hackathon-format precedent, "Hackató BICxO #1: bicicletes i sensors", by PyLadies BCN (13/12/2024, Canòdrom) [S8]. No previous solidarity hackathon by PyBCN with an NGO has been found.
+- **Arrels and technology:** the previous technology collaboration on record is the "Arrels Localitzador" app, developed by Basetis [S28][S29][S30]. Arrels has a general channel for collaborating with companies (empreses@arrelsfundacio.org) [S31]. No previous hackathon appears on its website [S33].
 
 ---
 
-## 7. Preguntas abiertas (para la organización)
+## 6. Inferences and interpretations
 
-1. ¿Cuál es exactamente el reto y qué "mapa" es? ¿Hay un enunciado o un documento de producto que se pueda compartir antes?
-2. ¿Qué datos se facilitarán (formato, volumen, licencia)? ¿Incluyen datos personales o sensibles? ¿Hay un acuerdo de confidencialidad?
-3. ¿Hay restricciones técnicas o un stack preferido (Python, herramientas de Google, alojamiento)? ¿Arrels tiene equipo o proveedor técnico para mantener el resultado?
-4. ¿Cuáles son los criterios de evaluación y quién forma el jurado (Arrels, Capitole, PyBCN)?
-5. ¿Hay premios? ¿Qué significa "la propuesta finalista"? ¿Arrels se compromete a implementarla o continuarla?
-6. ¿De quién es el código y bajo qué licencia se publica (¿open source?, ¿repositorio común?)? ¿Hay bases legales?
-7. ¿Se aplica el código de conducta de PyBCN u otro?
-8. ¿La hora de inicio es a las 9:20 o a las 9:30? ¿Cuál es el aforo total y hasta cuándo está abierta la inscripción?
-9. ¿Habrá mentores (de Capitole o de PyBCN) y personal de Arrels durante todo el día, incluidas personas con experiencia de calle para validar los prototipos?
-10. ¿En qué idioma se trabaja y se presenta? ¿Hay requisitos de accesibilidad para el local o para el producto?
-11. ¿Cómo se usarán los datos de inscripción y las fotos o vídeos del evento? ¿Habrá un resumen público posterior?
+> Everything in this section is **Inference:** constructed from the facts above; none of it is confirmed by any source.
+
+### What is the "map" most likely to be?
+
+Candidates, from most to least probable:
+
+1. **The collaborative hostile architecture map** [S19][S22][S24]. It is the strongest candidate for four reasons:
+   - It is the only product Arrels literally calls "mapa col·laboratiu" [collaborative map] and that remains active, with an edition in 2026.
+   - It has clear problems that can be tackled in 5–6 hours:
+     - uploading only works on Android;
+     - editing in My Maps is manual and the year colour-code acts as "version control";
+     - there are junk layers, unnamed points and coordinates outside Catalonia;
+     - there is no way to deduplicate points or flag elements that have disappeared.
+   - The data are public and exportable in KML, so they can be delivered on the day with no privacy risk, as they contain no data about individuals.
+   - It fits a Python community that works with geospatial data (GeoJSON, geopandas, folium/Leaflet).
+2. **An interactive resource map for "(Sobre)viure al carrer"** [S25][S26][S27]. The street guide was updated on 13/11/2026 and Arrels highlights that access to services is becoming increasingly difficult. A map filterable by need (shower, belongings storage, food, rest), opening hours and requirements would be a highly demonstrable prototype. Against: the data are few (around 40 resources) and the problem is more about content than "hacking".
+3. **Tools for the 10/12/2026 street count** [S17][S18]: assigning areas to 500 volunteers, collecting counts from mobile devices and visualising data by neighbourhood. There is urgency, as it is twelve days after the hackathon. Against: it is risky to deploy something built in a day for a critical operation involving 500 people.
+4. **Visualisation of Localitzador reports** [S28]. It is unlikely that this data would be shared with external participants, as it includes location and characteristics of vulnerable individuals and Arrels has stated it is for internal use.
+
+### What will a winning project most likely look like?
+
+- **A functional prototype that is easy to demo in a few minutes**, rather than a complete MVP: net development time is around 5.5 hours and what is being evaluated is a demo [S1].
+- **One that solves a specific Arrels workflow**: that of its volunteers, street outreach team or the general public. This could be, for example, a point-upload form that works on iPhone and Android, a cleaning and deduplication of the KML with a filterable public map, or a statistics view by neighbourhood or municipality for its awareness campaigns.
+- **Cheap to maintain**: Arrels is an NGO that currently uses free tools (Google My Maps, Jotform, Canva [S19][S20]). A static or serverless solution, with open data, or an improvement to tools they already use, will have a better chance of being adopted than a bespoke platform.
+- **Respectful of privacy and dignity**: with no data that identify people experiencing homelessness, in keeping with Arrels' stance on criminalisation and the "#ningúdormintalcarrer" [no one sleeps on the street] campaign [S23].
+- **Accessible and in Catalan and Spanish**, as it is intended for students, volunteers and the general public.
+- **With a clear impact narrative**, linked to Arrels' advocacy goals: making hostile architecture visible, access to basic services or the street count.
+
+### How to prepare (if the challenge involves the hostile architecture map)
+
+- Have the public KML [S24] to hand, converted to GeoJSON, with a data-quality diagnosis: duplicates, out-of-range points, unnamed points or points without photos.
+- Prepare a web map template (Leaflet or MapLibre) and a mobile-friendly upload form compatible with iOS.
 
 ---
 
-## 8. Fuentes
+## 7. Open questions (for the organisers)
 
-| # | Título | Autor/organización | Fecha | Tipo | URL |
+1. What exactly is the challenge and which "map" does it involve? Is there a brief or a product document that can be shared in advance?
+2. What data will be provided (format, volume, licence)? Do they include personal or sensitive data? Is there a confidentiality agreement?
+3. Are there technical restrictions or a preferred stack (Python, Google tools, hosting)? Does Arrels have a technical team or supplier to maintain the result?
+4. What are the evaluation criteria and who makes up the jury (Arrels, Capitole, PyBCN)?
+5. Are there prizes? What does "la propuesta finalista" mean? Is Arrels committed to implementing or continuing it?
+6. Who owns the code and under what licence is it published (open source? shared repository?)? Are there legal terms?
+7. Does the PyBCN code of conduct apply, or another?
+8. Does the event start at 9:20 or 9:30? What is the total capacity and until when is registration open?
+9. Will there be mentors (from Capitole or PyBCN) and Arrels staff throughout the day, including people with lived experience on the street to validate the prototypes?
+10. In which language is the work carried out and presented? Are there accessibility requirements for the venue or the product?
+11. How will registration data and event photos or videos be used? Will there be a public summary afterwards?
+
+---
+
+## 8. Sources
+
+| # | Title | Author/organisation | Date | Type | URL |
 |---|---|---|---|---|---|
-| S1 | Hack the Map: Hackatón Solidario (página de inscripción) | Capitole Consulting | pub. 09/11/2026, mod. 12/11/2026 | web | https://www.capitole-consulting.com/blog/inscripcion-eventos/hack-the-map-hackathon-solidario/ |
-| S2 | Imagen oficial del evento (og:image) | Capitole Consulting | nov. 2026 (ruta de subida) | web (imagen) | https://www.capitole-consulting.com/wp-content/uploads/2026/11/hack_the_map_sin_fondo.png |
-| S3 | Hackathon: Hack the Map (evento de Meetup) | Python Barcelona (grupo de Meetup) | creado 16/11/2026 | social | https://www.meetup.com/python-barcelona/events/317459204/ |
-| S4 | Hackathon: Hack the Map (ficha del agregador) | HackBarna Digest | no visible | web | https://digest.hackbarna.com/en/events/hackathon-hack-the-map-47d5b4cf |
-| S5 | Startup events in Barcelona this week | Barcinno | no visible (consultado 27/11/2026) | web | https://www.barcinno.com/events/this-week/ |
-| S6 | Publicación de Capitole sobre Hack the Map (vista a través de una republicación en un perfil personal, cuya URL se omite por privacidad; la página de empresa da 403 sin sesión) | Capitole Consulting | relativa: "hace 1 semana" | social | https://www.linkedin.com/company/capitole-consulting/ |
-| S7 | Welcome to PyBCN | PyBCN | no visible | web | https://pybcn.org/ |
-| S8 | Events (archivo de eventos) | PyBCN | no visible | web | https://pybcn.org/events/ |
-| S9 | Code of Conduct | PyBCN | no visible | web | https://pybcn.org/pybcn_association/coc/ |
-| S10 | News & Events | Capitole Consulting | consultado 27/11/2026 | web | https://www.capitole-consulting.com/news-events/ |
+| S1 | Hack the Map: Hackatón Solidario (registration page) | Capitole Consulting | pub. 09/11/2026, mod. 12/11/2026 | web | https://www.capitole-consulting.com/blog/inscripcion-eventos/hack-the-map-hackathon-solidario/ |
+| S2 | Official event image (og:image) | Capitole Consulting | Nov. 2026 (upload path) | web (image) | https://www.capitole-consulting.com/wp-content/uploads/2026/11/hack_the_map_sin_fondo.png |
+| S3 | Hackathon: Hack the Map (Meetup event) | Python Barcelona (Meetup group) | created 16/11/2026 | social | https://www.meetup.com/python-barcelona/events/317459204/ |
+| S4 | Hackathon: Hack the Map (aggregator record) | HackBarna Digest | not visible | web | https://digest.hackbarna.com/en/events/hackathon-hack-the-map-47d5b4cf |
+| S5 | Startup events in Barcelona this week | Barcinno | not visible (retrieved 27/11/2026) | web | https://www.barcinno.com/events/this-week/ |
+| S6 | Capitole post about Hack the Map (viewed via a reshare on a personal profile, whose URL is omitted for privacy; the company page returns 403 without a session) | Capitole Consulting | relative: "1 week ago" | social | https://www.linkedin.com/company/capitole-consulting/ |
+| S7 | Welcome to PyBCN | PyBCN | not visible | web | https://pybcn.org/ |
+| S8 | Events (events archive) | PyBCN | not visible | web | https://pybcn.org/events/ |
+| S9 | Code of Conduct | PyBCN | not visible | web | https://pybcn.org/pybcn_association/coc/ |
+| S10 | News & Events | Capitole Consulting | retrieved 27/11/2026 | web | https://www.capitole-consulting.com/news-events/ |
 | S11 | Capitole integrates Profile and surpasses 1,800 professionals in Spain | Capitole Consulting | 02/11/2026 | web | https://www.capitole-consulting.com/blog/news/capitole-integrates-profile/ |
 | S12 | Capitole acquires Thiga Spain… | Capitole Consulting | 06/10/2026 | web | https://www.capitole-consulting.com/blog/news/capitole-acquires-thiga-spain/ |
 | S13 | Capitole unveils Capitole Lab, its AI innovation lab | Capitole Consulting | 01/10/2026 | web | https://www.capitole-consulting.com/blog/news/capitole-unveils-capitole-lab/ |
 | S14 | Capitole Lab to drive innovation… from DFactory Barcelona | Capitole Consulting | 23/11/2026 | web | https://www.capitole-consulting.com/blog/news/capitole-lab-dfactory-barcelona/ |
-| S15 | About Us | Capitole Consulting | no visible | web | https://www.capitole-consulting.com/about-us/ |
-| S16 | Contact Us (oficinas) | Capitole Consulting | no visible | web | https://www.capitole-consulting.com/contact-us/ |
+| S15 | About Us | Capitole Consulting | not visible | web | https://www.capitole-consulting.com/about-us/ |
+| S16 | Contact Us (offices) | Capitole Consulting | not visible | web | https://www.capitole-consulting.com/contact-us/ |
 | S17 | Participa en el recompte de persones que viuen al carrer a Barcelona | Arrels Fundació | 12/11/2026 | web | https://www.arrelsfundacio.org/participa-en-el-recompte-de-persones-que-viuen-al-carrer-a-barcelona-2/ |
 | S18 | 1.982 persones dormen al carrer a Barcelona | Arrels Fundació | 10/12/2025 | web | https://www.arrelsfundacio.org/1-982-persones-dormen-al-carrer-a-barcelona/ |
 | S19 | Arquitectura hostil: Com condicionen l'ús de l'espai públic els elements urbans? | Arrels Fundació | 09/02/2026 | web | https://www.arrelsfundacio.org/arquitectura-hostil-com-condicionen-lus-de-lespai-public-els-elements-urbans/ |
 | S20 | Sortim al carrer a mapar l'arquitectura hostil. T'hi apuntes? | Arrels Fundació | 31/01/2025 | web | https://www.arrelsfundacio.org/mapeig-arquitectura-hostil-2025/ |
 | S21 | 334 exemples d'arquitectura hostil fotografiats en el primer mapeig col·laboratiu d'Arrels | Arrels Fundació | 21/02/2023 | web | https://www.arrelsfundacio.org/arquitectura-hostil-resultats2023/ |
-| S22 | Instruccions per al mapeig d'arquitectura hostil | Arrels Fundació | feb. 2023 (ruta de subida) | pdf | https://img.arrelsfundacio.org/wp-content/uploads/2023/02/Instruccions_ArquitecturaHostil_arrelsfundacio-1.pdf |
-| S23 | Arquitectura hostil (página temática) | Arrels Fundació | no visible | web | https://www.arrelsfundacio.org/arquitectura-hostil/ |
-| S24 | "Arquitectura hostil contra les persones sense llar" (exportación KML de Google My Maps; análisis propio) | Arrels Fundació (Google My Maps) | consultado 27/11/2026 | dataset | https://www.google.com/maps/d/kml?mid=1J3WyZi3NDbFKn1CgsVTvpiZL2ThF2do&forcekml=1 |
+| S22 | Instruccions per al mapeig d'arquitectura hostil | Arrels Fundació | Feb. 2023 (upload path) | pdf | https://img.arrelsfundacio.org/wp-content/uploads/2023/02/Instruccions_ArquitecturaHostil_arrelsfundacio-1.pdf |
+| S23 | Arquitectura hostil (thematic page) | Arrels Fundació | not visible | web | https://www.arrelsfundacio.org/arquitectura-hostil/ |
+| S24 | "Arquitectura hostil contra les persones sense llar" (KML export from Google My Maps; own analysis) | Arrels Fundació (Google My Maps) | retrieved 27/11/2026 | dataset | https://www.google.com/maps/d/kml?mid=1J3WyZi3NDbFKn1CgsVTvpiZL2ThF2do&forcekml=1 |
 | S25 | L'accés als serveis bàsics per a les persones que viuen al carrer és cada vegada més difícil a Barcelona | Arrels Fundació | 13/11/2026 | web | https://www.arrelsfundacio.org/lacces-als-serveis-basics-per-a-les-persones-que-viuen-al-carrer-es-cada-vegada-mes-dificil-a-barcelona/ |
-| S26 | (Sobre)viure al carrer (guía práctica web) | Arrels Fundació | no visible | web | https://www.arrelsfundacio.org/guia-practica/ |
+| S26 | (Sobre)viure al carrer (web street guide) | Arrels Fundació | not visible | web | https://www.arrelsfundacio.org/guia-practica/ |
 | S27 | Mapa de recursos 'Sobreviure al carrer a Barcelona' | Arrels Fundació | 25/08/2020 | web + pdf | https://www.arrelsfundacio.org/mapa-sobreviure-al-carrer-a-barcelona-agost2020/ |
-| S28 | Tracker App (Arrels Localitzador) | Arrels Fundació | no visible | web | https://www.arrelsfundacio.org/en/get-involved/app/ |
-| S29 | Arrels Localizador (ficha de Google Play) | Basetis / Arrels | publicada 30/06/2015; actualizada 13/08/2026 | web | https://play.google.com/store/apps/details?id=com.basetis.arrelsApp |
-| S30 | Entrada del blog de Basetis sobre su colaboración con Arrels | Basetis | 26/07/2019 | web | https://blog.basetis.com/en/?p=27908 |
-| S31 | Companies and organizations | Arrels Fundació | no visible | web | https://www.arrelsfundacio.org/en/companies/ |
+| S28 | Tracker App (Arrels Localitzador) | Arrels Fundació | not visible | web | https://www.arrelsfundacio.org/en/get-involved/app/ |
+| S29 | Arrels Localizador (Google Play record) | Basetis / Arrels | published 30/06/2015; updated 13/08/2026 | web | https://play.google.com/store/apps/details?id=com.basetis.arrelsApp |
+| S30 | Basetis blog post about their collaboration with Arrels | Basetis | 26/07/2019 | web | https://blog.basetis.com/en/?p=27908 |
+| S31 | Companies and organizations | Arrels Fundació | not visible | web | https://www.arrelsfundacio.org/en/companies/ |
 | S32 | Set idees per impulsar una iniciativa solidària a favor d'Arrels | Arrels Fundació | 06/11/2026 | web | https://www.arrelsfundacio.org/set-is-per-impulsar-una-iniciativa-solidaria-a-favor-darrels/ |
-| S33 | Búsqueda interna "hackathon" (0 resultados) | Arrels Fundació | consultado 27/11/2026 | web | https://www.arrelsfundacio.org/?s=hackathon |
-| S34 | Búsqueda interna "solidario" (0 resultados; ídem con otros términos) | Capitole Consulting | consultado 27/11/2026 | web | https://www.capitole-consulting.com/es/?s=solidario |
-| S35 | Sitemap de eventos (evento-sitemap.xml) | Capitole Consulting | lastmod hasta 23/10/2026 | web | https://www.capitole-consulting.com/evento-sitemap.xml |
+| S33 | Internal search "hackathon" (0 results) | Arrels Fundació | retrieved 27/11/2026 | web | https://www.arrelsfundacio.org/?s=hackathon |
+| S34 | Internal search "solidario" (0 results; idem with other terms) | Capitole Consulting | retrieved 27/11/2026 | web | https://www.capitole-consulting.com/es/?s=solidario |
+| S35 | Events sitemap (evento-sitemap.xml) | Capitole Consulting | lastmod up to 23/10/2026 | web | https://www.capitole-consulting.com/evento-sitemap.xml |
 
-**Nota sobre S32:** se consultó para buscar precedentes de hackatones con Arrels. Propone siete tipos de iniciativa solidaria (deporte, conciertos, restauración, etc.) y ninguna es un hackatón.
+**Note on S32:** consulted to search for precedents of hackathons with Arrels. It proposes seven types of solidarity initiative (sport, concerts, catering, etc.) and none of them is a hackathon.
 
-**No accesible:** la página de empresa de Capitole en LinkedIn y la de Arrels (403 o requieren sesión). No se encontraron fichas del evento en Eventbrite ni en Luma.
+**Not accessible:** Capitole's LinkedIn company page and Arrels' LinkedIn page (403 or requires a session). No event records were found on Eventbrite or Luma.
 
 [S1]: https://www.capitole-consulting.com/blog/inscripcion-eventos/hack-the-map-hackathon-solidario/
 [S2]: https://www.capitole-consulting.com/wp-content/uploads/2026/11/hack_the_map_sin_fondo.png

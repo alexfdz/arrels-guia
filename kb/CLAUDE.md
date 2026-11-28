@@ -51,12 +51,12 @@ Ongoing areas (PARA "areas"). The domain page holds interpretation — what each
 *there*, and the detail behind open questions. Read the domain page before answering questions
 in its area.
 
-- **`ARRELS`** [Fundació Arrels](domains/ARRELS.md) — la organización: modelo, servicios, cifras,
-  herramientas, datos propios e incidencia.
-- **`CALLE`** [Vivir en la calle en Barcelona](domains/CALLE.md) — magnitud, perfil, barreras,
-  riesgos y políticas que afectan a las personas que viven en la calle.
-- **`DATOS`** [Datos abiertos, mapas y herramientas](domains/DATOS.md) — la guía de Arrels como
-  dataset, datos abiertos de Barcelona, herramientas análogas y lecciones de diseño.
+- **`ARRELS`** [Fundació Arrels](domains/ARRELS.md) — the organisation: model, services, figures,
+  tools, its own data and advocacy.
+- **`STREET`** [Living on the street in Barcelona](domains/STREET.md) — scale, profile,
+  barriers, risks and policies affecting people living on the street.
+- **`DATA`** [Open data, maps and tools](domains/DATA.md) — Arrels' street guide as a dataset,
+  Barcelona open data, similar tools and design lessons.
 
 ## Projects
 
@@ -64,8 +64,8 @@ Finite work with an outcome and an end. The page owns narrative, dependencies, a
 its own `## Tasks`. See the recurring-event pattern in `kb-framework.md` §11 (one domain + one
 project per edition).
 
-- **[hack-the-map-2026](projects/hack-the-map-2026.md)** — participación en el hackathon
-  solidario Hack the Map (2026-11-28) con el reto de Arrels — active
+- **[hack-the-map-2026](projects/hack-the-map-2026.md)** — participation in the Hack the Map
+  solidarity hackathon (2026-11-28) with the Arrels challenge — active
 
 ## Teams
 
@@ -154,7 +154,9 @@ regenerated, never edited.
 
 Structure, filenames, field names and templates are in **English** (the task tokens — `plazo`,
 `complejidad`, `espera`, `fuente`, the box state names, the `fuente` vocabulary and the actor kind
-`fuera` — are the exception: the tooling parses them literally). The subject content
-(domain pages, registry rows, decisions, meeting notes, glossary definitions) is in **Spanish**.
-Sources are often in Catalan: keep Catalan proper names and official terms as they are (e.g.
-*Xarxa d'Atenció a Persones Sense Llar*) and add them to `glossary.md` with their Spanish meaning.
+`fuera` — are the exception: the tooling parses them literally). The subject content (domain
+pages, registry rows, decisions, meeting notes, glossary definitions and research dossiers) is
+in **English** since 2026-11-28 (D-0004), even when the conversation with the owner is in
+Spanish. Sources are often in Catalan or Spanish: keep proper names and official terms as they
+are (e.g. *Xarxa d'Atenció a Persones Sense Llar*) and add them to `glossary.md` with their
+English meaning.
