@@ -88,3 +88,12 @@ def test_same_question_after_an_approved_change_shows_the_new_hours(catalog: Cat
     second = ask("Desayuno de 09:45 a 10:00.")
     assert "09:45" in second
     assert "09:15" not in second
+
+
+def test_dropped_open_now_filter_is_said_explicitly(catalog: Catalog) -> None:
+    client = FakeClient(
+        tool_call({"categoria": "comer", "abierto_ahora": True}),
+        final(idioma="en", tipo="respuesta", servicios=[{"id": "3-comer-2"}]),
+    )
+    reply = agent.answer("food now", catalog, client).reply
+    assert "None is open right now" in reply

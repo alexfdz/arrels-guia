@@ -19,6 +19,13 @@ ARRELS = "📍 Arrels Fundació · c/ Riereta, 24 · 🚇 L2 y L3 Paral·lel"
 SOASS = "🏛️ SOASS (Servicios Sociales) · Paseo Pujades, 29 · 🚇 L1 Arc de Triomf"
 FOOTER = "📘 Guía de calle de Arrels 2026 · arrelsfundacio.org/es/guia-practica"
 EMERGENCY = "🚨 112"
+NOTHING_OPEN_NOW = {
+    "es": "⏰ Ahora no hay ninguno abierto. Estos abren otros días u otras horas:",
+    "ca": "⏰ Ara no n'hi ha cap d'obert. Aquests obren altres dies o altres hores:",
+    "en": "⏰ None is open right now. These open on other days or at other times:",
+    "fr": "⏰ Aucun n'est ouvert maintenant. Ceux-ci ouvrent d'autres jours ou à d'autres heures :",
+    "ar": "⏰ لا يوجد أي مكان مفتوح الآن. هذه تفتح في أيام أو ساعات أخرى:",
+}
 UNVERIFIED = {
     "es": "⚠️ No he podido comprobar los horarios actuales: pueden haber cambiado.",
     "ca": "⚠️ No he pogut comprovar els horaris actuals: poden haver canviat.",
@@ -81,7 +88,9 @@ def chosen(items: list[dict], allowed: set[str], limit: int) -> list[dict]:
     return picked[:limit]
 
 
-def render(answer: Answer, catalog: Catalog, allowed: set[str]) -> str:
+def render(
+    answer: Answer, catalog: Catalog, allowed: set[str], *, nothing_open: bool = False
+) -> str:
     """Build the reply; `allowed` holds the IDs the search tool returned in this turn."""
     kind = answer.tipo if answer.tipo in KINDS else "fuera_de_ambito"
     parts = [EMERGENCY] if kind == "emergencia" else []
@@ -89,6 +98,8 @@ def render(answer: Answer, catalog: Catalog, allowed: set[str]) -> str:
     if intro and not NUMBER.search(intro):
         parts.append(intro)
     services = chosen(answer.servicios, allowed, MAX_SERVICES)
+    if nothing_open and services:
+        parts.append(NOTHING_OPEN_NOW.get(answer.idioma, NOTHING_OPEN_NOW["es"]))
     for number, item in enumerate(services, start=1):
         service = catalog.services[item["id"]]
         parts.append(
