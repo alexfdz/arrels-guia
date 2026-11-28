@@ -70,6 +70,17 @@ de género, 112) no están en la API y siguen saliendo de la copia local.
 4. En Meta, ir a WhatsApp → Configuration → Webhook y poner como Callback URL
    `https://<túnel>/webhook`, con el mismo `WHATSAPP_VERIFY_TOKEN`. Después, suscribirse al
    campo `messages`.
+5. Publicar la app (App settings → Basic: URL de privacidad `https://<túnel>/privacidad` y
+   categoría; después, Publish). Sin publicar, Meta solo envía los webhooks de prueba del panel.
+6. Suscribir la app a la cuenta de WhatsApp (WABA). El panel no siempre lo hace, y sin ello los
+   mensajes reales no llegan aunque el webhook esté verificado:
+
+   ```bash
+   curl -X POST -H "Authorization: Bearer $WHATSAPP_TOKEN" \
+     "https://graph.facebook.com/$GRAPH_API_VERSION/<WABA_ID>/subscribed_apps"
+   ```
+
+   Para comprobarlo: un `GET` a la misma URL debe listar la app.
 
 ## Desarrollo
 
