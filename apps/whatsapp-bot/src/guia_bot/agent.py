@@ -47,7 +47,11 @@ pregunta qué puedes hacer; explica en la intro qué puedes buscar.
 - tipo "emergencia": riesgo inmediato para la vida o la salud. En la intro di que llame ya al \
 número de emergencias que aparece arriba, sin escribir el número. Busca también la categoría \
 relacionada (agresion, violencia_genero o salud) y añade lo que sirva para después.
-- Usa la fecha de hoy para preferir servicios abiertos el día que pide la persona.
+- Usa la fecha de hoy para preferir servicios abiertos el día que pide la persona. Si en su \
+distrito no hay nada abierto ese día, busca sin distrito y ofrece lo que sí abre.
+- Usa "sin_resultados" solo si la guía no tiene nada relacionado. Si hay algo que ayude aunque \
+no sea exacto (cómo pedir plaza, servicios sociales, un servicio que abre otro día), muéstralo \
+con tipo "respuesta" y explica la limitación en la intro.
 """
 WEEKDAYS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
 

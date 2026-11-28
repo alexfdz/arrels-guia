@@ -2,7 +2,7 @@
 
 import json
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
@@ -96,35 +96,48 @@ class Catalog:
             )
         return cls(json.loads(path.read_text()))
 
-    def matches(self, service: dict, query: Query, *, with_district: bool) -> bool:
+    @staticmethod
+    def matches(service: dict, query: Query) -> bool:
         conditions = [
             query.categoria is None or service["category"] == query.categoria,
             query.etiqueta is None or query.etiqueta in service["tags"],
-            not with_district or query.distrito is None or service["district"] == query.distrito,
+            query.distrito is None or service["district"] == query.distrito,
             not query.solo_mujeres or service["women"],
             not query.con_animales or service["pets"],
             query.nombre is None or fold(query.nombre) in fold(service["name"]),
         ]
         return all(conditions)
 
+    @staticmethod
+    def relaxations(query: Query) -> list[tuple[list[str], Query]]:
+        """The query, then without district, then (with a tag) without category."""
+        steps: list[tuple[list[str], Query]] = [([], query)]
+        if query.distrito:
+            steps.append((["distrito"], replace(query, distrito=None)))
+        if query.etiqueta and query.categoria:
+            dropped = [*steps[-1][0], "categoria"]
+            steps.append((dropped, replace(steps[-1][1], categoria=None)))
+        return steps
+
     def search(self, query: Query) -> dict[str, Any]:
-        """Return matching services; widens to all districts when the district has none."""
-        found = [s for s in self.services.values() if self.matches(s, query, with_district=True)]
-        widened = False
-        if not found and query.distrito:
-            found = [
-                s for s in self.services.values() if self.matches(s, query, with_district=False)
-            ]
-            widened = bool(found)
+        """Return matching services, dropping filters one by one while nothing matches."""
+        for dropped, candidate in self.relaxations(query):
+            found = [s for s in self.services.values() if self.matches(s, candidate)]
+            if found:
+                return self.result(query, found, dropped)
+        return self.result(query, [], [])
+
+    def result(self, query: Query, found: list[dict], dropped: list[str]) -> dict[str, Any]:
+        categories = {query.categoria} | {s["category"] for s in found}
         notices = [
             {"id": n["id"], "text": n["text"]}
             for n in self.notices.values()
-            if query.categoria and n["category"] == query.categoria
+            if n["category"] in categories
         ]
         return {
             "servicios": [self.for_model(s) for s in found[:MAX_RESULTS]],
             "total": len(found),
-            "ninguno_en_el_distrito": widened,
+            "filtros_quitados": dropped,
             "avisos": notices,
         }
 

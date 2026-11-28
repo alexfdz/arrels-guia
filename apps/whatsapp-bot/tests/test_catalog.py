@@ -15,13 +15,13 @@ def test_filters_combine(catalog: Catalog) -> None:
 def test_district_without_matches_widens_to_whole_city(catalog: Catalog) -> None:
     result = catalog.search(Query(categoria="comer", distrito="Gràcia"))
     assert ids(result) == ["3-comer-2"]
-    assert result["ninguno_en_el_distrito"] is True
+    assert result["filtros_quitados"] == ["distrito"]
 
 
 def test_nothing_anywhere_is_an_empty_result(catalog: Catalog) -> None:
     result = catalog.search(Query(categoria="salud"))
     assert result["servicios"] == []
-    assert result["ninguno_en_el_distrito"] is False
+    assert result["filtros_quitados"] == []
 
 
 def test_category_notices_come_with_results(catalog: Catalog) -> None:
@@ -39,3 +39,10 @@ def test_unknown_enum_value_is_rejected() -> None:
 
 def test_unknown_argument_is_dropped() -> None:
     assert Query.from_args({"categoria": "comer", "inventado": 1}) == Query(categoria="comer")
+
+
+def test_tag_found_in_another_category_drops_the_category(catalog: Catalog) -> None:
+    result = catalog.search(Query(categoria="higiene", etiqueta="desayuno", distrito="Gràcia"))
+    assert ids(result) == ["3-comer-2"]
+    assert result["filtros_quitados"] == ["distrito", "categoria"]
+    assert [n["id"] for n in result["avisos"]] == ["aviso-0"]
