@@ -58,7 +58,8 @@ def card(number: int, service: dict, text: str) -> str:
     location = f"📍 {service['address']}"
     if service["transit"]:
         location += f" · 🚇 {service['transit']}"
-    lines = [f"*{number}. {service['name']}*", location, f"🕒 {text}"]
+    open_mark = "✅ " if service.get("open_now") else ""
+    lines = [f"{open_mark}*{number}. {service['name']}*", location, f"🕒 {text}"]
     if icons.strip():
         lines.append(icons.strip())
     lines.append(f"🗺️ {maps_link(service)}")

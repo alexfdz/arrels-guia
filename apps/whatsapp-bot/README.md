@@ -41,9 +41,13 @@ reservados.
 uv run python -I scripts/extract_guide.py <ruta>/es-guia-carrer-2026.docx data/guia.json
 ```
 
-Para pasar a la base de datos real, basta con que el backoffice exporte los servicios
-**publicados** con los mismos campos: `id`, `name`, `category`, `address`, `transit`, `text`,
-`women`, `pets`, `tags`, `lat`, `lon` y `district`.
+**Con `GUIA_API_URL`, el bot lee en directo la API pública del backoffice del equipo**
+(`/api/public/resources`). Esa API solo devuelve fichas que Arrels ha validado y publicado, y la
+copia se refresca cada 30 segundos. Así, lo que Arrels publica llega a WhatsApp en menos de
+medio minuto, y la API además indica si cada servicio está abierto ahora (filtro
+`abierto_ahora`). Si la API no responde, el bot usa la última copia buena o, si no tiene
+ninguna, `data/guia.json`. Los avisos generales (comedores municipales, teléfonos de violencia
+de género, 112) no están en la API y siguen saliendo de la copia local.
 
 ## Puesta en marcha
 

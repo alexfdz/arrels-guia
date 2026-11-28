@@ -1,5 +1,6 @@
 """Browser chat with the same agent, for demos without WhatsApp. Enabled only with WEB_CHAT=1."""
 
+from collections.abc import Callable
 from pathlib import Path
 from typing import Annotated, Protocol
 
@@ -25,7 +26,9 @@ class Reply(BaseModel):
     reply: str
 
 
-def build_router(catalog: Catalog, client: SpeechChatClient, stats_path: Path) -> APIRouter:
+def build_router(
+    catalog: Callable[[], Catalog], client: SpeechChatClient, stats_path: Path
+) -> APIRouter:
     router = APIRouter()
 
     @router.get("/chat", response_class=HTMLResponse)
@@ -43,7 +46,7 @@ def build_router(catalog: Catalog, client: SpeechChatClient, stats_path: Path) -
             question = heard
         if not question.strip():
             return Reply(reply="✍️ 🎙️ Escríbeme o envíame un audio con lo que necesitas.")
-        turn = agent.answer(question, catalog, client)
+        turn = agent.answer(question, catalog(), client)
         stats.record(stats_path, turn, "web-voz" if audio is not None else "web-texto")
         return Reply(heard=heard, reply=turn.reply)
 

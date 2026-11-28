@@ -16,6 +16,7 @@ from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
 from fastapi.responses import PlainTextResponse
 
 from guia_bot import agent, stats
+from guia_bot.backend import CatalogSource
 from guia_bot.catalog import Catalog
 from guia_bot.providers import OpenAICompatible, Settings, required
 from guia_bot.webchat import build_router
@@ -39,8 +40,14 @@ recent_ids: deque[str] = deque(maxlen=500)
 
 
 @cache
-def brain() -> tuple[Catalog, OpenAICompatible]:
-    return Catalog.load(DATA_DIR / "guia.json"), OpenAICompatible(Settings.from_env())
+def source() -> CatalogSource:
+    snapshot = Catalog.load(DATA_DIR / "guia.json")
+    return CatalogSource(snapshot, os.environ.get("GUIA_API_URL"))
+
+
+@cache
+def model() -> OpenAICompatible:
+    return OpenAICompatible(Settings.from_env())
 
 
 @cache
@@ -49,7 +56,7 @@ def cloud_api() -> CloudApi:
 
 
 if os.environ.get("WEB_CHAT") == "1":
-    app.include_router(build_router(*brain(), DATA_DIR / "stats.jsonl"))
+    app.include_router(build_router(source().get, model(), DATA_DIR / "stats.jsonl"))
 
 
 @app.get("/webhook")
@@ -87,8 +94,7 @@ def question_of(message: Incoming, client: OpenAICompatible, api: CloudApi) -> s
 
 
 def handle(message: Incoming) -> None:
-    catalog, client = brain()
-    api = cloud_api()
+    client, api = model(), cloud_api()
     try:
         api.mark_read(message.message_id)
     except RuntimeError as error:
@@ -101,7 +107,7 @@ def handle(message: Incoming) -> None:
         if not question:
             api.send_text(message.sender, UNSUPPORTED_REPLY)
             return
-        turn = agent.answer(question, catalog, client)
+        turn = agent.answer(question, source().get(), client)
     except Exception:
         log.exception("Failed to answer a %s message", message.kind)
         api.send_text(message.sender, ERROR_REPLY)

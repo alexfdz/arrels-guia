@@ -6,7 +6,14 @@ from pathlib import Path
 
 from guia_bot.agent import Turn
 
-LOGGED_FILTERS = {"categoria", "etiqueta", "distrito", "solo_mujeres", "con_animales"}
+LOGGED_FILTERS = {
+    "categoria",
+    "etiqueta",
+    "distrito",
+    "solo_mujeres",
+    "con_animales",
+    "abierto_ahora",
+}
 
 
 def filters_only(search: dict) -> dict:

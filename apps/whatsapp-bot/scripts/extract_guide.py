@@ -18,6 +18,8 @@ from pathlib import Path
 import docx
 import httpx
 
+from guia_bot.tags import tags_of
+
 SECTIONS = {
     "servicios sociales": "servicios_sociales",
     "descansar": "descansar",
@@ -28,23 +30,6 @@ SECTIONS = {
     "violencia": "violencia_genero",
     "cárcel": "salir_prision",
     "médico": "salud",
-}
-TAG_WORDS = {
-    "ducha": "ducha",
-    "ropero": "ropero",
-    "ropa": "ropero",
-    "lavander": "lavanderia",
-    "peluquer": "peluqueria",
-    "consigna": "consigna",
-    "guardar documentación": "documentacion",
-    "correspondencia": "correspondencia",
-    "desayuno": "desayuno",
-    "comida": "comida",
-    "merienda": "merienda",
-    "cena": "cena",
-    "dormir": "dormir",
-    "consumo activo": "consumo_activo",
-    "cita": "cita_previa",
 }
 ENTRY = re.compile(r"^(?:\[Heading \d\] )?\[(\d+)\]\s+(.+)$")
 TRANSIT = re.compile(r"^\[icon[ao] (?:metro|ferrocarril)\]\s*(?:Metro\s+)?(.*)$")
@@ -166,14 +151,6 @@ def read_lines(path: Path) -> list[str]:
     start = next(i for i, line in enumerate(lines) if line.startswith("Ten en cuenta"))
     end = next(i for i, line in enumerate(lines) if line.startswith("CONTRAPORTADA"))
     return lines[start:end]
-
-
-def tags_of(text: str, group: str | None) -> list[str]:
-    lowered = text.lower()
-    tags = {tag for word, tag in TAG_WORDS.items() if word in lowered}
-    if group and "públicos" in group.lower():
-        tags.add("comedor_municipal")
-    return sorted(tags)
 
 
 def geocode_query(address: str) -> str:

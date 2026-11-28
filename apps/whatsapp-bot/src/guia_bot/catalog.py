@@ -61,6 +61,7 @@ class Query:
     solo_mujeres: bool = False
     con_animales: bool = False
     nombre: str | None = None
+    abierto_ahora: bool = False
 
     @classmethod
     def from_args(cls, args: dict[str, Any]) -> "Query":
@@ -105,18 +106,22 @@ class Catalog:
             not query.solo_mujeres or service["women"],
             not query.con_animales or service["pets"],
             query.nombre is None or fold(query.nombre) in fold(service["name"]),
+            not query.abierto_ahora or service.get("open_now") is True,
         ]
         return all(conditions)
 
     @staticmethod
     def relaxations(query: Query) -> list[tuple[list[str], Query]]:
-        """The query, then without district, then (with a tag) without category."""
+        """The query, then without district, without category (if tagged), without open-now."""
         steps: list[tuple[list[str], Query]] = [([], query)]
         if query.distrito:
             steps.append((["distrito"], replace(query, distrito=None)))
         if query.etiqueta and query.categoria:
             dropped = [*steps[-1][0], "categoria"]
             steps.append((dropped, replace(steps[-1][1], categoria=None)))
+        if query.abierto_ahora:
+            dropped = [*steps[-1][0], "abierto_ahora"]
+            steps.append((dropped, replace(steps[-1][1], abierto_ahora=False)))
         return steps
 
     def search(self, query: Query) -> dict[str, Any]:
@@ -150,5 +155,6 @@ class Catalog:
             "texto": service["text"],
             "mujeres": service["women"],
             "animales": service["pets"],
+            "abierto_ahora": service.get("open_now"),
             "etiquetas": service["tags"],
         }

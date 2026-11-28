@@ -76,6 +76,10 @@ SEARCH_TOOL = {
                 "solo_mujeres": {"type": "boolean"},
                 "con_animales": {"type": "boolean"},
                 "nombre": {"type": "string", "description": "Parte del nombre del centro"},
+                "abierto_ahora": {
+                    "type": "boolean",
+                    "description": "Solo servicios abiertos en este momento",
+                },
             },
         },
     },

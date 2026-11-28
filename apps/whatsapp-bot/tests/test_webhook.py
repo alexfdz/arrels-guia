@@ -95,7 +95,7 @@ def test_web_chat_answers_from_the_guide(catalog: Catalog, tmp_path: Path) -> No
         final(idioma="es", tipo="respuesta", servicios=[{"id": "1-higiene-0"}]),
     )
     chat = FastAPI()
-    chat.include_router(build_router(catalog, fake, tmp_path / "stats.jsonl"))
+    chat.include_router(build_router(lambda: catalog, fake, tmp_path / "stats.jsonl"))
     response = TestClient(chat).post("/chat/ask", data={"question": "ducha"})
     assert "Centro 1-higiene-0" in response.json()["reply"]
     assert json.loads((tmp_path / "stats.jsonl").read_text())["canal"] == "web-texto"

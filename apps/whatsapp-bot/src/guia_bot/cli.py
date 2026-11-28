@@ -5,9 +5,11 @@ uv run --env-file .env guia-bot --audio nota.ogg
 """
 
 import argparse
+import os
 from pathlib import Path
 
 from guia_bot import agent
+from guia_bot.backend import CatalogSource
 from guia_bot.catalog import Catalog
 from guia_bot.providers import OpenAICompatible, Settings
 
@@ -25,6 +27,7 @@ def main() -> None:
         print(f"🎙️ «{question}»\n")
     if not question:
         parser.error("Give a question or --audio")
-    turn = agent.answer(question, Catalog.load(args.data), client)
+    source = CatalogSource(Catalog.load(args.data), os.environ.get("GUIA_API_URL"))
+    turn = agent.answer(question, source.get(), client)
     print(turn.reply)
     print(f"\n[idioma={turn.language} tipo={turn.kind} búsquedas={turn.searches}]")
