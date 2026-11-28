@@ -5,6 +5,8 @@ read its own instructions first:
 
 - **`kb/`** — the knowledge base. Read [`kb/CLAUDE.md`](kb/CLAUDE.md): routing, registries, task
   model. All KB content is in English (D-0004), even when the conversation is in Spanish.
+- **`apps/web/`** — the public website and map, printable guides and the jury presentation. See
+  its `README.md`, `AGENTS.md` and `DOCUMENTACION.md`.
 - **`apps/backoffice/`** — Next.js app (the single source of truth and its API). See its
   `README.md`, `API_CONTRACT.md` and `TEAM_HANDOFF.md`.
 - **`apps/whatsapp-bot/`** — Python bot (uv, ruff, ty, pytest). Branches `whatsapp-bot/ts-worker`
