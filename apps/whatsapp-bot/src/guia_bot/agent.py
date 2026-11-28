@@ -138,10 +138,10 @@ def parse_answer(content: str | None) -> Answer:
     return Answer(**{k: v for k, v in data.items() if k in fields})
 
 
-def run_search(catalog: Catalog, raw_args: str) -> tuple[dict, dict]:
+def run_search(catalog: Catalog, raw_args: str, prefer: set[str]) -> tuple[dict, dict]:
     try:
         args = json.loads(raw_args or "{}")
-        result = catalog.search(Query.from_args(args))
+        result = catalog.search(Query.from_args(args), prefer)
     except (json.JSONDecodeError, TypeError, ValueError) as error:
         return {}, {"error": f"Filtros no válidos: {error}"}
     return args, result
@@ -153,6 +153,12 @@ def answer(question: str, catalog: Catalog, client: ChatClient, today: date | No
         {"role": "system", "content": system_prompt(today or date.today())},
         {"role": "user", "content": question},
     ]
+    named = catalog.mentioned_centres(question)
+    if named:
+        hint = "; ".join(f"{name} (numero={number})" for number, name in named.items())
+        messages.insert(
+            1, {"role": "system", "content": f"La persona nombra: {hint}. Búscalo con numero."}
+        )
     nothing_open = False
     allowed: set[str] = set()
     searches: list[dict] = []
@@ -165,7 +171,7 @@ def answer(question: str, catalog: Catalog, client: ChatClient, today: date | No
             break
         messages.append(message)
         for call in calls:
-            args, result = run_search(catalog, call["function"]["arguments"])
+            args, result = run_search(catalog, call["function"]["arguments"], set(named))
             searches.append(args)
             allowed.update(s["id"] for s in result.get("servicios", []))
             allowed.update(n["id"] for n in result.get("avisos", []))

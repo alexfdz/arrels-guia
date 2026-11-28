@@ -73,3 +73,36 @@ def test_need_is_kept_before_open_now(catalog: Catalog) -> None:
     result = catalog.search(Query(etiqueta="desayuno", categoria="comer", abierto_ahora=True))
     assert ids(result) == ["3-comer-2"]
     assert result["filtros_quitados"] == ["abierto_ahora"]
+
+
+def test_a_named_centre_is_detected_in_the_message(catalog: Catalog) -> None:
+    named = Catalog(
+        catalog.guide
+        | {
+            "services": [
+                dict(
+                    catalog.services["1-higiene-0"],
+                    name="Espai Paral·lel Dutxes · FICTICI",
+                    resource_id="41",
+                )
+            ]
+        }
+    )
+    assert named.mentioned_centres("¿Qué horario tiene Espai Paral·lel Dutxes?") == {
+        "41": "Espai Paral·lel Dutxes · FICTICI"
+    }
+    assert named.mentioned_centres("¿Dónde me ducho?") == {}
+
+
+def test_preferred_centre_comes_first(catalog: Catalog) -> None:
+    result = catalog.search(Query(categoria="higiene"), prefer={"2"})
+    assert ids(result)[0] == "2-higiene-1"
+
+
+def test_named_centre_survives_spelling_of_the_catalan_dot(catalog: Catalog) -> None:
+    centre = dict(
+        catalog.services["1-higiene-0"], name="Espai Paral·lel Dutxes · FICTICI", resource_id="41"
+    )
+    named = Catalog(catalog.guide | {"services": [centre]})
+    for said in ("Espai Paral.lel Dutxes", "espai paralel dutxes", "Espai Dutxes"):
+        assert named.mentioned_centres(said) == {"41": centre["name"]}, said

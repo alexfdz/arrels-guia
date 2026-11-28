@@ -53,6 +53,12 @@ def fold(text: str) -> str:
     return "".join(c for c in decomposed if not unicodedata.combining(c))
 
 
+def name_words(text: str) -> list[str]:
+    """Distinctive words of a name; the Catalan "l·l" is joined so "Paral·lel" is one word."""
+    joined = fold(text).replace("·", "").replace("ŀ", "l").replace("l.l", "ll")
+    return [w for w in re.findall(r"\w+", joined) if len(w) > 2 and w not in GENERIC_NAME_WORDS]
+
+
 def name_matches(wanted: str, name: str) -> bool:
     """Every distinctive word of `wanted` is in `name` ("Centro Demo Far" ~ "Centre Demo Far")."""
     words = [w for w in re.findall(r"\w+", fold(wanted)) if w not in GENERIC_NAME_WORDS]
@@ -148,11 +154,32 @@ class Catalog:
             steps.append((dropped, replace(query, **cleared)))
         return steps
 
-    def search(self, query: Query) -> dict[str, Any]:
-        """Return matching services, dropping filters one by one while nothing matches."""
+    def mentioned_centres(self, text: str) -> dict[str, str]:
+        """Centres whose distinctive name words appear in `text` (resource_id -> name).
+
+        A centre counts as mentioned when at least two of its distinctive words, and at least
+        half of them, are in the message, so "Espai Paral·lel Dutxes" finds
+        "Espai Paral·lel Dutxes · FICTICI" without the model having to pass the name.
+        """
+        said = set(name_words(text))
+        found: dict[str, str] = {}
+        for service in self.services.values():
+            words = set(name_words(service["name"]))
+            hits = len(words & said)
+            if words and hits >= 2 and hits / len(words) >= 0.5:
+                found[service["resource_id"]] = service["name"]
+        return found
+
+    def search(self, query: Query, prefer: set[str] | frozenset[str] = frozenset()) -> dict:
+        """Return matching services, dropping filters one by one while nothing matches.
+
+        Services of the centres in `prefer` (resource IDs the person named) come first, so they
+        are never cut off by MAX_RESULTS.
+        """
         for dropped, candidate in self.relaxations(query):
             found = [s for s in self.services.values() if self.matches(s, candidate)]
             if found:
+                found.sort(key=lambda s: s["resource_id"] not in prefer)
                 return self.result(query, found, dropped)
         return self.result(query, [], [])
 
