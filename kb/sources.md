@@ -131,10 +131,10 @@ doesn't apply.
   - Agents only read the public endpoints.
   - Never post to `/api/intake` and never use the admin panel without the team's say-so.
 - **Gotchas:**
-  - On 2026-11-28 the team moved to a newer backend while an older tunnel kept answering with
-    stale data. A quick check: the newer one has the test resource 41 («Centre Demo Far»), so
-    `/api/public/resources/41` returns 200. If data looks stale, ask the backend owner which
-    tunnel is current and re-point the route (verified 2026-11-28).
+  - On 2026-11-28 several backend tunnels answered at once with different data, and the route
+    was re-pointed twice. The canonical tunnel is the one the backend owner names, also listed
+    in `SINGLE_SOURCE_OF_TRUTH.md`. To check the route, compare `lastPublishedAt` in
+    `/api/public/meta` between the stable URL and the canonical tunnel (verified 2026-11-28).
   - From the stable URL, a Cloudflare tunnel error page (530 / 1033) or a `502` means the
     backend's tunnel is down. A `503` means no route is registered.
 
