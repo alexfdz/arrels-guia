@@ -81,9 +81,12 @@ def card(number: int, service: dict, text: str) -> str:
 
 
 def chosen(items: list[dict], allowed: set[str], limit: int) -> list[dict]:
+    """Items the search returned, each ID once (the model may repeat one with other text)."""
     picked: list[dict] = []
+    seen: set[str] = set()
     for item in items:
-        if isinstance(item, dict) and item.get("id") in allowed and item not in picked:
+        if isinstance(item, dict) and item.get("id") in allowed and item["id"] not in seen:
+            seen.add(item["id"])
             picked.append(item)
     return picked[:limit]
 

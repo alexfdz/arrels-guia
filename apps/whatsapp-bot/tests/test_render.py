@@ -56,3 +56,9 @@ def test_unverified_data_says_so_in_the_users_language(catalog: Catalog) -> None
     reply = render(Answer(idioma="en", tipo="respuesta"), stale, set())
     assert UNVERIFIED["en"] in reply
     assert UNVERIFIED["en"] not in render(Answer(idioma="en", tipo="respuesta"), catalog, set())
+
+
+def test_same_service_twice_with_different_text_is_shown_once(catalog: Catalog) -> None:
+    items = [{"id": "1-higiene-0", "texto": "A 9h 12h"}, {"id": "1-higiene-0", "texto": "B 9h 12h"}]
+    reply = render(Answer(tipo="respuesta", idioma="en", servicios=items), catalog, {"1-higiene-0"})
+    assert reply.count("Centro 1-higiene-0") == 1

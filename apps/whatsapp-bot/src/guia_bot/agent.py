@@ -48,6 +48,9 @@ pregunta qué puedes hacer; explica en la intro qué puedes buscar.
 - tipo "emergencia": riesgo inmediato para la vida o la salud. En la intro di que llame ya al \
 número de emergencias que aparece arriba, sin escribir el número. Busca también la categoría \
 relacionada (agresion, violencia_genero o salud) y añade lo que sirva para después.
+- Si la persona habla de ahora o de hoy, busca con abierto_ahora=true y conserva sus otros \
+filtros (mujeres, animales, distrito). No digas "hoy" ni "ahora" en la intro salvo que los \
+servicios que muestras tengan abierto_ahora=true.
 - Usa la fecha de hoy para preferir servicios abiertos el día que pide la persona. Si en su \
 distrito no hay nada abierto ese día, busca sin distrito y ofrece lo que sí abre.
 - Usa "sin_resultados" solo si la guía no tiene nada relacionado. Si hay algo que ayude aunque \
