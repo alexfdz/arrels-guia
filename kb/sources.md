@@ -144,6 +144,8 @@ doesn't apply.
   front of the quick tunnels (D-0006, R-0085):
   - `backoffice.arrels.workers.dev` → the team's backend (R-0083);
   - `whatsapp-bot.arrels.workers.dev` → the WhatsApp prototype on the owner's Mac (R-0082).
+  - The D1 database `guia-bot-stats` holds the bot's anonymous usage log when it runs as a
+    Worker (F-0073).
 - **Owner:** M-0001 (personal Cloudflare account, free plan).
 - **Access:**
   - Deploying: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the gitignored `.env` of
@@ -172,3 +174,17 @@ doesn't apply.
     empty body, not JSON), then create the new one (verified 2026-11-28).
   - A route change can take up to a minute to reach every location (Workers KV); it took about
     5 s here (verified 2026-11-28).
+  - Python Workers (verified 2026-11-28, details in F-0073):
+    - `pywrangler` needs uv 0.13.4 or later; Homebrew's uv was 0.11.12.
+    - There are no sockets, so httpx needs a fetch() transport.
+    - Vars and secrets are not in `os.environ`.
+    - Non-Python files need wrangler module rules.
+    - Any package that uses randomness at import fails deploy-time validation if imported
+      at module level.
+  - The local runtime (`pywrangler dev`) rejects compatibility dates newer than its build. It
+    also fails FastAPI sync endpoints with "can't start new thread", although they work
+    when deployed (verified 2026-11-28).
+  - After a Worker is deleted and re-created, its `workers.dev` URL answers error 1042 for
+    about a minute (verified 2026-11-28).
+  - `wrangler deploy --var KEY:VALUE` adds to the vars in the config; it doesn't replace them
+    (verified 2026-11-28).

@@ -101,6 +101,7 @@ Web sources: `date` is the publication or last-update date when visible, `—` w
 | R-0083 | Arrels Street Guide — live single source of truth API (map, PDF and WhatsApp): the team's backoffice API reference | Hackathon team member | 2026-11-28 | doc | hack-the-map-2026, DATA | — | [SINGLE_SOURCE_OF_TRUTH.md](../SINGLE_SOURCE_OF_TRUTH.md) (commit 00f367f); the live URLs it lists are a temporary Cloudflare tunnel |
 | R-0084 | WhatsApp Business Platform rate card in EUR, effective 2026-10-01 ("Tarifas en EUR": cost per message by market and category) | Meta | 2026-11-28 | sheet | DATA, hack-the-map-2026 | — | Linked from R-0080, section "Rate cards and volume tiers"; a signed fbcdn download with no stable URL, labelled CSV but an xlsx; local copy in `raw/web/meta/2026-11-28/` (gitignored) |
 | R-0085 | arrels-edge: stable workers.dev URLs for the quick-tunnel services (Cloudflare Workers and KV) | Claude (arrels-kb session) for M-0001 | 2026-11-28 | repo | hack-the-map-2026 | — | <https://github.com/alexfdz/arrels-edge> (private; same collaborators as this KB); local copy in `~/projects/personal/arrels-edge` |
+| R-0086 | Project Galileo: Cloudflare's free security and developer services for public-interest organisations | Cloudflare | 2026-11-28 | web | hack-the-map-2026 | — | <https://www.cloudflare.com/galileo/>; read 2026-11-28 through search results; eligibility for Arrels not checked |
 
 ## Relations
 

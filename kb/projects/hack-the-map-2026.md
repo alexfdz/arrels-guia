@@ -78,6 +78,15 @@ estimates. The choice now is one of approach within the challenge:
 - **Security of the live demo.** The admin PIN of the team's backoffice was committed in R-0083
   and the admin panel is public through the tunnel; the intake webhook accepts unauthenticated
   posts (issue #1, F-0070). Accepted for the demo; to fix before production (D-0005).
+- **Hosting after the hackathon.** Both services run on team laptops behind tunnels (D-0006).
+  - The cheapest path found is Cloudflare Workers' free plan, with D1 for data. The backoffice
+    (TypeScript, F-0074) fits it naturally.
+  - The bot doesn't fit the free plan as a Python Worker (F-0073). The options are Workers
+    Paid (USD 5 a month), dropping the openai SDK, or a TypeScript rewrite.
+  - The bot's anonymous usage log can go to D1: database `guia-bot-stats` in the owner's
+    account, code in branch `python-worker` of R-0082.
+  - Cloudflare's Project Galileo gives eligible public-interest nonprofits its services for
+    free (R-0086). Arrels would have to apply.
 - **Abandonment risk.** If nobody maintains the prototype afterwards, the value is lost (Q-0007).
 - **Start time:** 9:30 official (F-0057). The demo is at 17:10 and work must be saved at 16:45.
 
@@ -132,4 +141,6 @@ backoffice API), R-0085 (stable URLs).
   backoffice API live (F-0072).
 - 2026-11-28 — Stable URLs for the backoffice and the WhatsApp bot on Cloudflare Workers (D-0006,
   R-0085).
+- 2026-11-28 — Bot tested as a Cloudflare Python Worker: too much CPU for the free plan
+  (F-0073); usage log moved to D1 in that branch. Backoffice stack recorded (F-0074).
 - 2026-11-28 — KB translated to English (D-0004).
