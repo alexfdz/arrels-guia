@@ -14,7 +14,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 const BASE = process.env.BASE_URL || "http://127.0.0.1:3099";
-const PIN = process.env.ARRELS_ADMIN_PIN || "2026";
+const PIN = process.env.ARRELS_ADMIN_PIN;
+if (!PIN) throw new Error("Set ARRELS_ADMIN_PIN to the server's admin PIN (see README.md)");
 const ISOLATED_STORE = Boolean(process.env.ARRELS_STORE_PATH);
 const STORE_PATH = process.env.ARRELS_STORE_PATH || path.join(process.cwd(), "data", "store.json");
 

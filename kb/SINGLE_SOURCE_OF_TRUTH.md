@@ -58,5 +58,5 @@ Runs automated 5-gate triage (direct-access firewall, negation-aware policy pars
 
 ## Human UIs
 - **Live Filter Playground:** `https://penny-puts-notifications-supplies.trycloudflare.com/`
-- **Panel Arrels (Backoffice, local demo PIN `2026`):** `https://penny-puts-notifications-supplies.trycloudflare.com/admin`
+- **Panel Arrels (Backoffice; PIN from the server's `ARRELS_ADMIN_PIN`, shared privately):** `https://penny-puts-notifications-supplies.trycloudflare.com/admin`
 - **Pre-Filled Partner Update Form (replaces Jotform):** `https://penny-puts-notifications-supplies.trycloudflare.com/partner`

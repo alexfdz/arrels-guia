@@ -46,8 +46,8 @@ Actors are roles and teams, never people: a task stays the same when the person 
 
 ## Current state
 
-- **2026-11-27.** KB instantiated and published (D-0001, superseded by D-0003: private repo since
-  2026-11-28). Research consolidated into five dossiers (R-0001…R-0004 and R-0053) with their
+- **2026-11-27.** KB instantiated and published (D-0001). Private from 2026-11-28 (D-0003), then
+  public again the same day as the `arrels-guia` monorepo (D-0008). Research consolidated into five dossiers (R-0001…R-0004 and R-0053) with their
   sources, findings (F-), questions (Q-) and ideas (I-). Key finding for the challenge: Soliguia
   is already the directory of social resources for Catalonia (F-0043), so the value lies in
   complementing it, not duplicating it.

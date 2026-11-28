@@ -72,7 +72,7 @@ estimates. The choice now is one of approach within the challenge:
 ## Open
 
 - **Personal data risk.** If Arrels shares data from the Localizador or the street count, it must
-  arrive aggregated; it is not uploaded to this repo even though the repo is private (D-0003).
+  arrive aggregated; it is never uploaded to this repo, which is public (D-0008).
 - **Personal data in the seed data.** The Jotform export has contact names and emails and the
   caller's name (F-0065): drop them before the data reaches a prototype, a demo or git.
 - **Security of the live demo.** The admin PIN of the team's backoffice was committed in R-0083
@@ -191,4 +191,5 @@ generator), R-0089…R-0092 (costs and the bot's challenge).
   API now has general notices (F-0088).
 - 2026-11-28 — Repository turned into the monorepo `arrels-guia` with the backoffice, the bot
   and the edge infrastructure; the upload with contact data purged from history (D-0007).
+- 2026-11-28 — Repository made public; the admin PIN moved to a gitignored `.env.local` (D-0008).
 - 2026-11-28 — KB translated to English (D-0004).

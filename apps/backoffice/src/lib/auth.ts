@@ -1,12 +1,10 @@
 import crypto from "node:crypto";
 import { NextRequest } from "next/server";
 
-const DEMO_FALLBACK_PIN = "2026";
-
 /**
- * Demo fallback login is ONLY active in local development (when no secret is set)
- * or when explicitly opted in via ARRELS_DEMO_MODE=true.
- * In production without ARRELS_ADMIN_PIN, auth fails closed (rejects all requests).
+ * Demo mode (local development without a secret, or ARRELS_DEMO_MODE=true) only changes what
+ * the login page shows. The PIN always comes from ARRELS_ADMIN_PIN (e.g. in .env.local); there
+ * is no built-in PIN, so without it auth fails closed (rejects all requests).
  */
 export function isDemoAuthEnabled(): boolean {
   if (process.env.ARRELS_DEMO_MODE === "true") return true;
@@ -17,7 +15,6 @@ export function isDemoAuthEnabled(): boolean {
 export function getConfiguredAdminPin(): string | null {
   const envPin = (process.env.ARRELS_ADMIN_PIN || "").trim();
   if (envPin.length > 0) return envPin;
-  if (isDemoAuthEnabled()) return DEMO_FALLBACK_PIN;
   return null;
 }
 

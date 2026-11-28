@@ -10,8 +10,8 @@ decision-making and task management during the hackathon. Read by both humans an
 > **Where it lives:** `kb/` of the monorepo [github.com/alexfdz/arrels-guia](https://github.com/alexfdz/arrels-guia),
 > next to `apps/` and `infra/` (D-0007). Paths in this KB are relative to `kb/`.
 >
-> **Privacy — the repo is private** (D-0003), but write as if it were public: it may be shared with the team or published again,
-> and it deals with a vulnerable population, so (see [`kb-framework.md`](kb-framework.md) §10, §13):
+> **Privacy — the repo is public** (D-0008) and deals with a vulnerable population, so (see
+> [`kb-framework.md`](kb-framework.md) §10, §13):
 > - **Never** record data about identifiable people living on the street: no names, photos,
 >   personal stories that identify someone, or the place where a specific person sleeps — even
 >   if it appeared in the press. Aggregates and service points (shelters, showers, food) only.
