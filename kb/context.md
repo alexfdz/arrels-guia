@@ -1,6 +1,6 @@
 # Context — Arrels · Hack the Map
 
-> Last updated: 2026-11-27
+> Last updated: 2026-11-28
 > Orientation note. First read to get situated; the detail lives in the domains and projects.
 > No text in two places: only the summary and the pointers live here.
 
@@ -46,14 +46,16 @@ Actors are roles and teams, never people: a task stays the same when the person 
 
 ## Current state
 
-- **2026-11-27.** KB instanciada y publicada (D-0001). Consolidada la investigación en cinco
+- **2026-11-27.** KB instanciada y publicada (D-0001, sustituida por D-0003: repo privado desde
+  el 2026-11-28). Consolidada la investigación en cinco
   dossiers (R-0001…R-0004 y R-0053) con sus fuentes, hallazgos (F-), preguntas (Q-) e ideas (I-).
   Hallazgo clave para el reto: Soliguia ya es el directorio de recursos sociales de Cataluña
   (F-0043), así que el valor está en complementarlo, no en duplicarlo.
-- **Mañana, 2026-11-28.** Arrels presenta el reto a las 10:00; el enunciado no es público
+- **Hoy, 2026-11-28.** Arrels presenta el reto a las 10:00; el enunciado no es público
   (F-0004). Las preguntas para ese momento son Q-0001…Q-0012 y los candidatos y criterios de
   elección están en el [proyecto](projects/hack-the-map-2026.md).
-- **Pendiente de decidir:** la línea roja de privacidad D-0002 (propuesta).
+- **Línea roja de privacidad** D-0002 aceptada: nunca mostrar dónde duerme una persona; solo
+  agregados por barrio o distrito.
 
 ## Links
 

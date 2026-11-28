@@ -1,6 +1,6 @@
 # CALLE — Vivir en la calle en Barcelona
 
-> Last updated: 2026-11-27
+> Last updated: 2026-11-28
 > Domain code: `CALLE` · Registry tag: `CALLE`
 
 ## Orientation
@@ -60,7 +60,7 @@ de impulso para un centro de baja exigencia por distrito (F-0036); gasto municip
 
 | | |
 |---|---|
-| **D-0002** | Propuesta: nunca registrar ni mostrar dónde duerme una persona; solo agregados por barrio o distrito |
+| **D-0002** | Aceptada: nunca registrar ni mostrar dónde duerme una persona; solo agregados por barrio o distrito |
 
 ## Open questions
 
@@ -122,3 +122,4 @@ Regularización**, **R-0049 · Saturación**, **R-0051 · Síndica** — context
 | Date | Change |
 |------|--------|
 | 2026-11-27 | Page created from the research dossier R-0004. |
+| 2026-11-28 | D-0002 accepted. |

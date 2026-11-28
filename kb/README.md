@@ -11,8 +11,8 @@ Content is in Spanish; structure follows the
 > Start at [`CLAUDE.md`](CLAUDE.md) (routing) and [`context.md`](context.md) (current state).
 > Read [`kb-framework.md`](kb-framework.md) for the model.
 
-> **Privacy** — this repo is **public**. It never holds data about identifiable people living on
-> the street, personal contact details, full copies of third-party content or credentials. See
+> **Privacy** — this repo is **private** (D-0003) but written as if it were public. It never holds
+> data about identifiable people living on the street, personal contact details, full copies of third-party content or credentials. See
 > the privacy note in [`CLAUDE.md`](CLAUDE.md).
 
 ## Structure

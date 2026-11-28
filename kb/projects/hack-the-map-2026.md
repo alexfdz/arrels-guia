@@ -1,6 +1,6 @@
 # hack-the-map-2026 — Hack the Map, hackathon solidario con Arrels
 
-> Last updated: 2026-11-27
+> Last updated: 2026-11-28
 > **status:** active · **domains:** ARRELS, CALLE, DATOS · **period:** 2026-11-27 → 2026-11-28
 
 ## Why this project exists
@@ -44,12 +44,12 @@ servicios básicos (R-0008) y los "mapas" que Arrels ya mantiene (F-0013, F-0038
 - Q-0001…Q-0004: reto, datos, evaluación y licencia; se resuelven el día del evento.
 - Q-0005, Q-0008: permiso de Arrels para reutilizar la guía y el mapa de arquitectura hostil.
 - Q-0011, Q-0012: relación de Arrels con Soliguia y usuario principal del prototipo.
-- D-0002: línea roja de privacidad (propuesta, pendiente de aceptar).
+- D-0002: línea roja de privacidad (aceptada).
 
 ## Open
 
 - **Riesgo de datos personales.** Si Arrels comparte datos del Localizador o del recuento, deben
-  llegar agregados; no se suben a este repo público.
+  llegar agregados; no se suben a este repo aunque sea privado (D-0003).
 - **Riesgo de abandono.** Si nadie mantiene el prototipo después, el valor se pierde (Q-0007).
 - **Hora de inicio** dudosa (F-0005): llegar a las 9:20.
 
@@ -83,3 +83,4 @@ herramientas), R-0054 (Soliguia), R-0056…R-0061 (datasets de Open Data BCN).
 - 2026-11-27 — KB creada y publicada (D-0001); investigación del hackathon, Arrels, retos y
   guía consolidada. Añadido el dossier de datos abiertos y herramientas (R-0053): Soliguia ya
   cubre Cataluña (F-0043).
+- 2026-11-28 — Repo privado (D-0003, sustituye a D-0001); aceptada la línea roja D-0002.

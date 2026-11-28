@@ -1,6 +1,6 @@
 # DATOS — Datos abiertos, mapas y herramientas
 
-> Last updated: 2026-11-27
+> Last updated: 2026-11-28
 > Domain code: `DATOS` · Registry tag: `DATOS`
 
 ## Orientation
@@ -86,7 +86,7 @@ es a menudo el educador o el voluntario que informa a la persona (Q-0012).
 
 | | |
 |---|---|
-| **D-0002** | Propuesta: los datos de personas solo se muestran agregados por barrio o distrito |
+| **D-0002** | Aceptada: los datos de personas solo se muestran agregados por barrio o distrito |
 
 ## Open questions
 
@@ -182,3 +182,4 @@ modelo de datos y el mantenimiento (F-0049).
 |------|--------|
 | 2026-11-27 | Page created from the research dossiers R-0003 and R-0004. |
 | 2026-11-27 | Added Soliguia, open data, OSM, analogous tools and design lessons from R-0053. |
+| 2026-11-28 | D-0002 accepted. |
