@@ -99,3 +99,9 @@ def test_web_chat_answers_from_the_guide(catalog: Catalog, tmp_path: Path) -> No
     response = TestClient(chat).post("/chat/ask", data={"question": "ducha"})
     assert "Centro 1-higiene-0" in response.json()["reply"]
     assert json.loads((tmp_path / "stats.jsonl").read_text())["canal"] == "web-texto"
+
+
+def test_privacy_page_is_public(client: TestClient) -> None:
+    response = client.get("/privacidad")
+    assert response.status_code == 200
+    assert "No se guarda tu número" in response.text

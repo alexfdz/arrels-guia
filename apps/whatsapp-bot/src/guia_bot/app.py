@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Annotated
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
-from fastapi.responses import PlainTextResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse
 
 from guia_bot import agent, stats
 from guia_bot.backend import CatalogSource
@@ -59,6 +59,12 @@ if os.environ.get("WEB_CHAT") == "1":
     app.include_router(build_router(source().get, model(), DATA_DIR / "stats.jsonl"))
 
 
+@app.get("/privacidad", response_class=HTMLResponse)
+def privacy() -> str:
+    """Privacy policy page, required by Meta to publish the app."""
+    return Path(__file__).with_name("privacidad.html").read_text(encoding="utf-8")
+
+
 @app.get("/webhook")
 def verify(
     mode: Annotated[str, Query(alias="hub.mode")],
@@ -76,8 +82,11 @@ async def receive(request: Request, background: BackgroundTasks) -> dict[str, bo
     body = await request.body()
     header = request.headers.get("X-Hub-Signature-256")
     if not signature_ok(body, header, required("WHATSAPP_APP_SECRET")):
+        log.warning("Rejected a webhook call with a bad or missing signature; check the app secret")
         raise HTTPException(status_code=401, detail="Bad signature")
-    for message in parse(json.loads(body)):
+    messages = parse(json.loads(body))
+    log.info("Webhook call with %d user message(s)", len(messages))
+    for message in messages:
         if message.message_id in recent_ids:
             continue
         recent_ids.append(message.message_id)
