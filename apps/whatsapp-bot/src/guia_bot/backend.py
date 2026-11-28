@@ -1,13 +1,12 @@
 """Live guide data from the team's backoffice API, with the local snapshot as fallback.
 
-The API returns only records Arrels has validated and published, so what Arrels publishes in
-the backoffice reaches WhatsApp within CACHE_SECONDS. The API has no general notices (e.g.
-the three-days-a-year rule for municipal dining halls), so those still come from the snapshot.
+The API returns only records Arrels has validated and published. It is read again for every
+message, so what Arrels publishes in the backoffice reaches WhatsApp on the next question. The
+API has no general notices (e.g. the three-days-a-year rule for municipal dining halls), so
+those still come from the snapshot.
 """
 
 import logging
-import time
-from collections.abc import Callable
 from typing import Any
 
 import httpx
@@ -16,7 +15,6 @@ from guia_bot.catalog import Catalog
 from guia_bot.tags import tags_of
 
 log = logging.getLogger(__name__)
-CACHE_SECONDS = 30
 CATEGORIES = {
     "social_services": "servicios_sociales",
     "rest": "descansar",
@@ -88,32 +86,28 @@ class CatalogSource:
     """Gives the current catalog: the live API when configured and reachable, else the snapshot."""
 
     def __init__(
-        self,
-        snapshot: Catalog,
-        api_url: str | None,
-        http: httpx.Client | None = None,
-        clock: Callable[[], float] = time.monotonic,
+        self, snapshot: Catalog, api_url: str | None, http: httpx.Client | None = None
     ) -> None:
         self.snapshot = snapshot
         self.api_url = api_url.rstrip("/") if api_url else None
         self.http = http or httpx.Client(timeout=5)
-        self.clock = clock
-        self.cached: Catalog | None = None
-        self.fetched_at = 0.0
+        self.last_good: dict[str, Any] | None = None
 
     def get(self) -> Catalog:
+        """Fetch the published guide for every message, so an approved change shows at once.
+
+        If the API fails, answer from the last good copy (or the snapshot) marked unverified,
+        so the reply says the current hours could not be checked.
+        """
         if self.api_url is None:
             return self.snapshot
-        if self.cached and self.clock() - self.fetched_at < CACHE_SECONDS:
-            return self.cached
         try:
             response = self.http.get(f"{self.api_url}/api/public/resources", params={"lang": "es"})
             response.raise_for_status()
-            notices = list(self.snapshot.notices.values())
-            self.cached = Catalog(to_guide(response.json(), notices))
-            self.fetched_at = self.clock()
+            self.last_good = to_guide(response.json(), list(self.snapshot.notices.values()))
         except (httpx.HTTPError, KeyError, TypeError, ValueError) as error:
-            fallback = "last good copy" if self.cached else "local snapshot"
-            log.warning("Backoffice API unavailable (%s); using the %s", error, fallback)
-            return self.cached or self.snapshot
-        return self.cached
+            fallback = "last good copy" if self.last_good else "local snapshot"
+            log.warning("Backoffice API unavailable (%s); answering from the %s", error, fallback)
+            guide = self.last_good or self.snapshot.guide
+            return Catalog(guide, verified=False)
+        return Catalog(self.last_good)

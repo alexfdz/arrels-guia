@@ -19,6 +19,13 @@ ARRELS = "📍 Arrels Fundació · c/ Riereta, 24 · 🚇 L2 y L3 Paral·lel"
 SOASS = "🏛️ SOASS (Servicios Sociales) · Paseo Pujades, 29 · 🚇 L1 Arc de Triomf"
 FOOTER = "📘 Guía de calle de Arrels 2026 · arrelsfundacio.org/es/guia-practica"
 EMERGENCY = "🚨 112"
+UNVERIFIED = {
+    "es": "⚠️ No he podido comprobar los horarios actuales: pueden haber cambiado.",
+    "ca": "⚠️ No he pogut comprovar els horaris actuals: poden haver canviat.",
+    "en": "⚠️ I could not verify the current opening hours: they may have changed.",
+    "fr": "⚠️ Je n'ai pas pu vérifier les horaires actuels : ils ont pu changer.",
+    "ar": "⚠️ لم أتمكن من التحقق من المواعيد الحالية: ربما تغيّرت.",
+}
 KINDS = {"respuesta", "sin_resultados", "fuera_de_ambito", "saludo", "emergencia"}
 
 
@@ -92,5 +99,7 @@ def render(answer: Answer, catalog: Catalog, allowed: set[str]) -> str:
         parts.append("📌 " + safe_text(notice["text"], item.get("texto"), answer.idioma))
     if not services and kind != "saludo":
         parts.append(ARRELS)
+    if not catalog.verified:
+        parts.append(UNVERIFIED.get(answer.idioma, UNVERIFIED["es"]))
     parts.extend([SOASS, FOOTER])
     return "\n\n".join(parts)

@@ -114,4 +114,5 @@ def handle(message: Incoming) -> None:
         return
     prefix = f"🎙️ «{question}»\n\n" if message.kind == "audio" else ""
     api.send_text(message.sender, prefix + turn.reply)
+    log.info("Replied to a %s message: %s, %s", message.kind, turn.language, turn.kind)
     stats.record(DATA_DIR / "stats.jsonl", turn, "voz" if message.kind == "audio" else "texto")

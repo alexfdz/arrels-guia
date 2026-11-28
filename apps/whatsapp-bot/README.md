@@ -42,11 +42,12 @@ uv run python -I scripts/extract_guide.py <ruta>/es-guia-carrer-2026.docx data/g
 ```
 
 **Con `GUIA_API_URL`, el bot lee en directo la API pública del backoffice del equipo**
-(`/api/public/resources`). Esa API solo devuelve fichas que Arrels ha validado y publicado, y la
-copia se refresca cada 30 segundos. Así, lo que Arrels publica llega a WhatsApp en menos de
-medio minuto, y la API además indica si cada servicio está abierto ahora (filtro
-`abierto_ahora`). Si la API no responde, el bot usa la última copia buena o, si no tiene
-ninguna, `data/guia.json`. Los avisos generales (comedores municipales, teléfonos de violencia
+(`/api/public/resources`). Esa API solo devuelve fichas que Arrels ha validado y publicado, y el
+bot la vuelve a leer en cada mensaje: lo que Arrels aprueba aparece en la siguiente pregunta,
+aunque sea la misma conversación. La API indica además si cada servicio está abierto ahora
+(filtro `abierto_ahora`). Se puede pedir un centro por nombre o por su número del mapa. Si la
+API no responde, el bot contesta con la última copia buena (o `data/guia.json`) y avisa de que
+no ha podido comprobar los horarios actuales. Los avisos generales (comedores municipales, teléfonos de violencia
 de género, 112) no están en la API y siguen saliendo de la copia local.
 
 ## Puesta en marcha

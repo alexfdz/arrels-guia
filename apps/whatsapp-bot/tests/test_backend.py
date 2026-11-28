@@ -1,6 +1,6 @@
 import httpx
 
-from guia_bot.backend import CACHE_SECONDS, CatalogSource, to_guide
+from guia_bot.backend import CatalogSource, to_guide
 from guia_bot.catalog import Catalog, Query
 
 
@@ -82,21 +82,28 @@ def test_source_uses_live_data_and_keeps_snapshot_notices(catalog: Catalog) -> N
     assert live.notices == catalog.notices
 
 
-def test_source_falls_back_to_snapshot_when_api_is_down(catalog: Catalog) -> None:
-    http = fake_api([httpx.Response(502)])
-    assert CatalogSource(catalog, "https://api.test", http).get() is catalog
+def test_source_falls_back_to_unverified_snapshot_when_api_is_down(catalog: Catalog) -> None:
+    fallback = CatalogSource(catalog, "https://api.test", fake_api([httpx.Response(502)])).get()
+    assert fallback.verified is False
+    assert fallback.services == catalog.services
 
 
-def test_source_keeps_last_good_copy_and_refreshes_after_cache(catalog: Catalog) -> None:
-    now = [0.0]
+def test_every_question_reads_the_api_again(catalog: Catalog) -> None:
+    before = api_service("svc_41", "food", schedule="De lunes a viernes de 09:15 a 10:00.")
+    after = api_service("svc_41", "food", schedule="De lunes a viernes de 09:45 a 10:00.")
+    http = fake_api([httpx.Response(200, json=payload(s)) for s in (before, after)])
+    source = CatalogSource(catalog, "https://api.test", http)
+    assert "09:15" in source.get().services["svc_41"]["text"]
+    assert "09:45" in source.get().services["svc_41"]["text"]
+
+
+def test_api_down_after_a_good_read_uses_that_copy_unverified(catalog: Catalog) -> None:
     good = httpx.Response(200, json=payload(api_service("svc_1", "food")))
-    http = fake_api([good, httpx.Response(500)])
-    source = CatalogSource(catalog, "https://api.test", http, clock=lambda: now[0])
-    first = source.get()
-    now[0] = CACHE_SECONDS - 1
-    assert source.get() is first
-    now[0] = CACHE_SECONDS + 1
-    assert source.get() is first
+    source = CatalogSource(catalog, "https://api.test", fake_api([good, httpx.Response(500)]))
+    assert source.get().verified is True
+    fallback = source.get()
+    assert fallback.verified is False
+    assert list(fallback.services) == ["svc_1"]
 
 
 def test_without_api_url_the_snapshot_is_used(catalog: Catalog) -> None:

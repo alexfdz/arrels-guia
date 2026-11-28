@@ -1,6 +1,6 @@
 import pytest
 
-from guia_bot.catalog import Catalog, Query
+from guia_bot.catalog import Catalog, Query, name_matches
 
 
 def ids(result: dict) -> list[str]:
@@ -46,3 +46,24 @@ def test_tag_found_in_another_category_drops_the_category(catalog: Catalog) -> N
     assert ids(result) == ["3-comer-2"]
     assert result["filtros_quitados"] == ["distrito", "categoria"]
     assert [n["id"] for n in result["avisos"]] == ["aviso-0"]
+
+
+def test_centre_number_finds_its_services(catalog: Catalog) -> None:
+    assert ids(catalog.search(Query(numero=3))) == ["3-comer-2"]
+
+
+def test_name_match_ignores_generic_words_and_language() -> None:
+    assert name_matches("Centro Demo Far", "Centre Demo Far · FICTICI")
+    assert name_matches("centre demo far", "Centre Demo Far · FICTICI")
+    assert not name_matches("Centro Demo Near", "Centre Demo Far · FICTICI")
+    assert name_matches("Centre", "Centre obert Heura")
+
+
+def test_named_centre_survives_a_wrong_category_and_tag(catalog: Catalog) -> None:
+    result = catalog.search(Query(nombre="Centro 3", categoria="higiene", etiqueta="ducha"))
+    assert ids(result) == ["3-comer-2"]
+    assert result["filtros_quitados"] == ["etiqueta", "categoria"]
+
+
+def test_category_is_never_dropped_without_a_tag_or_centre(catalog: Catalog) -> None:
+    assert catalog.search(Query(categoria="salud"))["servicios"] == []

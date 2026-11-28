@@ -1,6 +1,7 @@
 """The guide's data and the only search the language model is allowed to run over it."""
 
 import json
+import re
 import unicodedata
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -44,11 +45,21 @@ DISTRICTS = [
     "Sant Martí",
 ]
 MAX_RESULTS = 8
+GENERIC_NAME_WORDS = {"centro", "centre", "center", "de", "del", "la", "el", "les", "els", "los"}
 
 
 def fold(text: str) -> str:
     decomposed = unicodedata.normalize("NFKD", text.casefold())
     return "".join(c for c in decomposed if not unicodedata.combining(c))
+
+
+def name_matches(wanted: str, name: str) -> bool:
+    """Every distinctive word of `wanted` is in `name` ("Centro Demo Far" ~ "Centre Demo Far")."""
+    words = [w for w in re.findall(r"\w+", fold(wanted)) if w not in GENERIC_NAME_WORDS]
+    if not words:
+        return fold(wanted) in fold(name)
+    name_words = set(re.findall(r"\w+", fold(name)))
+    return all(word in name_words for word in words)
 
 
 @dataclass(frozen=True)
@@ -61,6 +72,7 @@ class Query:
     solo_mujeres: bool = False
     con_animales: bool = False
     nombre: str | None = None
+    numero: int | None = None
     abierto_ahora: bool = False
 
     @classmethod
@@ -83,7 +95,9 @@ class Query:
 class Catalog:
     """Read-only view of data/guia.json (the backoffice export will replace this file)."""
 
-    def __init__(self, guide: dict[str, Any]) -> None:
+    def __init__(self, guide: dict[str, Any], *, verified: bool = True) -> None:
+        self.verified = verified
+        self.guide = guide
         self.source: str = guide["source"]
         self.extracted: str = guide["extracted"]
         self.services: dict[str, dict] = {s["id"]: s for s in guide["services"]}
@@ -105,23 +119,33 @@ class Catalog:
             query.distrito is None or service["district"] == query.distrito,
             not query.solo_mujeres or service["women"],
             not query.con_animales or service["pets"],
-            query.nombre is None or fold(query.nombre) in fold(service["name"]),
+            query.nombre is None or name_matches(query.nombre, service["name"]),
+            query.numero is None or service["resource_id"] == str(query.numero),
             not query.abierto_ahora or service.get("open_now") is True,
         ]
         return all(conditions)
 
     @staticmethod
     def relaxations(query: Query) -> list[tuple[list[str], Query]]:
-        """The query, then without district, without category (if tagged), without open-now."""
-        steps: list[tuple[list[str], Query]] = [([], query)]
-        if query.distrito:
-            steps.append((["distrito"], replace(query, distrito=None)))
+        """Filter sets to try in order: as asked, then dropping filters that may be too strict.
+
+        Category is only dropped while a tag or a centre still narrows the search; with a
+        centre (name or number), tag and category can both go.
+        """
+        plans: list[list[str]] = [[], ["distrito"]]
         if query.etiqueta and query.categoria:
-            dropped = [*steps[-1][0], "categoria"]
-            steps.append((dropped, replace(steps[-1][1], categoria=None)))
+            plans += [["distrito", "categoria"], ["distrito", "etiqueta"]]
+        if query.nombre or query.numero is not None:
+            plans.append(["distrito", "etiqueta", "categoria"])
         if query.abierto_ahora:
-            dropped = [*steps[-1][0], "abierto_ahora"]
-            steps.append((dropped, replace(steps[-1][1], abierto_ahora=False)))
+            plans += [[*plan, "abierto_ahora"] for plan in plans]
+        steps: list[tuple[list[str], Query]] = []
+        for plan in plans:
+            dropped = [name for name in plan if getattr(query, name)]
+            if any(dropped == seen for seen, _ in steps):
+                continue
+            cleared = {name: False if name == "abierto_ahora" else None for name in dropped}
+            steps.append((dropped, replace(query, **cleared)))
         return steps
 
     def search(self, query: Query) -> dict[str, Any]:

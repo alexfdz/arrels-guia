@@ -13,6 +13,7 @@ LOGGED_FILTERS = {
     "solo_mujeres",
     "con_animales",
     "abierto_ahora",
+    "numero",
 }
 
 

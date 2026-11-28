@@ -72,3 +72,19 @@ def test_prompt_tells_the_model_todays_weekday(catalog: Catalog) -> None:
     client = FakeClient(final(idioma="es", tipo="saludo", intro="Hola"))
     agent.answer("hola", catalog, client, today=date(2026, 11, 29))
     assert client.calls[0][0]["content"].endswith("Hoy es domingo, 2026-11-29.")
+
+
+def test_same_question_after_an_approved_change_shows_the_new_hours(catalog: Catalog) -> None:
+    def ask(schedule: str) -> str:
+        changed = dict(catalog.services["3-comer-2"], text=schedule)
+        live = Catalog(catalog.guide | {"services": [changed]})
+        client = FakeClient(
+            tool_call({"nombre": "Centro 3", "categoria": "comer"}),
+            final(idioma="es", tipo="respuesta", servicios=[{"id": "3-comer-2"}]),
+        )
+        return agent.answer("¿A qué hora abre el desayuno?", live, client).reply
+
+    assert "09:15" in ask("Desayuno de 09:15 a 10:00.")
+    second = ask("Desayuno de 09:45 a 10:00.")
+    assert "09:45" in second
+    assert "09:15" not in second

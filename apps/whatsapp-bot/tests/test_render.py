@@ -1,5 +1,5 @@
 from guia_bot.catalog import Catalog
-from guia_bot.render import ARRELS, EMERGENCY, Answer, render, safe_text
+from guia_bot.render import ARRELS, EMERGENCY, UNVERIFIED, Answer, render, safe_text
 
 ORIGINAL = "Servicio de ducha de lunes a viernes de 9h a 12h."
 
@@ -49,3 +49,10 @@ def test_at_most_four_services(catalog: Catalog) -> None:
     items = [{"id": "1-higiene-0"}] * 6
     reply = render(Answer(tipo="respuesta", servicios=items), catalog, {"1-higiene-0"})
     assert reply.count("Centro 1-higiene-0") == 1
+
+
+def test_unverified_data_says_so_in_the_users_language(catalog: Catalog) -> None:
+    stale = Catalog(catalog.guide, verified=False)
+    reply = render(Answer(idioma="en", tipo="respuesta"), stale, set())
+    assert UNVERIFIED["en"] in reply
+    assert UNVERIFIED["en"] not in render(Answer(idioma="en", tipo="respuesta"), catalog, set())
