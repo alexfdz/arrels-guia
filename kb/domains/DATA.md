@@ -109,10 +109,19 @@ verification; a lightweight website that works offline; geolocation computed on 
 printable output from the same database (I-0009). The challenge names five user profiles, from the
 person living on the street to the Arrels staff who maintain the guide (F-0060).
 
+**The team's backoffice** (R-0083, F-0070): the single source of truth already runs as a live
+public JSON API that the map, the PDF and the WhatsApp channel read on demand. It applies the
+challenge's rules server-side: only published, active records; internal fields stripped;
+Social Services always first. Its data is the 2026 print guide's 40 resources and 76 services,
+with coordinates and a last-reviewed date (criterion 5 of the project). Updates from partners and
+WhatsApp enter through an intake queue that Arrels validates (F-0062). The WhatsApp prototype
+already reads it on every message and says the hours are unverified when it is down (F-0072).
+
 **A WhatsApp channel** (I-0012; proposal R-0081, prototype R-0082): Arrels already gives
 service users a WhatsApp line to its lawyers (F-0069). For an NGO that only answers inbound questions, the
 cost is low: incoming messages are free, and so are the first 1,000 replies a month per number;
-after that replies are charged, writing first or outside the 24-hour window needs paid templates,
+after that each reply to a Spanish number costs EUR 0.0166 (F-0071), writing first or outside
+the 24-hour window needs paid templates,
 and the nonprofit exemption cannot be requested yet (F-0068). The channel inherits the phone
 limits above (F-0033, F-0050), and the user's number is personal data that passes through Meta;
 inference: store no conversations, only aggregate counts (F-0062, D-0002).
@@ -154,10 +163,14 @@ connected blocks and the full circuit the demo must show (F-0056, F-0061, F-0062
 **R-0077 · 2026 print guide** and **R-0078 · its Word manuscript** — the print output to generate
 and the manual process it replaces (F-0066, F-0067).
 
-**R-0080 · WhatsApp pricing** — the cost model of a WhatsApp channel (F-0068).
+**R-0080 · WhatsApp pricing** and **R-0084 · its EUR rate card** — the cost model of a WhatsApp
+channel (F-0068, F-0071).
 
 **R-0081 · WhatsApp channel proposal** and **R-0082 · its prototype** — consulting the guide over
 WhatsApp with an agent limited to its content (I-0012).
+
+**R-0083 · Team backoffice API** — the live single source of truth the other outputs read
+(F-0070); access in `sources.md`.
 
 **R-0003 · Dossier: basic services and guide** — the detailed source: structure of the guide,
 quality, digitisation effort and comparison with other sources.
@@ -230,3 +243,5 @@ model and maintenance (F-0049).
 | 2026-11-28 | Translated to English; domain code renamed from DATOS to DATA (D-0004). |
 | 2026-11-28 | Added the challenge's seed data from the team Drive folder (R-0072, R-0075…R-0079, F-0063…F-0067); removed Q-0002 and Q-0012, now answered. |
 | 2026-11-28 | Added the WhatsApp channel proposal with its cost and precedent (I-0012, R-0080…R-0082, F-0068, F-0069). |
+| 2026-11-28 | Added the team's backoffice API (R-0083, F-0070). |
+| 2026-11-28 | Verified the WhatsApp rates for Spain and the prototype's live link to the backoffice (R-0084, F-0071, F-0072). |

@@ -75,6 +75,9 @@ estimates. The choice now is one of approach within the challenge:
   arrive aggregated; it is not uploaded to this repo even though the repo is private (D-0003).
 - **Personal data in the seed data.** The Jotform export has contact names and emails and the
   caller's name (F-0065): drop them before the data reaches a prototype, a demo or git.
+- **Security of the live demo.** The admin PIN of the team's backoffice was committed in R-0083
+  and the admin panel is public through the tunnel; the intake webhook accepts unauthenticated
+  posts (issue #1, F-0070). Accepted for the demo; to fix before production (D-0005).
 - **Abandonment risk.** If nobody maintains the prototype afterwards, the value is lost (Q-0007).
 - **Start time:** 9:30 official (F-0057). The demo is at 17:10 and work must be saved at 16:45.
 
@@ -85,7 +88,8 @@ of 2026-11-13), R-0009 (street guide), R-0013 (hostile architecture map), R-0018
 2026), R-0034 (Social Services facilities, Open Data BCN), R-0053 (data and tools
 dossier), R-0054 (Soliguia), R-0056…R-0061 (Open Data BCN datasets), R-0072 and R-0079 (challenge
 guide), R-0075 (team Drive folder), R-0076 (Jotform export), R-0077 (2026 print guide), R-0078 (its
-Word manuscript), R-0080…R-0082 (WhatsApp channel: pricing, proposal, prototype).
+Word manuscript), R-0080…R-0082 (WhatsApp channel: pricing, proposal, prototype), R-0083 (team
+backoffice API), R-0085 (stable URLs).
 
 ## Allocation
 
@@ -122,4 +126,10 @@ Word manuscript), R-0080…R-0082 (WhatsApp channel: pricing, proposal, prototyp
   with the challenge materials (R-0075…R-0079, F-0063…F-0067).
 - 2026-11-28 — WhatsApp channel proposal registered from the arrels-whatsapp session (I-0012,
   R-0080…R-0082, F-0068, F-0069).
+- 2026-11-28 — Team backoffice API registered (R-0083, F-0070); issue #1 opened about the
+  committed admin PIN.
+- 2026-11-28 — WhatsApp rates for Spain verified (R-0084, F-0071); the WhatsApp prototype reads the
+  backoffice API live (F-0072).
+- 2026-11-28 — Stable URLs for the backoffice and the WhatsApp bot on Cloudflare Workers (D-0006,
+  R-0085).
 - 2026-11-28 — KB translated to English (D-0004).

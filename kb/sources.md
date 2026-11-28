@@ -105,3 +105,70 @@ doesn't apply.
     parsing JSON (verified 2026-11-28).
   - If it fails with `invalid_grant` or asks to log in, the owner must log in again from a normal
     terminal. Agents must not try to log in.
+
+### Team backoffice API
+
+- **What:** the team's live backoffice for the street guide (R-0083, F-0070): public JSON
+  endpoints that the map, the PDF generator and the WhatsApp channel read, an admin panel for
+  Arrels and a partner update form.
+- **Owner:** the team member who runs it (`@team`). It runs on that member's machine behind a
+  Cloudflare quick tunnel.
+- **Access:**
+  - Stable URL: <https://backoffice.arrels.workers.dev> (D-0006). It forwards everything to the
+    backend's current tunnel; see "Stable URLs (Cloudflare Workers)" below.
+  - Public reads need no authentication. The endpoints are in
+    [`SINGLE_SOURCE_OF_TRUTH.md`](SINGLE_SOURCE_OF_TRUTH.md).
+  - The admin panel needs a PIN, which the team shares by direct message. Never write it here.
+- **Use:**
+
+  ```bash
+  B=https://backoffice.arrels.workers.dev
+  curl -s "$B/api/public/meta"
+  curl -s "$B/api/public/resources?categories=hygiene&openNow=true"
+  ```
+
+- **Rules:**
+  - Agents only read the public endpoints.
+  - Never post to `/api/intake` and never use the admin panel without the team's say-so.
+- **Gotchas:**
+  - On 2026-11-28 the team moved to a newer backend while an older tunnel kept answering with
+    stale data. A quick check: the newer one has the test resource 41 («Centre Demo Far»), so
+    `/api/public/resources/41` returns 200. If data looks stale, ask the backend owner which
+    tunnel is current and re-point the route (verified 2026-11-28).
+  - From the stable URL, a Cloudflare tunnel error page (530 / 1033) or a `502` means the
+    backend's tunnel is down. A `503` means no route is registered.
+
+### Stable URLs (Cloudflare Workers)
+
+- **What:** the owner's Cloudflare account, used only for stable `*.arrels.workers.dev` URLs in
+  front of the quick tunnels (D-0006, R-0085):
+  - `backoffice.arrels.workers.dev` → the team's backend (R-0083);
+  - `whatsapp-bot.arrels.workers.dev` → the WhatsApp prototype on the owner's Mac (R-0082).
+- **Owner:** M-0001 (personal Cloudflare account, free plan).
+- **Access:**
+  - Deploying: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the gitignored `.env` of
+    `~/projects/personal/arrels-whatsapp`. The token has full permissions on the account.
+  - Re-pointing a route: one update secret per service, in the gitignored `.env` of
+    `~/projects/personal/arrels-edge`. The backend owner has the backoffice one.
+- **Use:**
+
+  ```bash
+  cd ~/projects/personal/arrels-edge
+  ./set-route.sh backoffice https://<name>.trycloudflare.com   # after a tunnel restart
+  ./run-tunnel.sh whatsapp-bot 8000                           # start the bot's tunnel + register it
+  python3 deploy.py                                           # redeploy the Workers (idempotent)
+  ```
+
+- **Rules:**
+  - Agents may re-point a route when the team asks. Deploying or changing the account needs the
+    owner's say-so.
+  - The update secrets never go in a tracked file. Route updates only accept
+    `https://*.trycloudflare.com` targets.
+- **Gotchas:**
+  - A newly created `workers.dev` subdomain gave TLS handshake errors for about 7 minutes, until
+    its certificate was issued (verified 2026-11-28).
+  - The API can't rename the `workers.dev` subdomain: `PUT /workers/subdomain` fails with
+    "Account already has an associated subdomain". Delete it first (`DELETE` answers with an
+    empty body, not JSON), then create the new one (verified 2026-11-28).
+  - A route change can take up to a minute to reach every location (Workers KV); it took about
+    5 s here (verified 2026-11-28).
