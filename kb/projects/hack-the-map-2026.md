@@ -81,8 +81,10 @@ estimates. The choice now is one of approach within the challenge:
 - **Hosting after the hackathon.** Both services run on team laptops behind tunnels (D-0006).
   - The cheapest path found is Cloudflare Workers' free plan, with D1 for data. The backoffice
     (TypeScript, F-0074) fits it naturally.
-  - The bot doesn't fit the free plan as a Python Worker (F-0073). The options are Workers
-    Paid (USD 5 a month), dropping the openai SDK, or a TypeScript rewrite.
+  - The bot doesn't fit the free plan as a Python Worker (F-0073). A TypeScript rewrite
+    does, almost exactly: 4–13 ms of CPU per question against 10 ms, with no request cut
+    (F-0087; branch `ts-worker`, test Worker `guia-bot-ts`). Workers Paid (USD 5 a month)
+    is the margin if it gets tight.
   - The bot's anonymous usage log can go to D1: database `guia-bot-stats` in the owner's
     account, code in branch `python-worker` of R-0082.
   - Cloudflare's Project Galileo gives eligible public-interest nonprofits its services for
@@ -183,4 +185,6 @@ generator), R-0089…R-0092 (costs and the bot's challenge).
 - 2026-11-28 — PDF generator handoff consolidated (R-0087, R-0088, F-0075…F-0077, Q-0014).
 - 2026-11-28 — Platform costs and pricing consolidated from the arrels-whatsapp session (R-0089…
   R-0092, F-0078…F-0086, Q-0015…Q-0018).
+- 2026-11-28 — Bot rewritten in TypeScript as a test Worker: it fits the free plan almost
+  exactly (F-0087).
 - 2026-11-28 — KB translated to English (D-0004).
