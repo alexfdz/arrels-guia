@@ -47,11 +47,11 @@ Actors are roles and teams, never people: a task stays the same when the person 
 ## Current state
 
 - **2026-11-27.** KB instantiated and published (D-0001). Private from 2026-11-28 (D-0003), then
-  public again the same day as the `arrels-guia` monorepo (D-0008). Research consolidated into five dossiers (R-0001…R-0004 and R-0053) with their
-  sources, findings (F-), questions (Q-) and ideas (I-). Key finding for the challenge: Soliguia
-  is already the directory of social resources for Catalonia (F-0043), so the value lies in
-  complementing it, not duplicating it.
-- **Today, 2026-11-28.** The challenge was presented at 10:10 (F-0057): transform the management
+  public again the same day as the `arrels-guia` monorepo (D-0008). Research consolidated into
+  five dossiers (R-0001…R-0004 and R-0053) with their sources, findings (F-), questions (Q-)
+  and ideas (I-). Key finding for the challenge: Soliguia is already the directory of social
+  resources for Catalonia (F-0043), so the value lies in complementing it, not duplicating it.
+- **2026-11-28.** The challenge was presented at 10:10 (F-0057): transform the management
   of the street guide → 3 blocks (backoffice, digital visualisation, printable PDF). Recorded in
   F-0056…F-0062 and R-0072. Answered: Q-0001, Q-0006, Q-0012; partly answered and still open:
   Q-0003 (prizes, continuity) and Q-0005 (open-data licence). The team's Drive folder (R-0075)
@@ -67,6 +67,8 @@ Actors are roles and teams, never people: a task stays the same when the person 
 - **The team's pieces** (2026-11-28): the backoffice API (R-0083, F-0070), the WhatsApp bot
   (R-0082) and the PDF generator (R-0088, F-0075), all on stable URLs or local servers
   (D-0006). Gap: the PDF generator and the backoffice use different vocabularies (F-0077).
+- **2026-12-01.** Handover with the running services and the pending work, by priority:
+  [`journal/2026-12-01.md`](journal/2026-12-01.md) (R-0095).
 
 ## Links
 

@@ -110,6 +110,7 @@ Web sources: `date` is the publication or last-update date when visible, `—` w
 | R-0092 | Results of the bot's question challenge: 17 questions, then a 6-question re-run, with automatic checks | Claude (arrels-whatsapp session) for M-0001 | 2026-11-28 | dataset | hack-the-map-2026 | — | Local copy in `raw/web/team/2026-11-28/` (gitignored, because the replies quote the street guide) |
 | R-0093 | Backoffice source code ("data-hub"): Next.js app with the public API, Arrels' admin panel, the partner form, the triage engine and seed data | Hackathon team member (backoffice) | 2026-11-28 | repo | hack-the-map-2026, DATA | — | [`apps/backoffice/`](../../apps/backoffice/) in this monorepo, imported from the teammate's upload with the Jotform contact data pseudonymised (D-0007) |
 | R-0094 | Public website of the street guide ("web-arrels"): web and map, the partner page, printable guides, the jury presentation and its tests | Hackathon team member (web) | 2026-11-28 | repo | hack-the-map-2026, DATA | — | [`apps/web/`](../../apps/web/) in this monorepo (D-0007); synthetic contact data only |
+| R-0095 | Handover: state of the repository, services, decisions and pending work after Hack the Map | Claude (arrels-kb session) for M-0001 | 2026-12-01 | doc | hack-the-map-2026 | — | [journal/2026-12-01.md](../journal/2026-12-01.md) |
 
 ## Relations
 
